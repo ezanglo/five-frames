@@ -31,6 +31,9 @@ export const NO_APP_REASSURANCE = "No app. No account.";
 export const PREVIEW_LABEL = "PREVIEW";
 export const PREVIEW_NOTE = "Not a working code";
 export const TABLE_LABEL = "TABLE";
+/** The join-code line under the scan copy (D32; design-direction.md → Join code). */
+export const JOIN_PROMPT = "Can’t scan? Go to ";
+export const JOIN_SEPARATOR = " · ";
 
 /** A QR's quiet zone, in modules (ISO/IEC 18004). */
 export const QUIET_ZONE_MODULES = 4;
@@ -55,6 +58,11 @@ export type SignageContent = {
   code: SignageCode;
   /** The table-number card's number (1–100); required by that format, ignored by the others. */
   tableNumber?: number;
+  /**
+   * The join line: the join page's address without a scheme (`fiveframes.app/join`) and the
+   * grouped code (`K7Q-M4X`), or the visibly-not-a-code placeholder on a preview.
+   */
+  join: { address: string; code: string; placeholder: boolean };
 };
 
 export type TextRole =
@@ -66,7 +74,10 @@ export type TextRole =
   | "tableLabel"
   | "tableNumber"
   | "previewLabel"
-  | "previewNote";
+  | "previewNote"
+  | "joinPrompt"
+  | "joinAddress"
+  | "joinCode";
 
 export type PlacedText = {
   role: TextRole;
@@ -325,6 +336,52 @@ function scanCopy(
   ];
 }
 
+/**
+ * "Can't scan? Go to **fiveframes.app/join** · **K7Q-M4X**", one centred line of three weights
+ * under the reassurance, at the largest step that fits `maxWidth` (and scaled to fit below the
+ * smallest, so an unusually long preview host can never overflow). The code is set in the body
+ * face with wide tracking, never in a display face.
+ */
+function joinLine(
+  tools: LayoutTools,
+  join: SignageContent["join"],
+  cx: number,
+  baseline: number,
+  steps: readonly number[],
+  maxWidth: number,
+): PlacedText[] {
+  const runs = (size: number) =>
+    [
+      { role: "joinPrompt" as const, text: JOIN_PROMPT, style: { font: "body500", size } as TextStyle, fill: INK_MUTED },
+      { role: "joinAddress" as const, text: join.address, style: { font: "body700", size } as TextStyle, fill: INK },
+      { role: "joinPrompt" as const, text: JOIN_SEPARATOR, style: { font: "body500", size } as TextStyle, fill: INK_MUTED },
+      join.placeholder
+        ? {
+            // A preview's stand-in reads as "not a code": light and muted, never the code's weight.
+            role: "joinCode" as const,
+            text: join.code,
+            style: { font: "body500", size, letterSpacing: size * 0.04 } as TextStyle,
+            fill: INK_MUTED,
+          }
+        : {
+            role: "joinCode" as const,
+            text: join.code,
+            style: { font: "body700", size, letterSpacing: size * 0.08 } as TextStyle,
+            fill: INK,
+          },
+    ];
+  const total = (size: number) => runs(size).reduce((sum, r) => sum + tools.measure(r.text, r.style).width, 0);
+  let size = steps.find((s) => total(s) <= maxWidth) ?? steps[steps.length - 1];
+  if (total(size) > maxWidth) size = (size * maxWidth) / total(size);
+
+  let x = cx - total(size) / 2;
+  return runs(size).map((r) => {
+    const placed = place(tools, r.role, r.text, r.style, x, "start", baseline, r.fill);
+    x += tools.measure(r.text, r.style).width;
+    return placed;
+  });
+}
+
 type FieldMetaRule = {
   x: number;
   maxWidth: number;
@@ -424,7 +481,7 @@ function qrFormat(content: SignageContent, tools: LayoutTools): SignageLayout {
   const width = 600;
   const height = 720;
   const lockup = { x: 48, y: 44, width: lockupWidth(22), height: 22, tone: "onLight" as const };
-  const { plate, code } = placePlate((width - plateSlot(336)) / 2, 176, 336, content.code);
+  const { plate, code } = placePlate((width - plateSlot(300)) / 2, 176, 300, content.code);
   const brackets = placeBrackets(plate, 12, 30, 5, content.accent.base);
   const texts: PlacedText[] = [];
 
@@ -453,8 +510,10 @@ function qrFormat(content: SignageContent, tools: LayoutTools): SignageLayout {
     texts.push(place(tools, "name", line, style, width / 2, "middle", baseline, INK));
   });
 
+  const qrCopy = plate.y + plate.height + 52;
   texts.push(
-    ...scanCopy(tools, width / 2, plate.y + plate.height + 58, { font: "body700", size: 26 }, { font: "body500", size: 17 }, 30),
+    ...scanCopy(tools, width / 2, qrCopy, { font: "body700", size: 26 }, { font: "body500", size: 17 }, 28),
+    ...joinLine(tools, content.join, width / 2, qrCopy + 57, [15, 14, 13], width - 96),
   );
   if (code.kind === "preview") texts.push(...placePreviewLabels(tools, code.rect));
 
@@ -506,6 +565,7 @@ function tableCard(content: SignageContent, tools: LayoutTools): SignageLayout {
       lockup.y + lockup.height + 24,
     ),
     ...scanCopy(tools, scanCentre, plate.y + plate.height + 50, { font: "body700", size: 20 }, { font: "body500", size: 14 }, 24),
+    ...joinLine(tools, content.join, scanCentre, plate.y + plate.height + 100, [13, 12, 11], width - fieldWidth - 60),
   );
   if (code.kind === "preview") texts.push(...placePreviewLabels(tools, code.rect));
 
@@ -530,7 +590,7 @@ function poster(content: SignageContent, tools: LayoutTools): SignageLayout {
   const height = 1800;
   const fieldHeight = 780;
   const lockup = { x: 80, y: 76, width: lockupWidth(40), height: 40, tone: "onDark" as const };
-  const { plate, code } = placePlate((width - plateSlot(540)) / 2, 856, 540, content.code);
+  const { plate, code } = placePlate((width - plateSlot(500)) / 2, 856, 500, content.code);
   const brackets = placeBrackets(plate, 20, 60, 9, content.accent.base);
 
   const meta = fieldMeta(tools, content, {
@@ -555,11 +615,12 @@ function poster(content: SignageContent, tools: LayoutTools): SignageLayout {
     ...scanCopy(
       tools,
       width / 2,
-      plate.y + plate.height + 100,
+      plate.y + plate.height + 92,
       { font: "body800", size: 56, letterSpacing: -0.5 },
       { font: "body500", size: 32 },
       52,
     ),
+    ...joinLine(tools, content.join, width / 2, plate.y + plate.height + 196, [30, 28, 26], width * 0.84),
   ];
   if (code.kind === "preview") texts.push(...placePreviewLabels(tools, code.rect));
 
@@ -612,11 +673,12 @@ function digital(content: SignageContent, tools: LayoutTools): SignageLayout {
     ...scanCopy(
       tools,
       scanCentre,
-      plate.y + plate.height + 110,
+      plate.y + plate.height + 104,
       { font: "body800", size: 54, letterSpacing: -0.5 },
       { font: "body500", size: 34 },
-      56,
+      54,
     ),
+    ...joinLine(tools, content.join, scanCentre, plate.y + plate.height + 210, [30, 28, 26, 24], 2 * (1824 - scanCentre) - 8),
   ];
   if (code.kind === "preview") texts.push(...placePreviewLabels(tools, code.rect));
 
@@ -654,7 +716,7 @@ function tableNumberCard(content: SignageContent, tools: LayoutTools): SignageLa
     throw new Error("table-number signage needs a table number from 1 to 100");
   }
   const lockup = { x: 28, y: 28, width: lockupWidth(16), height: 16, tone: "onDark" as const };
-  const { plate, code } = placePlate(cx - plateSlot(160) / 2, 392, 160, content.code);
+  const { plate, code } = placePlate(cx - plateSlot(144) / 2, 392, 144, content.code);
   const brackets = placeBrackets(plate, 11, 20, 4, content.accent.base);
   const texts: PlacedText[] = [];
 
@@ -687,7 +749,8 @@ function tableNumberCard(content: SignageContent, tools: LayoutTools): SignageLa
   }
 
   texts.push(
-    ...scanCopy(tools, cx, plate.y + plate.height + 42, { font: "body700", size: 19 }, { font: "body500", size: 14 }, 22),
+    ...scanCopy(tools, cx, plate.y + plate.height + 40, { font: "body700", size: 19 }, { font: "body500", size: 14 }, 21),
+    ...joinLine(tools, content.join, cx, plate.y + plate.height + 82, [12, 11.5, 11], width - 2 * margin),
   );
   if (code.kind === "preview") texts.push(...placePreviewLabels(tools, code.rect));
 

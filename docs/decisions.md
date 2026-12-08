@@ -1414,7 +1414,8 @@ prominently.
 
 ## D32 — Join code: a short, limited shortcut to the capture link
 
-**Status:** Accepted (2026-12-08). Not built. Product: product.md §8.1 ("Join code"), §11.2, §11.3,
+**Status:** Accepted (2026-12-08). Built 2026-12-09 on `feat/pilot-feedback` (architecture §5
+"Join code"); not deployed, migration not applied to production. Product: product.md §8.1 ("Join code"), §11.2, §11.3,
 §13, §15.3.1, §16, §19, invariant 7, criteria 105–109. Narrows D28's "long and unguessable"
 reasoning for one extra entry path; the capture and gallery links themselves are unchanged.
 

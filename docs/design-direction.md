@@ -758,6 +758,12 @@ Behavior is product.md §8.1 ("Join code") and criteria 105–109.
   zone, and sized to each format's reading distance. On table numbers it sits under the plate.
   - **Draft preview:** `•••-•••` with "Your code arrives when you activate". It's never a
     plausible code.
+  - *As built (2026-12-09):* the placeholder is set lighter and muted (Plus Jakarta 500,
+    ink-muted) rather than in the code's weight. In heavy weight, a row of dots occasionally made
+    a QR decoder report a phantom symbol on the preview. Signage outlines text, so tabular
+    figures don't apply there. The host pages use `tabular-nums`. The "Your code arrives when you
+    activate" line lives in Settings → Links' draft card ("…the join code and the gallery link
+    are issued the moment payment is confirmed").
 - **Host:**
   - Create · Share ("You're all set") and the event page show the code large under the link, with
     Copy and the line "Read it out or put it on screen for guests who can't scan."

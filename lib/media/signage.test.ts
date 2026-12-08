@@ -4,10 +4,11 @@ import sharp from "sharp";
 import { unzipSync, strFromU8 } from "fflate";
 import { beforeAll, describe, expect, it } from "vitest";
 import { WORDMARK_TITTLE_PATH } from "@/lib/brand/logo";
-import { decodeSvgQr } from "@/test/qr-decode";
+import { decodedDestination, decodeSvgQr } from "@/test/qr-decode";
 import { ACCENTS, deriveAccentRoles } from "@/lib/theme/accents";
 import {
   PREVIEW_QR,
+  joinPageAddress,
   liveSignageQr,
   renderEventSignage,
   type SignageInput,
@@ -15,9 +16,12 @@ import {
 } from "./signage";
 import { SIGNAGE_FORMATS, parseTableCount, signageFormatSpec, type SignageFormat } from "./signage-formats";
 import { renderTableNumberZip, tableCardFilename } from "./table-numbers";
+import { JOIN_CODE_PLACEHOLDER } from "@/lib/join-code/code";
 import {
   GUEST_INSTRUCTION,
   INK,
+  JOIN_PROMPT,
+  JOIN_SEPARATOR,
   NO_APP_REASSURANCE,
   TABLE_LABEL,
   QUIET_ZONE_MODULES,
@@ -39,7 +43,8 @@ import {
 const ORIGIN = "https://five-frames.vercel.app";
 const TOKEN = "M762o_Rv0ng2yesJu1VpAA";
 const CAPTURE_URL = `${ORIGIN}/e/${TOKEN}`;
-const LIVE = liveSignageQr({ activated_at: "2026-10-01T00:00:00Z", event_token: TOKEN }, ORIGIN)!;
+const JOIN_CODE = "K7QM4X";
+const LIVE = liveSignageQr({ activated_at: "2026-10-01T00:00:00Z", event_token: TOKEN, join_code: JOIN_CODE }, ORIGIN)!;
 const LONG_NAME =
   "The Reyes–Villanueva Family Homecoming Weekend and Grand Reunion Dinner at the Old Lighthouse Pavilion";
 
@@ -69,6 +74,7 @@ function input(overrides: Partial<SignageInput> = {}): SignageInput {
     accent: deriveAccentRoles("marigold"),
     themeImage: null,
     qr: LIVE,
+    joinAddress: "fiveframes.app/join",
     tableNumber: 12,
     ...overrides,
   };
@@ -225,6 +231,56 @@ describe("renderEventSignage — geometry per format", () => {
   });
 });
 
+describe("join code on signage (D32, criteria 105 and 107)", () => {
+  const joinTexts = (layout: SignageLayout) =>
+    layout.texts.filter((t) => t.role === "joinPrompt" || t.role === "joinAddress" || t.role === "joinCode");
+
+  it.each(SIGNAGE_FORMATS)("%s live: prints the join page and the grouped code on the white side, under the copy", async (format) => {
+    const { layout } = await renderEventSignage(format, input());
+    const join = joinTexts(layout);
+    expect(join.map((t) => t.text).join("")).toBe(`${JOIN_PROMPT}fiveframes.app/join${JOIN_SEPARATOR}K7Q-M4X`);
+    const reassurance = layout.texts.find((t) => t.role === "reassurance")!;
+    for (const t of join) {
+      // below the reassurance, outside the field, and (with the geometry test) clear of the plate
+      expect(t.box.y).toBeGreaterThan(reassurance.box.y + reassurance.box.height);
+      if (layout.field) expect(intersects(layout.field, t.box)).toBe(false);
+      expect(intersects(t.box, layout.plate)).toBe(false);
+      expect(t.style.font.startsWith("body")).toBe(true);
+    }
+    // legible at the format's reading distance: never smaller than the table cards' 11 units
+    expect(Math.min(...join.map((t) => t.style.size))).toBeGreaterThanOrEqual(11);
+  });
+
+  it.each(SIGNAGE_FORMATS)("%s preview: shows the placeholder, never a code", async (format) => {
+    const { layout } = await renderEventSignage(format, input({ qr: PREVIEW_QR }));
+    const code = joinTexts(layout).find((t) => t.role === "joinCode")!;
+    expect(code.text).toBe(JOIN_CODE_PLACEHOLDER);
+    expect(layout.texts.some((t) => t.text.includes("K7Q"))).toBe(false);
+  });
+
+  it("a rotated link prints the new code: the code always comes with the live QR", async () => {
+    const rotated = liveSignageQr(
+      { activated_at: "2026-10-01T00:00:00Z", event_token: "NEWtokenNEWtokenNEWtok", join_code: "ABC234" },
+      ORIGIN,
+    )!;
+    const { layout } = await renderEventSignage("poster", input({ qr: rotated }));
+    expect(joinTexts(layout).find((t) => t.role === "joinCode")!.text).toBe("ABC-234");
+  });
+
+  it("a very long host still fits the line inside the safe area", async () => {
+    const long = "five-frames-git-feature-pilot-feedback-someone.vercel.app/join";
+    for (const format of SIGNAGE_FORMATS) {
+      const { layout } = await renderEventSignage(format, input({ joinAddress: long }));
+      for (const t of joinTexts(layout)) expect(contains(layout.safe, t.box), `${format} ${t.text}`).toBe(true);
+    }
+  });
+
+  it("prints the apex host without www", () => {
+    expect(joinPageAddress("https://www.fiveframes.app")).toBe("fiveframes.app/join");
+    expect(joinPageAddress("http://127.0.0.1:3000")).toBe("127.0.0.1:3000/join");
+  });
+});
+
 describe("renderEventSignage — accent", () => {
   it.each(ACCENTS.map((a) => a.key))("%s colors the band and brackets; the plate stays white and the modules ink", async (key) => {
     const roles = deriveAccentRoles(key);
@@ -314,7 +370,7 @@ describe("QR modes", () => {
     expect(liveSignageQr({ activated_at: null, event_token: null }, ORIGIN)).toBeNull();
     expect(liveSignageQr({ activated_at: null, event_token: TOKEN }, ORIGIN)).toBeNull();
     expect(liveSignageQr({ activated_at: "2026-10-01T00:00:00Z", event_token: null }, ORIGIN)).toBeNull();
-    expect(LIVE).toEqual({ kind: "live", captureUrl: CAPTURE_URL });
+    expect(LIVE).toEqual({ kind: "live", captureUrl: CAPTURE_URL, joinCode: JOIN_CODE });
   });
 
   it.each(SIGNAGE_FORMATS)("%s live: the whole sign decodes to exactly {origin}/e/{event_token}", async (format) => {
@@ -368,15 +424,15 @@ describe("QR modes", () => {
     for (const t of layout.texts.filter((t) => t.role === "previewLabel" || t.role === "previewNote")) {
       expect(contains(layout.code.rect, t.box)).toBe(true);
     }
-    expect(await decode(svg)).toBeNull();
-    expect(await decode(svg, cameraFrame(layout))).toBeNull();
+    expect(await decodedDestination(svg)).toBeNull();
+    expect(await decodedDestination(svg, cameraFrame(layout))).toBeNull();
   });
 
   it("a preview can't carry a URL even if one is smuggled in", async () => {
     const smuggled = { kind: "preview", captureUrl: CAPTURE_URL } as unknown as SignageQr;
     const { svg } = await renderEventSignage("qr", input({ qr: smuggled }));
     expect(svg).not.toContain(TOKEN);
-    expect(await decode(svg)).toBeNull();
+    expect(await decodedDestination(svg)).toBeNull();
   });
 
   it("theme changes never change the code: same modules, same decoded destination", async () => {
@@ -403,8 +459,8 @@ describe("QR modes", () => {
 describe("table-number cards (criterion 78)", () => {
   const number = (l: SignageLayout) => l.texts.find((t) => t.role === "tableNumber")!;
   const cards = (overrides: Partial<SignageInput> = {}) => {
-    const { eventName, eventDate, hashtag, accent } = input(overrides);
-    return { eventName, eventDate, hashtag, accent, qr: LIVE as Extract<SignageQr, { kind: "live" }> };
+    const { eventName, eventDate, hashtag, accent, joinAddress } = input(overrides);
+    return { eventName, eventDate, hashtag, accent, joinAddress, qr: LIVE as Extract<SignageQr, { kind: "live" }> };
   };
 
   it.each([1, 7, 10, 48, 88, 100])("table %i: the number is the largest text, on the field, inside the safe area", async (n) => {

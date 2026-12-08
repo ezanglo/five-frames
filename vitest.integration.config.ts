@@ -24,6 +24,9 @@ export default defineConfig({
     // A local database is fast, but auth admin calls and derivative processing are not instant;
     // vitest's 5 s default made full runs flaky (progress.md, "Other open items").
     testTimeout: 60_000,
+    // The local stack's gateway returns sporadic "invalid response from the upstream server"
+    // errors when every suite hits it at once; four files at a time keeps runs deterministic.
+    maxWorkers: 4,
     hookTimeout: 120_000,
   },
 });

@@ -45,3 +45,38 @@ export function AbsoluteLink({ path, className }: { path: string; className?: st
     </span>
   );
 }
+
+/** Copies plain text (the join code), with the same "Copied" feedback as the link button. */
+export function CopyTextButton({
+  text,
+  label = "Copy",
+  copiedLabel = "Copied",
+  ariaLabel,
+  variant = "secondary",
+  size = "sm",
+  className,
+}: {
+  text: string;
+  label?: string;
+  copiedLabel?: string;
+  ariaLabel?: string;
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+  className?: string;
+}) {
+  const [copied, setCopied] = useState(false);
+
+  function copy() {
+    navigator.clipboard.writeText(text).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1600);
+    });
+  }
+
+  return (
+    <Button variant={variant} size={size} onClick={copy} className={className} aria-label={ariaLabel}>
+      {copied ? <Check aria-hidden /> : <Copy aria-hidden />}
+      <span aria-live="polite">{copied ? copiedLabel : label}</span>
+    </Button>
+  );
+}

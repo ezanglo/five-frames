@@ -38,6 +38,8 @@ import { LookStudio } from "@/components/ff/look/look-studio";
 import { getEventThemeForHost } from "@/lib/dal/event-theme";
 import { Button, ButtonAnchor, ButtonLink } from "@/components/ff/button";
 import { CopyLinkButton } from "@/components/ff/copy-button";
+import { JoinCodeBlock } from "@/components/ff/join-code";
+import { joinPageAddress } from "@/lib/join-code/code";
 import {
   NextStepsTimeline,
   WizardActions,
@@ -424,6 +426,9 @@ export default async function EventSetupPage({
                 </span>
                 <CopyLinkButton path={capturePath} label="Copy" size="compact" />
               </div>
+              {event.join_code && (
+                <JoinCodeBlock code={event.join_code} joinAddress={joinPageAddress(baseUrl)} size="md" />
+              )}
               {printSignage ? (
                 <>
                   <div className="grid grid-cols-2 gap-2">

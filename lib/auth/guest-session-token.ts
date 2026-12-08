@@ -5,9 +5,16 @@ import { createHash, createHmac, timingSafeEqual } from "node:crypto";
  * lib/auth/guest-session.ts so it can be unit tested without Next's cookies() API.
  */
 
+/**
+ * The guest cookie is `ff_gs_` + the first 16 hex characters of sha256(event token). The join
+ * code's closed-for-good rule recomputes the same name in SQL (`resolve_join_code`), so the two
+ * must change together.
+ */
+export const GUEST_SESSION_COOKIE_PREFIX = "ff_gs_";
+
 export function cookieNameForEventToken(eventToken: string): string {
   const hash = createHash("sha256").update(eventToken).digest("hex").slice(0, 16);
-  return `ff_gs_${hash}`;
+  return `${GUEST_SESSION_COOKIE_PREFIX}${hash}`;
 }
 
 export function signGuestSession(

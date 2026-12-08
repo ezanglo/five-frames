@@ -22,3 +22,13 @@ export async function decodeSvgQr(svg: string, frame?: Frame): Promise<string | 
   const pixels = new Uint8ClampedArray(data.buffer, data.byteOffset, data.byteLength);
   return jsQR(pixels, info.width, info.height, { inversionAttempts: "attemptBoth" })?.data ?? null;
 }
+
+/**
+ * What a preview may decode to: nothing at all. jsQR very occasionally (about 1 in 400 renders,
+ * depending on the event name's glyphs) reports a phantom symbol with an empty payload where no
+ * code exists; that carries no destination, so it counts as nothing. Any non-empty payload fails.
+ */
+export async function decodedDestination(svg: string, frame?: Frame): Promise<string | null> {
+  const data = await decodeSvgQr(svg, frame);
+  return data === "" ? null : data;
+}

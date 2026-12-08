@@ -1,5 +1,6 @@
 import "server-only";
 
+import { pruneJoinAttemptFailures } from "@/lib/dal/join-code";
 import { createServiceClient } from "@/lib/supabase/service-client";
 import { getEventById } from "@/lib/dal/events";
 import { deleteEventCaptureFolder, deleteObjects } from "@/lib/media/storage";
@@ -118,6 +119,7 @@ export async function listEventsPendingPermanentDeletion(
 }
 
 export type LifecycleSweepResult = {
+  joinAttemptCountersPruned: number;
   reservationsExpired: number;
   permanentDeletionsProcessed: number;
   permanentDeletionsSucceeded: number;
@@ -143,6 +145,8 @@ export async function runLifecycleSweep(
   now: Date = new Date(),
 ): Promise<LifecycleSweepResult> {
   const reservationsExpired = await sweepAbandonedReservations(now);
+  // The join page's per-network failure counters (D32) are only useful for minutes.
+  const joinAttemptCountersPruned = await pruneJoinAttemptFailures();
 
   const pending = await listEventsPendingPermanentDeletion(now);
   const failures: { eventId: string; message: string }[] = [];
@@ -162,6 +166,7 @@ export async function runLifecycleSweep(
 
   return {
     reservationsExpired,
+    joinAttemptCountersPruned,
     permanentDeletionsProcessed: pending.length,
     permanentDeletionsSucceeded: succeeded,
     failures,

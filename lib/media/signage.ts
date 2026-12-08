@@ -18,6 +18,7 @@ import {
   type SignageLayout,
 } from "./signage-layout";
 import { escapeXml } from "./svg";
+import { formatJoinCode, JOIN_CODE_PLACEHOLDER } from "@/lib/join-code/code";
 
 export { SIGNAGE_FORMATS, isSignageFormat, type SignageFormat } from "./signage-formats";
 
@@ -42,16 +43,28 @@ export type LiveCaptureUrl = string & { readonly [liveCaptureUrl]: true };
  * `live` carries the real capture link. `preview` carries nothing at all: it draws a bundled,
  * non-decodable placeholder, so a Draft preview holds no URL or token even if screenshotted.
  */
-export type SignageQr = { kind: "live"; captureUrl: LiveCaptureUrl } | { kind: "preview" };
+export type SignageQr =
+  | { kind: "live"; captureUrl: LiveCaptureUrl; joinCode: string | null }
+  | { kind: "preview" };
 
-/** The live QR for an activated event with a current token; otherwise null (no code exists). */
+/**
+ * The live QR for an activated event with a current token; otherwise null (no code exists). The
+ * join code travels with it: both come from the same activated event and the same token (D32),
+ * so a sign can't pair one event's QR with another's code, and a preview has neither.
+ */
 export function liveSignageQr(
-  event: { activated_at: string | null; event_token: string | null },
+  event: { activated_at: string | null; event_token: string | null; join_code?: string | null },
   origin: string,
 ): SignageQr | null {
   if (!event.activated_at || !event.event_token) return null;
-  return { kind: "live", captureUrl: `${origin}/e/${event.event_token}` as LiveCaptureUrl };
+  return {
+    kind: "live",
+    captureUrl: `${origin}/e/${event.event_token}` as LiveCaptureUrl,
+    joinCode: event.join_code ?? null,
+  };
 }
+
+export { joinPageAddress } from "@/lib/join-code/code";
 
 export const PREVIEW_QR: SignageQr = { kind: "preview" };
 
@@ -65,6 +78,8 @@ export type SignageInput = {
   /** The normalized theme image, already authorized by the caller. Unused by the QR and table-number formats. */
   themeImage: Buffer | null;
   qr: SignageQr;
+  /** `joinPageAddress(origin)`: where the join line sends guests who can't scan. */
+  joinAddress: string;
   /** The table-number card's number, 1–100. Required by that format; the others ignore it. */
   tableNumber?: number;
 };
@@ -97,6 +112,10 @@ export async function renderEventSignage(
       hasImage: formatTakesImage(format) && input.themeImage !== null,
       code,
       tableNumber: input.tableNumber,
+      join:
+        input.qr.kind === "live" && input.qr.joinCode
+          ? { address: input.joinAddress, code: formatJoinCode(input.qr.joinCode), placeholder: false }
+          : { address: input.joinAddress, code: JOIN_CODE_PLACEHOLDER, placeholder: true },
     },
     { measure: measureText },
   );

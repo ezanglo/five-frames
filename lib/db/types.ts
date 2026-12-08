@@ -31,6 +31,11 @@ export type EventRow = {
 
   event_token: string | null;
   gallery_token: string | null;
+  /**
+   * Six characters, stored ungrouped (`K7QM4X`), shown with `formatJoinCode` (D32). Owned by a
+   * database trigger: set whenever `event_token` is set or rotated, cleared with it. Never write it.
+   */
+  join_code: string | null;
 
   activated_at: string | null;
   activating_payment_id: string | null;

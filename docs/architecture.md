@@ -261,6 +261,40 @@ carries a key that changes when the image or that permission changes, so a chat 
 the page picks up the new image. The response is `no-store`. Chat apps keep their own copies of
 a preview, which a later rotation or revoke can't recall.
 
+**Join code (D32) — built 2026-12-09.** A six-character shortcut to the capture link for phones
+that can't scan (product.md §8.1, criteria 105–109).
+- `events.join_code` holds the code ungrouped (`K7QM4X`) from a 31-symbol alphabet with no 0/O,
+  1/I/L. Pages and signage show it grouped (`K7Q-M4X`, `lib/join-code/code.ts`).
+- The column belongs to the trigger `events_sync_join_code`. A new `event_token` mints a new
+  code, a cleared token clears it, and any other write to the column is undone. Activation,
+  rotation, revocation, refunds and support access write the token by different paths. Tying
+  the code to the column means none of them can leave a stale code. `generate_join_code()` draws
+  each symbol from a CSPRNG byte with rejection sampling, and a unique index backs the existence
+  check.
+- `/join` is a plain HTML form posting to a server action (`app/(guest)/join/`), so it works
+  without client JavaScript. The action calls `resolve_join_code(code, client_key,
+  cookie_hashes)`, which does the limit check, the lookup and the failure count in one call:
+  - The limit is 40 wrong codes per network per 10 minutes. Only failures count. The network key
+    is an HMAC of the client IP under `GUEST_SESSION_SECRET` with its own label
+    (`lib/join-code/client-key.ts`), and no raw IP is stored. The lifecycle cron prunes counters
+    older than a day.
+  - Success redirects to the bare `/e/<token>`, the QR's destination, where the capture page
+    runs every check the link does. A wrong, old, expired or closed-for-good code is one outcome
+    with one message.
+  - Closed for good means the automatic close (`safety_net_closes_at`) or `hosted_until` has
+    passed. After that a code resolves only if the browser sent a guest cookie for that event. The
+    SQL recomputes the cookie name, `ff_gs_` plus the first 16 hex characters of sha256(token),
+    so `lib/auth/guest-session-token.ts` and the function must change together. A host's own
+    close isn't final, and the code still leads to the calm closed page.
+- Signage draws the line "Can't scan? Go to **fiveframes.app/join** · **K7Q-M4X**" through the
+  layout model (`joinLine` in `lib/media/signage-layout.ts`), under the scan copy on every
+  format. The live code comes with the live QR from the same event (`liveSignageQr`). Previews
+  get the muted placeholder `•••-•••`. To make room, the QR plate is smaller on the QR format
+  (336 → 300 units), the poster (540 → 500) and the table-number card (160 → 144). Every quiet
+  zone, safe-area and real-decoder test still passes.
+- Host pages show it with Copy (`components/ff/join-code.tsx`): the event page's Share card,
+  Create · Share and Settings → Links. Support access sees it like the link. Free shows it too.
+
 ### 5a. Operators
 
 product.md §5/§5.1 adds a third identity: an internal FiveFrames operator, authorized to inspect

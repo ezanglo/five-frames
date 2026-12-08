@@ -22,6 +22,7 @@ describe("isDuplicatePayment", () => {
     theme_image_path: null,
     event_token: "tok",
     gallery_token: "gal",
+    join_code: null,
     activated_at: new Date().toISOString(),
     activating_payment_id: "payment-winner",
     capture_opened_at: null,

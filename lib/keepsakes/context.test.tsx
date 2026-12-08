@@ -32,6 +32,7 @@ const EVENT: EventRow = {
   theme_image_path: "11111111-1111-1111-1111-111111111111/THEME-PATH-SECRET.jpg",
   event_token: "EVENTTOKEN-SECRET",
   gallery_token: "GALLERYTOKEN-SECRET",
+  join_code: null,
   activated_at: "2026-10-01T00:00:00Z",
   activating_payment_id: "PAYMENT-SECRET",
   capture_opened_at: null,

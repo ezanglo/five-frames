@@ -36,6 +36,8 @@ import { ButtonAnchor, ButtonLink, buttonClass } from "@/components/ff/button";
 import { GroupLabel, HighlightCard, SectionCard, StatTile } from "@/components/ff/cards";
 import { ConfirmButton } from "@/components/ff/confirm-button";
 import { CopyLinkButton } from "@/components/ff/copy-button";
+import { JoinCodeBlock } from "@/components/ff/join-code";
+import { joinPageAddress } from "@/lib/join-code/code";
 import { LivePill } from "@/components/ff/pill";
 import { SHOTS_PER_GUEST } from "@/components/ff/shots";
 import { DashboardLive } from "../dashboard-live";
@@ -268,6 +270,8 @@ export default async function EventDashboardPage({
           </ButtonAnchor>
         </div>
       </div>
+      {/* The join code is a shortcut to the capture link (D32): it exists exactly while the link does. */}
+      {event.join_code && <JoinCodeBlock code={event.join_code} joinAddress={joinPageAddress(baseUrl)} />}
       {printSignage && (
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line pt-3 text-caption font-semibold">
           <span className="text-ink-muted">More signage:</span>

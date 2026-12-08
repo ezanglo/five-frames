@@ -354,6 +354,13 @@ Not yet deployed. No migration. Guest keepsakes now last until media deletion, n
 (GAL-10). A guest may preview "Your five" before five while capture is open (GAL-11). The owner
 can make one guest's Full Set from the Photos tab (GAL-12).
 
+### Join code (D32, 2026-12-09) — JOIN-01, JOIN-02, JOIN-03 new; every signage case reruns
+
+Built on `feat/pilot-feedback`, not deployed. Migration `20261209000000_join_code.sql` must be
+applied first, with the user's approval. Signage layouts changed: the QR plate is smaller on the
+QR format, poster and table-number card, and every format has a join line. HOST-12 and the
+signage print-and-scan checks rerun.
+
 ## Test target
 
 One Vercel deployment of the final intended release code. Every case runs against it.
@@ -1196,6 +1203,54 @@ Open gallery links on a phone that is **not** signed in as host A.
 - **Result:** NOT RUN
 - **Evidence / notes:** Integration tests cover order, eligibility, moderation, plan, expiry,
   another host and support access.
+
+#### JOIN-01 · Join by code on a real phone (criteria 105, 106)
+- **Where:** a deployed build, real phones (one iPhone, one Android, ideally one older phone).
+  HUMAN-ONLY for the real-device part.
+- **Needs:** an activated event with capture open.
+- **Steps:**
+  1. On the host's event page, check that the join code sits under the link, large, grouped
+     `XXX-XXX`, with Copy.
+  2. On a phone, open `fiveframes.app/join`, type the code in lower case with a space instead
+     of the dash, and tap **Join**.
+  3. Join with a name and keep a photo.
+  4. On a second phone, scan the QR instead.
+- **PASS when:** the code page goes straight to the same join screen the QR opens. The guest
+  joins under the same capacity and five frames. The code never opens the gallery. The input
+  formats as you type, and the page works with JavaScript off (desktop browser setting).
+- **Result:** NOT RUN
+- **Evidence / notes:** Local integration tests cover case, spaces, dashes and the token returned
+  (`lib/dal/join-code.integration.test.ts`).
+
+#### JOIN-02 · Rotate, turn off and close for good (criteria 107, 108)
+- **Where:** deployed build, a host browser and one phone.
+- **Steps:**
+  1. Note the code. In Settings → Links, rotate the capture link. Check the confirmation says the
+     code changes too.
+  2. Type the old code on `/join`, then the new one. Download a sign and read its code.
+  3. Turn the capture link off. Type the code.
+  4. On a test event, let the automatic close pass (or set it in the past in a local database).
+     Type the code on the phone that joined, then on a phone that never joined.
+- **PASS when:** the old code gets the calm message and the new one works. The sign shows the new
+  code. Nothing works with the link off. After the final close, only the phone that joined gets
+  back to its own photos, and the other gets the calm message.
+- **Result:** NOT RUN
+- **Evidence / notes:** Local integration tests cover rotation (host and support), revocation,
+  concurrent rotations and the closed-for-good cookie rule.
+
+#### JOIN-03 · Wrong codes and the pause (criterion 109)
+- **Where:** deployed build, one network.
+- **Steps:**
+  1. Type a wrong code, an old code and the placeholder `•••-•••`.
+  2. Type wrong codes 40 times from one network (a script against a test deployment is fine),
+     then the right code from the same network and from a phone on mobile data.
+- **PASS when:** every wrong code gets "That code didn't work. Check it with your host and try
+  again." with the input kept, never naming an event. After 40, the page says "Too many tries
+  from this network. Wait a few minutes and try again." for every code from that network, while
+  the other network joins normally. It works again after ten minutes.
+- **Result:** NOT RUN
+- **Evidence / notes:** Local integration tests cover the limit, a 120-guest venue with the right
+  code never paused, concurrent failures counted exactly, and pruning.
 
 ### F. Operator / manual payment
 

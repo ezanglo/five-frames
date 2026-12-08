@@ -11,6 +11,7 @@ import {
   PREVIEW_QR,
   formatTakesImage,
   isSignageFormat,
+  joinPageAddress,
   liveSignageQr,
   renderEventSignageSvg,
   type SignageFormat,
@@ -63,7 +64,7 @@ export async function getSignageDownload(
   }
 
   const svg = await renderEventSignageSvg(format, {
-    ...presentation(event, {}),
+    ...presentation(event, {}, origin),
     themeImage: formatTakesImage(format) ? await readThemeImageBytes(event) : null,
     qr,
   });
@@ -92,7 +93,7 @@ export async function getSignagePreview(
   return renderEventSignageSvg(
     format,
     {
-      ...presentation(event, overrides),
+      ...presentation(event, overrides, origin),
       themeImage: formatTakesImage(format) ? await readThemeImageBytes(event) : null,
       qr: liveSignageQr(event, origin) ?? PREVIEW_QR,
       tableNumber: TABLE_NUMBER_PREVIEW,
@@ -126,12 +127,12 @@ export async function getTableNumberCardsDownload(
     await logSupportAccess(userId, eventId, "signage_downloaded", { format: "table-number", count });
   }
 
-  const zip = await renderTableNumberZip({ ...presentation(event, {}), qr }, count);
+  const zip = await renderTableNumberZip({ ...presentation(event, {}, origin), qr }, count);
   return { zip, filename: `${safeName(event.name)}-table-numbers.zip` };
 }
 
 /** The only event fields signage may show. Everything else on the row stays here. */
-function presentation(event: EventRow, overrides: SignagePreviewOverrides) {
+function presentation(event: EventRow, overrides: SignagePreviewOverrides, origin: string) {
   const accent = isAccentKey(overrides.accent) ? overrides.accent : accentFor(event.accent_color).key;
   let hashtag = event.hashtag;
   if (typeof overrides.hashtag === "string") {
@@ -143,6 +144,7 @@ function presentation(event: EventRow, overrides: SignagePreviewOverrides) {
     eventDate: event.event_date,
     hashtag,
     accent: deriveAccentRoles(accent),
+    joinAddress: joinPageAddress(origin),
   };
 }
 

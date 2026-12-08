@@ -13,6 +13,9 @@ import { HighlightCard, SectionCard } from "@/components/ff/cards";
 import { ConfirmButton } from "@/components/ff/confirm-button";
 import { CopyLinkButton } from "@/components/ff/copy-button";
 import { captureLinkPath, galleryLinkPath } from "@/lib/events/links";
+import { JoinCodeBlock } from "@/components/ff/join-code";
+import { joinPageAddress } from "@/lib/join-code/code";
+import { getRequestBaseUrl } from "@/lib/http/base-url";
 
 export const metadata = { title: "Links · Settings · FiveFrames" };
 
@@ -34,7 +37,7 @@ export default async function LinksSettingsPage({
         <HighlightCard
           icon={<Link2 />}
           title="Your links arrive when you activate"
-          body="The capture link, its QR code and the gallery link are issued the moment payment is confirmed."
+          body="The capture link, its QR code, the join code and the gallery link are issued the moment payment is confirmed."
         />
         {/* Activation is the host's (the Share step is owner-only, product.md §5.1.3). */}
         {role === "owner" && (
@@ -60,7 +63,13 @@ export default async function LinksSettingsPage({
           path={captureLinkPath(event)}
           rotate={rotateEventTokenAction.bind(null, eventId)}
           revoke={revokeEventTokenAction.bind(null, eventId)}
-        />
+          rotateNote="The join code changes too, and the old one stops working. Signage you already downloaded shows the old code."
+          revokeNote="The join code stops working too."
+        >
+          {event.join_code && (
+            <JoinCodeBlock code={event.join_code} joinAddress={joinPageAddress(await getRequestBaseUrl())} size="md" className="bg-surface" />
+          )}
+        </LinkRow>
         <LinkRow
           icon={<Images />}
           label="Gallery link"
@@ -91,6 +100,9 @@ function LinkRow({
   path,
   rotate,
   revoke,
+  rotateNote,
+  revokeNote,
+  children,
 }: {
   icon: ReactNode;
   label: string;
@@ -98,6 +110,10 @@ function LinkRow({
   path: string | null;
   rotate: () => Promise<void>;
   revoke: () => Promise<void>;
+  /** Appended to the rotate confirmation (the capture link's join code changes with it). */
+  rotateNote?: string;
+  revokeNote?: string;
+  children?: ReactNode;
 }) {
   const lower = label.toLowerCase();
   return (
@@ -118,6 +134,7 @@ function LinkRow({
           )}
         </div>
       </div>
+      {children}
       <div className="flex flex-wrap gap-2">
         {path && <CopyLinkButton path={path} variant="dark" size="compact" />}
         <ConfirmButton
@@ -125,7 +142,7 @@ function LinkRow({
           title={path ? `Rotate the ${lower}?` : `Create a new ${lower}?`}
           body={
             path
-              ? "The current link stops working immediately. Anyone who needs it will need the new one."
+              ? `The current link stops working immediately. Anyone who needs it will need the new one.${rotateNote ? ` ${rotateNote}` : ""}`
               : "A new, unguessable link will be issued."
           }
           confirmLabel={path ? "Rotate link" : "Create link"}
@@ -139,7 +156,7 @@ function LinkRow({
           <ConfirmButton
             action={revoke}
             title={`Revoke the ${lower}?`}
-            body="It stops working immediately, and no link exists until you create a new one."
+            body={`It stops working immediately, and no link exists until you create a new one.${revokeNote ? ` ${revokeNote}` : ""}`}
             confirmLabel="Revoke link"
             destructive
             variant="danger"

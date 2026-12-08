@@ -9,7 +9,7 @@ import { getSignageDownload, getSignagePreview, getTableNumberCardsDownload } fr
 import { SIGNAGE_FORMATS } from "@/lib/media/signage-formats";
 import { deriveAccentRoles } from "@/lib/theme/accents";
 import { themeStorage } from "@/test/storage";
-import { decodeSvgQr } from "@/test/qr-decode";
+import { decodedDestination, decodeSvgQr } from "@/test/qr-decode";
 import type { EventRow } from "@/lib/db/types";
 
 /**
@@ -103,7 +103,7 @@ describe("signage (real Postgres + Storage)", { timeout: 120_000 }, () => {
       const svg = await getSignagePreview(hostAId, event.id, format, ORIGIN);
       expect(svg).toContain(PLACEHOLDER);
       expect(svg).not.toContain(`${ORIGIN}/e/`);
-      expect(await decodeSvgQr(svg!)).toBeNull();
+      expect(await decodedDestination(svg!)).toBeNull();
       expectNoSecrets(svg!, event);
     }
     const after = (await getEventForHost(hostAId, event.id))!;
@@ -121,7 +121,7 @@ describe("signage (real Postgres + Storage)", { timeout: 120_000 }, () => {
       const svg = (await getSignagePreview(hostAId, event.id, format, ORIGIN))!;
       expect(svg).not.toContain(corrupt.event_token!);
       expect(svg).toContain(PLACEHOLDER);
-      expect(await decodeSvgQr(svg)).toBeNull();
+      expect(await decodedDestination(svg)).toBeNull();
     }
   });
 
@@ -239,7 +239,7 @@ describe("signage (real Postgres + Storage)", { timeout: 120_000 }, () => {
       expect(preview).toContain(PLACEHOLDER);
       expect(preview).not.toContain(oldToken);
       expect(preview).not.toContain(rotated.event_token!);
-      expect(await decodeSvgQr(preview)).toBeNull();
+      expect(await decodedDestination(preview)).toBeNull();
     }
   });
 
@@ -289,7 +289,7 @@ describe("signage (real Postgres + Storage)", { timeout: 120_000 }, () => {
       expect(await getTableNumberCardsDownload(hostAId, draftEvent.id, "10", ORIGIN)).toBeNull();
       const draftPreview = (await getSignagePreview(hostAId, draftEvent.id, "table-number", ORIGIN))!;
       expect(draftPreview).toContain(PLACEHOLDER);
-      expect(await decodeSvgQr(draftPreview)).toBeNull();
+      expect(await decodedDestination(draftPreview)).toBeNull();
 
       const paid = await update((await activated()).id, { plan: "celebration" });
       expect(await getTableNumberCardsDownload(hostBId, paid.id, "10", ORIGIN)).toBeNull();
