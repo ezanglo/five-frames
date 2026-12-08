@@ -1,11 +1,12 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { Download, Share } from "lucide-react";
+import { Download, Sparkles } from "lucide-react";
 import { Button } from "@/components/ff/button";
 import { PhotoViewer, type ViewerPhoto } from "@/components/ff/photo-viewer";
 import { ShotNumber, SHOTS_PER_GUEST } from "@/components/ff/shots";
 import { formatEventTime } from "@/lib/events/format";
+import { KEEPSAKE_CONTROLS } from "@/lib/keepsakes/labels";
 import { FullSetCard, useKeepsakePicker, type GuestKeepsakes } from "./keepsakes";
 import {
   filenameFromSignedUrl,
@@ -30,8 +31,8 @@ export type OwnPhoto = {
  * the dark viewer. A guest always keeps this private, downloadable view of their own captures,
  * independent of gallery visibility and after capture closes (product.md §8.3, §13).
  *
- * Keepsakes are offered only when the host allows them (product.md §10.3): each row's share
- * button and the viewer's Keepsake group open the "Make a keepsake" picker for that photo. A
+ * Keepsakes are offered only when the host allows them (product.md §10.3): each row's labelled
+ * Keepsake button and the viewer's Make a keepsake button open the picker for that photo. A
  * keepsake is a separate image; the original download stays its own action.
  */
 export function OwnPhotoList({
@@ -68,8 +69,8 @@ export function OwnPhotoList({
     <div className="flex flex-col gap-3">
       {keepsakes && (
         <p className="-mt-1 text-caption font-medium text-ink-muted">
-          <span className="lg:hidden">Tap a photo to see it, share it as a keepsake, or save the original.</span>
-          <span className="hidden lg:inline">Open a photo to see it, share it as a keepsake, or save the original.</span>
+          <span className="lg:hidden">Tap a photo to see it or save the original. Keepsake makes a new image from it.</span>
+          <span className="hidden lg:inline">Open a photo to see it or save the original. Keepsake makes a new image from it.</span>
         </p>
       )}
       {/* Phones: a compact list (DS05 photo list row). Desktop: the same rows become photo
@@ -113,12 +114,13 @@ export function OwnPhotoList({
               {keepsakes && photo.displayUrl && (
                 <Button
                   variant="secondary"
-                  size="icon"
+                  size="sm"
                   onClick={() => openFor(photo)}
-                  aria-label={`Make a keepsake of shot ${photo.slotIndex + 1}`}
-                  className="lg:absolute lg:top-2 lg:right-2 lg:shadow-card"
+                  aria-label={`${KEEPSAKE_CONTROLS.rowEntry.label}: make a keepsake of shot ${photo.slotIndex + 1}`}
+                  className="h-11 shrink-0 lg:absolute lg:top-2 lg:right-2 lg:shadow-card"
                 >
-                  <Share />
+                  <Sparkles aria-hidden />
+                  {KEEPSAKE_CONTROLS.rowEntry.label}
                 </Button>
               )}
             </li>
@@ -151,21 +153,16 @@ export function OwnPhotoList({
 }
 
 /**
- * The own-photo viewer's Keepsake group (board §07 state 2): Share (the accent action) and Save
- * keepsake. Both open the picker, where the guest chooses the style first.
+ * The own-photo viewer's Keepsake group (amended 2026-12-08): one **Make a keepsake** button that
+ * opens the picker. It is named for what it does. Share and Save image live in the picker, where
+ * they really share and save (lib/keepsakes/labels.ts).
  */
 export function KeepsakeViewerActions({ onOpen }: { onOpen: () => void }) {
   return (
-    <>
-      <Button size="md" className="flex-1" onClick={onOpen}>
-        <Share aria-hidden />
-        Share
-      </Button>
-      <Button variant="frosted" size="md" className="flex-1" onClick={onOpen}>
-        <Download aria-hidden />
-        Save keepsake
-      </Button>
-    </>
+    <Button size="md" className="flex-1" onClick={onOpen}>
+      <Sparkles aria-hidden />
+      {KEEPSAKE_CONTROLS.viewerEntry.label}
+    </Button>
   );
 }
 

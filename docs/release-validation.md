@@ -361,6 +361,13 @@ applied first, with the user's approval. Signage layouts changed: the QR plate i
 QR format, poster and table-number card, and every format has a join line. HOST-12 and the
 signage print-and-scan checks rerun.
 
+### Keepsake labels (pilot feedback #1, 2026-12-09) — KEEP-L1 new; GAL keepsake cases read the new labels
+
+Built on `feat/pilot-feedback`, not deployed. No migration. Guest UI only: entry points are
+"Keepsake" and "Make a keepsake", the picker's buttons are Share and Save image, and the picker
+offers "This photo · Your five" as two option cards. Wherever an older case says "Share" or "Save"
+on the row or the viewer, read the new labels.
+
 ### Occasions and looks (D31, 2026-12-09) — LOOK-01, LOOK-02, LOOK-03 new; keepsake and signage cases rerun
 
 Built on `feat/pilot-feedback`, not deployed. Migration `20261209010000_occasions_and_looks.sql`
@@ -1259,6 +1266,28 @@ Open gallery links on a phone that is **not** signed in as host A.
 - **Result:** NOT RUN
 - **Evidence / notes:** Local integration tests cover the limit, a 120-guest venue with the right
   code never paused, concurrent failures counted exactly, and pruning.
+
+#### KEEP-L1 · Keepsake labels and the This photo · Your five choice (amended guest flow)
+- **Where:** a deployed build on a real phone (HUMAN-ONLY for the share sheet), plus one in-app
+  browser (Messenger or Instagram) for the no-share-sheet line.
+- **Steps:**
+  1. As a guest with sharing on, keep two photos. On the completion / Your photos list, check each
+     row has a labelled **Keepsake** button, not a bare share icon.
+  2. Open a photo. The viewer's Keepsake group has one **Make a keepsake** button. The Original
+     photo row says "Exactly as you took it" with Download.
+  3. Open the picker from a photo while capture is open. Above the stage are two options,
+     **This photo** and **Your five**, with thumbnails. Switch between them.
+  4. Keep five photos, then tap the "See them together" card. The picker opens on Your five with
+     no This photo option.
+  5. In the picker, check the buttons read **Share** and **Save image**. Tap Share: the share
+     sheet opens. Tap Save image: the JPEG downloads.
+  6. In an in-app browser, open the picker.
+- **PASS when:** no control labelled Share or Save only opens the picker. Share always opens the
+  share sheet, and Save image always downloads. In the in-app browser, Share is hidden, Save image
+  is the primary, and the line reads "This browser can’t send straight to other apps. Save the
+  image, then share it from your Photos." with no suggestion to switch browsers.
+- **Result:** NOT RUN
+- **Evidence / notes:** `lib/keepsakes/labels.test.ts` holds the labels to their actions.
 
 #### LOOK-01 · Occasion and look in Create and Settings (criteria 99, 100, 102)
 - **Where:** local or deployed build, a host browser at 1280 and 390 wide. Browser automation may

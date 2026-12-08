@@ -13,7 +13,6 @@ import {
 import { useRouter } from "next/navigation";
 import { Check, ChevronLeft, Download, Info, RefreshCw, Share, X } from "lucide-react";
 import { Button, ButtonAnchor } from "@/components/ff/button";
-import { SegmentedTabs, tabPanelProps } from "@/components/ff/look/segmented-tabs";
 import { accentCssVars, type AccentKey } from "@/lib/theme/accents";
 import {
   buildFullSetKeepsakeInput,
@@ -22,6 +21,12 @@ import {
   type KeepsakeContext,
 } from "@/lib/keepsakes/context";
 import { keepsakeFilename } from "@/lib/keepsakes/filename";
+import {
+  FAMILY_CHOICE_LABELS,
+  KEEPSAKE_CONTROLS,
+  KEEPSAKE_PICKER_TITLE,
+  NO_SHARE_SHEET_LINE,
+} from "@/lib/keepsakes/labels";
 import {
   preselectedStyle,
   stylesForPlan,
@@ -226,6 +231,7 @@ export function KeepsakePicker({
   const saveHref = `${routeFor(family, style)}?download=1`;
   const styles = stylesForPlan(family, features);
   const fivePhotos = family === "fullSet" ? (complete ? fullSetPhotos : fullSetPreviewPhotos) : null;
+  const fivePhotosForChoice = complete ? fullSetPhotos : fullSetPreviewPhotos;
 
   const preview = (fit: "width" | "contain", source: "display" | "thumbnail", s: KeepsakeStyleId, className?: string) => {
     if (family === "single") {
@@ -269,23 +275,19 @@ export function KeepsakePicker({
         : current.status === "failed"
           ? "We couldn’t get this keepsake ready. Your photo is safe. Check your connection and try again."
           : shareBlocked
-            ? "This browser can’t open the share menu, so the keepsake saves to your phone."
+            ? NO_SHARE_SHEET_LINE
             : current.status === "preparing"
               ? "Getting it ready…"
               : "Ready to share.";
 
-  const familySwitch = !host && fullSetOpen && (
-    <SegmentedTabs
-      idBase={idBase}
-      label="Keepsake of"
-      size="sm"
+  // "This photo · Your five" (amended): only from a photo, and only while the five can be made or
+  // previewed. Opened from the "Your five" card there is no photo to offer, so no choice at all.
+  const familySwitch = !host && fullSetOpen && initialFamily === "single" && fivePhotosForChoice && (
+    <FamilyChoice
       value={family}
       onChange={switchFamily}
-      className="w-full"
-      tabs={[
-        { id: "single", label: "One photo" },
-        { id: "fullSet", label: "Your five" },
-      ]}
+      photoThumb={photo.thumbnailUrl}
+      fiveThumbs={fivePhotosForChoice.map((p) => p.thumbnailUrl)}
     />
   );
 
@@ -297,11 +299,11 @@ export function KeepsakePicker({
       <div className="flex gap-3">
         <Button size="md" className="flex-1" disabled aria-disabled>
           <Share aria-hidden />
-          Share
+          {KEEPSAKE_CONTROLS.share.label}
         </Button>
         <Button variant="secondary" size="md" className="flex-1" disabled aria-disabled>
           <Download aria-hidden />
-          Save
+          {KEEPSAKE_CONTROLS.save.label}
         </Button>
       </div>
     </div>
@@ -343,7 +345,7 @@ export function KeepsakePicker({
             onClick={onShare}
           >
             {current.status === "ready" ? <Share aria-hidden /> : <RefreshCw className="animate-spin motion-reduce:animate-none" aria-hidden />}
-            {current.status === "ready" ? "Share" : "Getting it ready…"}
+            {current.status === "ready" ? KEEPSAKE_CONTROLS.share.label : "Getting it ready…"}
           </Button>
         ) : null}
         <ButtonAnchor
@@ -354,7 +356,7 @@ export function KeepsakePicker({
           onClick={() => setTimeout(() => setNote("saved"), 400)}
         >
           <Download aria-hidden />
-          {shareBlocked ? "Save keepsake" : "Save"}
+          {KEEPSAKE_CONTROLS.save.label}
         </ButtonAnchor>
       </div>
     </div>
@@ -402,13 +404,13 @@ export function KeepsakePicker({
             <X className="size-5" />
           </button>
           <h2 id={`${idBase}-title`} className="text-label font-bold lg:font-heading lg:text-title lg:font-semibold">
-            Make a keepsake
+            {KEEPSAKE_PICKER_TITLE}
           </h2>
         </div>
         {familySwitch}
         <p className="-mt-1 text-center text-caption font-medium text-ink-muted lg:text-left">{subtitle}</p>
 
-        <div {...(familySwitch ? tabPanelProps(idBase, family) : {})} className="flex min-h-0 flex-1 flex-col gap-4">
+        <div className="flex min-h-0 flex-1 flex-col gap-4">
           {/* Mobile stage. */}
           <div className="flex min-h-0 flex-1 items-center justify-center rounded-2xl bg-surface-stage p-4 lg:hidden">
             <div key={key} className="flex size-full animate-in fade-in duration-150 motion-reduce:animate-none">
@@ -432,6 +434,94 @@ export function KeepsakePicker({
 
         {!host && <OriginalsRow family={family} photo={photo} fivePhotos={fivePhotos} />}
       </div>
+    </div>
+  );
+}
+
+/**
+ * The family choice above the stage (design-direction → "Full Set keepsakes → Guest experience",
+ * amended): two large options, each with a small picture of what it's made from: the photo
+ * tapped, or the five fanned out. No count, progress or "take more" copy. A radiogroup, so arrow
+ * keys move between the two.
+ */
+function FamilyChoice({
+  value,
+  onChange,
+  photoThumb,
+  fiveThumbs,
+}: {
+  value: KeepsakeFamily;
+  onChange: (family: KeepsakeFamily) => void;
+  photoThumb: string;
+  fiveThumbs: readonly string[];
+}) {
+  const refs = useRef<(HTMLButtonElement | null)[]>([]);
+  const options: { id: KeepsakeFamily; label: string; thumb: ReactNode }[] = [
+    {
+      id: "single",
+      label: FAMILY_CHOICE_LABELS.single,
+      thumb: (
+        // eslint-disable-next-line @next/next/no-img-element -- short-lived signed url
+        <img src={photoThumb} alt="" className="size-9 rounded-[4px] object-cover ring-1 ring-black/10" />
+      ),
+    },
+    {
+      id: "fullSet",
+      label: FAMILY_CHOICE_LABELS.fullSet,
+      thumb: (
+        <span className="relative block h-9 w-14">
+          {fiveThumbs.slice(0, 5).map((src, i) => (
+            // eslint-disable-next-line @next/next/no-img-element -- short-lived signed url
+            <img
+              key={i}
+              src={src}
+              alt=""
+              className="absolute top-0.5 size-8 rounded-[3px] object-cover ring-1 ring-white"
+              style={{ left: i * 6, transform: `rotate(${(i - 2) * 5}deg)`, zIndex: i }}
+            />
+          ))}
+        </span>
+      ),
+    },
+  ];
+
+  function onKeyDown(event: KeyboardEvent<HTMLButtonElement>, index: number) {
+    if (!["ArrowRight", "ArrowLeft", "ArrowUp", "ArrowDown"].includes(event.key)) return;
+    event.preventDefault();
+    const next = index === 0 ? 1 : 0;
+    onChange(options[next].id);
+    refs.current[next]?.focus();
+  }
+
+  return (
+    <div role="radiogroup" aria-label="Make a keepsake of" className="grid grid-cols-2 gap-2">
+      {options.map((option, index) => {
+        const selected = option.id === value;
+        return (
+          <button
+            key={option.id}
+            ref={(node) => {
+              refs.current[index] = node;
+            }}
+            type="button"
+            role="radio"
+            aria-checked={selected}
+            tabIndex={selected ? 0 : -1}
+            onClick={() => onChange(option.id)}
+            onKeyDown={(e) => onKeyDown(e, index)}
+            className={cn(
+              "ff-focus flex min-h-14 items-center gap-3 rounded-xl border px-3 py-2 text-left transition-colors",
+              selected ? "border-brand bg-brand-tint ring-[1.5px] ring-brand" : "border-line hover:bg-surface-subtle",
+            )}
+          >
+            <span aria-hidden className="shrink-0">
+              {option.thumb}
+            </span>
+            <span className="min-w-0 flex-1 truncate text-label font-bold text-ink">{option.label}</span>
+            {selected && <Check className="size-4 shrink-0 text-brand-ink" aria-hidden />}
+          </button>
+        );
+      })}
     </div>
   );
 }

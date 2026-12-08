@@ -541,7 +541,10 @@ Rules for all five:
 
 ### Guest keepsake flow
 
-> **Amendment approved 2026-12-08 (pilot feedback, not yet built).** In the pilot, guests read
+> **Amendment approved 2026-12-08 (pilot feedback); built 2026-12-09 on `feat/pilot-feedback`,
+> not deployed.** Labels live in `lib/keepsakes/labels.ts`, held by `labels.test.ts`. The row
+> button carries a sparkle icon plus "Keepsake", and the family choice is two option cards with
+> thumbnails (`FamilyChoice` in `keepsake-picker.tsx`). In the pilot, guests read
 > keepsakes as "it just downloads" and needed help to find the five-photo keepsake. The entry
 > buttons were labelled Share and Save but only opened the picker, and with no share sheet the
 > picker's only action was a download. The bullets marked *(amended)* here and in "Full Set
