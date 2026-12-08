@@ -81,8 +81,9 @@ appending narrative.
 
 From the pilot events. Specified and approved by the user on 2026-12-08 (D31 and D32 Accepted,
 the design-direction.md amendments approved). Nothing is built. Building waits for the user's
-explicit go-ahead. Suggested order: the test-database split, then #1, #2, and #3 once its design
-board exists.
+explicit go-ahead. Build order (changed by the user, 2026-12-09): the test-database split, then
+#2 join code, #3 occasions and looks, and #1 keepsake labels last. Nothing depends on #1, and its
+real-device recheck joins the one pass after all three.
 
 | # | Change | Where it's specified | Needs |
 |---|---|---|---|
