@@ -2034,10 +2034,10 @@ Weighted toward the invariants, not toward coverage percentage.
   deterministic integration tests need it.
 - Schema changes are migrations in `supabase/migrations/`, applied forward. No ad-hoc dashboard edits.
 
-**Function region (found in Slice 16):** the Vercel project runs functions in its default US East
-region (`iad1`) while Supabase is in `ap-southeast-1`, so every query and storage read crosses the
-Pacific. Function placement should be reconciled with the database region before real production
-traffic (a deployment-configuration step, recorded in docs/progress.md).
+**Function region:** functions run in Singapore (`sin1`), next to Supabase in `ap-southeast-1`,
+pinned by `"regions": ["sin1"]` in `vercel.json`. Until 2026-12-08 they ran in Vercel's default
+US East region (`iad1`, found in Slice 16), so every query and storage read crossed the Pacific.
+Keep the function region and the database region together.
 
 The development Supabase project (`five-frames-dev`) is provisioned (Slice 1). Vercel, production
 Supabase, and PayMongo are not yet provisioned — each happens in the slice that first requires it.
