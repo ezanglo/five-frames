@@ -1,3 +1,6 @@
+import { effectiveLook } from "@/lib/looks/registry";
+import type { LookDefinition } from "@/lib/looks/schema";
+import type { PlanId } from "@/lib/plans/registry";
 import { deriveAccentRoles, type AccentRoles } from "@/lib/theme/accents";
 import type { FullSetStyleId, SingleStyleId } from "./styles";
 
@@ -31,7 +34,11 @@ export type KeepsakeDate = {
 
 export type KeepsakeContext = {
   event: { name: string; date: KeepsakeDate | null; hashtag: string | null };
-  theme: { accent: AccentRoles; image: KeepsakeImageRef | null };
+  /**
+   * `look` is a registry definition (D31): closed tokens from bundled files, never host input. It
+   * dresses the composition; it never reaches a photo.
+   */
+  theme: { accent: AccentRoles; image: KeepsakeImageRef | null; look: LookDefinition };
 };
 
 /** The one guest photo of a Single-photo keepsake, with its true (upright) dimensions. */
@@ -92,10 +99,16 @@ export type KeepsakeEventSource = {
   event_date: string | null;
   hashtag: string | null;
   accent_color: string;
+  /** The occasion and chosen look (D31). Absent = Other with no look chosen = FiveFrames Original. */
+  occasion?: string | null;
+  look?: string | null;
+  /** Gates the look: a Free event renders only default looks (criterion 104). */
+  plan?: PlanId | null;
 };
 
 /**
- * The shared context. Copies exactly the name, date, hashtag and accent; the theme image is passed
+ * The shared context. Copies exactly the name, date, hashtag, accent and the resolved look (from
+ * the occasion, the chosen look and the plan's gate); the theme image is passed
  * in separately, already authorized and prepared by the caller.
  */
 export function buildKeepsakeContext(
@@ -112,6 +125,7 @@ export function buildKeepsakeContext(
     theme: {
       accent: deriveAccentRoles(event.accent_color),
       image: themeImage ? { src: themeImage.src } : null,
+      look: effectiveLook({ occasion: event.occasion, look: event.look, plan: event.plan }),
     },
   };
 }

@@ -61,13 +61,13 @@ describe("marketing facts come from the product", () => {
     expect(standard.heading).toBe("Everything in Free, plus");
     expect(texts(standard)).toEqual({
       "Room for your event": ["Up to 100 guests", "Up to 500 photos", "Hosted for 6 months"],
-      "Signage and keepsakes": ["Print-ready QR card and poster files", "Print-ready numbered table cards", "All keepsake styles"],
+      "Signage and keepsakes": ["Print-ready QR card and poster files", "Print-ready numbered table cards", "All keepsake styles", "Every look for keepsakes and signage"],
       "Running your event": ["Download all as ZIP files"],
     });
     expect(premium.heading).toBe("Everything in Free, plus");
     expect(texts(premium)).toEqual({
       "Room for your event": ["Up to 300 guests", "Up to 1,500 photos", "Hosted for 12 months"],
-      "Signage and keepsakes": ["Print-ready QR card and poster files", "Print-ready numbered table cards", "All keepsake styles"],
+      "Signage and keepsakes": ["Print-ready QR card and poster files", "Print-ready numbered table cards", "All keepsake styles", "Every look for keepsakes and signage"],
       "Running your event": [
         "Download all as ZIP files",
         "Save to Google Drive",

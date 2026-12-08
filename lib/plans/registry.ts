@@ -37,12 +37,15 @@ export type PlanFeatures = {
   allKeepsakeStyles: boolean;
   /** Numbered table cards with the event QR (product.md §11.3; built in Slice 24). */
   tableNumberCards: boolean;
+  /** Every look (D31). Without it: each occasion's default look (product.md §15.3.1). */
+  allLooks: boolean;
 };
 
 const PAID_FEATURES: PlanFeatures = {
   printSignage: true,
   allKeepsakeStyles: true,
   tableNumberCards: true,
+  allLooks: true,
 };
 
 export type Plan = {
@@ -81,6 +84,7 @@ export const PLANS: Record<PlanId, Plan> = {
       printSignage: false,
       allKeepsakeStyles: false,
       tableNumberCards: false,
+      allLooks: false,
     },
   }),
   intimate: plan({

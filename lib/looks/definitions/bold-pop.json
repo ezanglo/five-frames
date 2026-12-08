@@ -1,0 +1,38 @@
+{
+  "id": "bold-pop",
+  "version": 1,
+  "label": "Bold pop",
+  "description": "Big grotesk capitals and chunky color blocks at the corners. Loud on purpose.",
+  "occasions": [
+    "birthday",
+    "party"
+  ],
+  "defaultFor": [
+    "party"
+  ],
+  "typography": {
+    "display": "space-grotesk-700",
+    "accentFace": "space-grotesk-700",
+    "case": "upper",
+    "tracking": -0.01,
+    "scale": 0.9
+  },
+  "palette": {
+    "paper": "#FFFFFF",
+    "ink": "#0F0F0F",
+    "muted": "#5C5C5C",
+    "night": "#0F0F0F",
+    "deep": "#0F0F0F",
+    "detail": "#0F0F0F"
+  },
+  "surface": {
+    "texture": "none"
+  },
+  "ornaments": {
+    "keepsake": "pop-blocks",
+    "signage": "pop-blocks"
+  },
+  "themeImage": "standard",
+  "accentUse": "ornament",
+  "suggestedAccent": "coral"
+}

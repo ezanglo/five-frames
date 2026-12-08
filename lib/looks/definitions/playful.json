@@ -1,0 +1,36 @@
+{
+  "id": "playful",
+  "version": 1,
+  "label": "Playful",
+  "description": "Rounded type on dotted paper, a border of dots.",
+  "occasions": [
+    "birthday",
+    "christening"
+  ],
+  "defaultFor": [],
+  "typography": {
+    "display": "fredoka-600",
+    "accentFace": "fredoka-600",
+    "case": "as-typed",
+    "tracking": 0,
+    "scale": 1.04
+  },
+  "palette": {
+    "paper": "#FFFDF7",
+    "ink": "#22202B",
+    "muted": "#605D6B",
+    "night": "#22202B",
+    "deep": "#22202B",
+    "detail": "#9C96B0"
+  },
+  "surface": {
+    "texture": "dots"
+  },
+  "ornaments": {
+    "keepsake": "dots-border",
+    "signage": "dots-border"
+  },
+  "themeImage": "standard",
+  "accentUse": "ornament",
+  "suggestedAccent": "teal"
+}

@@ -92,6 +92,7 @@ const FEATURE_LINES: Record<keyof Plan["features"], { group: PaidGroup; text: st
   printSignage: { group: "look", text: "Print-ready QR card and poster files" },
   tableNumberCards: { group: "look", text: "Print-ready numbered table cards" },
   allKeepsakeStyles: { group: "look", text: "All keepsake styles" },
+  allLooks: { group: "look", text: "Every look for keepsakes and signage" },
 };
 
 /**

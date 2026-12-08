@@ -1,0 +1,36 @@
+{
+  "id": "filipiniana",
+  "version": 1,
+  "label": "Filipiniana",
+  "description": "Piña-ivory paper, spaced serif capitals and a calado-style lace border.",
+  "occasions": [
+    "wedding",
+    "debut"
+  ],
+  "defaultFor": [],
+  "typography": {
+    "display": "cormorant-600",
+    "accentFace": "cormorant-600",
+    "case": "upper",
+    "tracking": 0.1,
+    "scale": 0.84
+  },
+  "palette": {
+    "paper": "#FBF7EE",
+    "ink": "#2A2118",
+    "muted": "#6B6051",
+    "night": "#221B14",
+    "deep": "#221B14",
+    "detail": "#B0915C"
+  },
+  "surface": {
+    "texture": "linen"
+  },
+  "ornaments": {
+    "keepsake": "calado-border",
+    "signage": "calado-border"
+  },
+  "themeImage": "hero",
+  "accentUse": "marks",
+  "suggestedAccent": "marigold"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "retro",
+  "version": 1,
+  "label": "Retro",
+  "description": "A warm display serif on cream, with seventies stripes along the edges.",
+  "occasions": [
+    "birthday",
+    "reunion"
+  ],
+  "defaultFor": [],
+  "typography": {
+    "display": "dm-serif-400",
+    "accentFace": "dm-serif-400",
+    "case": "as-typed",
+    "tracking": -0.01,
+    "scale": 1.02
+  },
+  "palette": {
+    "paper": "#FBF4E6",
+    "ink": "#2B1D14",
+    "muted": "#6B5A4B",
+    "night": "#2B1D14",
+    "deep": "#2B1D14",
+    "detail": "#C9762E"
+  },
+  "surface": {
+    "texture": "grain"
+  },
+  "ornaments": {
+    "keepsake": "retro-stripes",
+    "signage": "retro-stripes"
+  },
+  "themeImage": "standard",
+  "accentUse": "ornament",
+  "suggestedAccent": "coral"
+}

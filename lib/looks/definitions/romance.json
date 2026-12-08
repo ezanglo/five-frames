@@ -1,0 +1,36 @@
+{
+  "id": "romance",
+  "version": 1,
+  "label": "Romance",
+  "description": "The name in a flowing script on blush-white, a single hairline keyline. Built around a prenup photo.",
+  "occasions": [
+    "wedding",
+    "debut"
+  ],
+  "defaultFor": [],
+  "typography": {
+    "display": "great-vibes-400",
+    "accentFace": "cormorant-600",
+    "case": "as-typed",
+    "tracking": 0,
+    "scale": 1.3
+  },
+  "palette": {
+    "paper": "#FDF8F6",
+    "ink": "#2B1F22",
+    "muted": "#6D5D61",
+    "night": "#231A1D",
+    "deep": "#231A1D",
+    "detail": "#C2A08F"
+  },
+  "surface": {
+    "texture": "none"
+  },
+  "ornaments": {
+    "keepsake": "keyline",
+    "signage": "keyline"
+  },
+  "themeImage": "hero",
+  "accentUse": "marks",
+  "suggestedAccent": "rose"
+}

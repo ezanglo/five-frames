@@ -1,0 +1,36 @@
+{
+  "id": "glam",
+  "version": 1,
+  "label": "Glam",
+  "description": "Playfair with a little sparkle: four-point stars at the edges, near-black evening field.",
+  "occasions": [
+    "debut",
+    "party"
+  ],
+  "defaultFor": [],
+  "typography": {
+    "display": "playfair-700",
+    "accentFace": "playfair-700",
+    "case": "as-typed",
+    "tracking": -0.01,
+    "scale": 1
+  },
+  "palette": {
+    "paper": "#FFFFFF",
+    "ink": "#17121A",
+    "muted": "#655D68",
+    "night": "#0E0B12",
+    "deep": "#0E0B12",
+    "detail": "#C9A86A"
+  },
+  "surface": {
+    "texture": "none"
+  },
+  "ornaments": {
+    "keepsake": "sparkles",
+    "signage": "sparkles"
+  },
+  "themeImage": "hero",
+  "accentUse": "ornament",
+  "suggestedAccent": "rose"
+}

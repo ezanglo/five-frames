@@ -1,0 +1,38 @@
+{
+  "id": "original",
+  "version": 1,
+  "label": "FiveFrames Original",
+  "description": "FiveFrames' own design: Fraunces on clean white, the accent doing the talking.",
+  "occasions": [
+    "party",
+    "other"
+  ],
+  "defaultFor": [
+    "other"
+  ],
+  "typography": {
+    "display": "fraunces-600",
+    "accentFace": "fraunces-600",
+    "case": "as-typed",
+    "tracking": null,
+    "scale": 1
+  },
+  "palette": {
+    "paper": "#FFFFFF",
+    "ink": "#15141A",
+    "muted": "#6B6A75",
+    "night": "#141414",
+    "deep": "#15121F",
+    "detail": "#6B6A75"
+  },
+  "surface": {
+    "texture": "none"
+  },
+  "ornaments": {
+    "keepsake": "none",
+    "signage": "none"
+  },
+  "themeImage": "standard",
+  "accentUse": "marks",
+  "suggestedAccent": null
+}

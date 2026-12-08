@@ -1,0 +1,36 @@
+{
+  "id": "mono",
+  "version": 1,
+  "label": "Mono",
+  "description": "Black and white, wide-spaced capitals, nothing else. Lets the photos speak.",
+  "occasions": [
+    "corporate",
+    "other"
+  ],
+  "defaultFor": [],
+  "typography": {
+    "display": "space-grotesk-700",
+    "accentFace": "space-grotesk-700",
+    "case": "upper",
+    "tracking": 0.06,
+    "scale": 0.82
+  },
+  "palette": {
+    "paper": "#FFFFFF",
+    "ink": "#000000",
+    "muted": "#595959",
+    "night": "#000000",
+    "deep": "#000000",
+    "detail": "#000000"
+  },
+  "surface": {
+    "texture": "none"
+  },
+  "ornaments": {
+    "keepsake": "none",
+    "signage": "none"
+  },
+  "themeImage": "quiet",
+  "accentUse": "marks",
+  "suggestedAccent": "midnight"
+}

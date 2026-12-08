@@ -11,8 +11,10 @@ import {
   type SlotRect,
 } from "../geometry";
 import { Lockup, ON_LIGHT, oneColour, Wordmark } from "./brand";
-import { DEEP_NIGHT, Img, INK, MUTED, ShadowedBox, SLOT_FILL, WHITE, withAlpha, type ShadowSpec } from "./parts";
-import { bodyFont, clamp, ellipsis, headingFont, type KeepsakeTarget } from "./target";
+import type { OrnamentTone } from "@/lib/looks/ornaments";
+import { displayName, lookLayers, nameType } from "./look";
+import { Img, ShadowedBox, SLOT_FILL, WHITE, withAlpha, type ShadowSpec } from "./parts";
+import { bodyFont, clamp, ellipsis, type KeepsakeTarget } from "./target";
 
 /**
  * The five Full Set keepsake styles (docs/design-direction.md → "Full Set keepsakes", board
@@ -72,7 +74,22 @@ export function FullSetKeepsake({ input, target, shadows }: Props) {
   }
 }
 
-function Canvas({ children, background, target }: { children: ReactNode; background: string; target: KeepsakeTarget }) {
+/** The canvas, dressed by the look (D31): texture under everything, edge ornament in the band. */
+function Canvas({
+  children,
+  background,
+  target,
+  input,
+  tone,
+}: {
+  children: ReactNode;
+  background: string;
+  target: KeepsakeTarget;
+  input: FullSetKeepsakeInput;
+  tone: OrnamentTone;
+}) {
+  const { look, accent } = input.theme;
+  const layers = lookLayers(look, accent, FULL_SET_CANVAS, tone, input.style);
   return (
     <div
       style={{
@@ -83,10 +100,12 @@ function Canvas({ children, background, target }: { children: ReactNode; backgro
         overflow: "hidden",
         background,
         fontFamily: bodyFont(target),
-        color: INK,
+        color: look.palette.ink,
       }}
     >
+      {layers.texture && <Img src={layers.texture} width={FULL_SET_CANVAS.width} height={FULL_SET_CANVAS.height} style={{ position: "absolute", left: 0, top: 0 }} />}
       {children}
+      {layers.ornament && <Img src={layers.ornament} width={FULL_SET_CANVAS.width} height={FULL_SET_CANVAS.height} style={{ position: "absolute", left: 0, top: 0 }} />}
     </div>
   );
 }
@@ -159,11 +178,12 @@ function Meta({
 
 function Signature({ input, target }: Props) {
   const { event, theme, photos } = input;
+  const look = theme.look;
   const slots = FULL_SET_SLOTS.signature;
   const square = slots[4];
   const seal = THEME_IMAGE_BOXES.signature!;
   return (
-    <Canvas background={WHITE} target={target}>
+    <Canvas background={look.palette.paper} target={target} input={input} tone="paper">
       {/* Colour lives in the centre: a 10 px accent mat around the closing square. */}
       <div style={{ position: "absolute", left: square.x - 10, top: square.y - 10, width: square.width + 20, height: square.height + 20, display: "flex", background: theme.accent.base, borderRadius: 6 }} />
       {photos.map((photo, i) => (
@@ -171,19 +191,19 @@ function Signature({ input, target }: Props) {
       ))}
       <div style={{ position: "absolute", left: 72, right: 260, top: 1304, height: 496, display: "flex", flexDirection: "row", alignItems: "center", gap: 36 }}>
         {theme.image && (
-          <div style={{ display: "flex", width: seal.width, height: seal.height, borderRadius: 64, overflow: "hidden", flexShrink: 0, boxShadow: `0 0 0 6px ${WHITE}, 0 0 0 8px ${theme.accent.tint}` }}>
+          <div style={{ display: "flex", width: seal.width, height: seal.height, borderRadius: 64, overflow: "hidden", flexShrink: 0, boxShadow: `0 0 0 6px ${look.palette.paper}, 0 0 0 8px ${theme.accent.tint}` }}>
             <Img src={theme.image.src} width={seal.width} height={seal.height} focus={seal.focus} />
           </div>
         )}
         <div style={{ display: "flex", flexDirection: "column", gap: 18, minWidth: 0, flexShrink: 1 }}>
-          <div style={{ ...clamp(target, 2), fontFamily: headingFont(target), fontWeight: 600, fontSize: nameSize(event.name, NAME_STEPS.signature), lineHeight: 1.06, letterSpacing: "-0.01em", color: INK }}>
-            {event.name}
+          <div style={{ ...clamp(target, 2), ...nameType(look, target, { fontSize: nameSize(event.name, NAME_STEPS.signature), lineHeight: 1.06, letterSpacing: "-0.01em" }), color: look.palette.ink }}>
+            {displayName(look, event.name)}
           </div>
           <Meta
             date={event.date}
             hashtag={event.hashtag}
             size={30}
-            dateColor={MUTED}
+            dateColor={look.palette.muted}
             hashtagColor={theme.accent.ink}
             gap={17}
             rowGap={9}
@@ -200,13 +220,14 @@ function Signature({ input, target }: Props) {
 
 function Strip({ input, target, shadows }: Props) {
   const { event, theme, photos } = input;
+  const look = theme.look;
   const slots = FULL_SET_SLOTS.strip;
   const ground = THEME_IMAGE_BOXES.strip!;
   const onImage = Boolean(theme.image);
   const text = onImage ? WHITE : theme.accent.fillText;
   const inkText = text !== WHITE;
   return (
-    <Canvas background={onImage ? DEEP_NIGHT : theme.accent.fill} target={target}>
+    <Canvas background={onImage ? look.palette.deep : theme.accent.fill} target={target} input={input} tone={onImage ? "night" : "fill"}>
       {theme.image && (
         <>
           <Img src={theme.image.src} width={ground.width} height={ground.height} focus={ground.focus} style={{ position: "absolute", left: 0, top: 0 }} />
@@ -227,8 +248,8 @@ function Strip({ input, target, shadows }: Props) {
       )}
       <div style={{ position: "absolute", left: 612, right: 96, bottom: 96, display: "flex", flexDirection: "column", gap: 22 }}>
         <div style={{ display: "flex", width: 56, height: 8, background: onImage ? theme.accent.base : text, opacity: onImage ? 1 : 0.9 }} />
-        <div style={{ ...clamp(target, 4), fontFamily: headingFont(target), fontWeight: 600, fontSize: nameSize(event.name, NAME_STEPS.strip), lineHeight: 1.02, letterSpacing: "-0.015em", color: text }}>
-          {event.name}
+        <div style={{ ...clamp(target, 4), ...nameType(look, target, { fontSize: nameSize(event.name, NAME_STEPS.strip), lineHeight: 1.02, letterSpacing: "-0.015em" }), color: text }}>
+          {displayName(look, event.name)}
         </div>
         {event.hashtag && (
           <div style={{ ...ellipsis(), fontWeight: 700, fontSize: 32, color: onImage ? theme.accent.onDark : text }}>{`#${event.hashtag}`}</div>
@@ -242,19 +263,20 @@ function Strip({ input, target, shadows }: Props) {
 
 function Grid({ input, target }: Props) {
   const { event, theme, photos } = input;
+  const look = theme.look;
   const slots = FULL_SET_SLOTS.grid;
   const text = theme.accent.fillText;
   const inkText = text !== WHITE;
   return (
-    <Canvas background={WHITE} target={target}>
+    <Canvas background={look.palette.paper} target={target} input={input} tone="paper">
       {photos.map((photo, i) => (
         <Slot key={i} rect={slots[i]} photo={photo} radius={4} />
       ))}
       {/* The sixth cell is the event's own end card, in the accent fill — never a photo. */}
       <div style={{ position: "absolute", left: 610, top: 1192, width: 526, height: 544, display: "flex", flexDirection: "column", justifyContent: "flex-end", padding: 44, background: theme.accent.fill, borderRadius: 4 }}>
         <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
-          <div style={{ ...clamp(target, 3), fontFamily: headingFont(target), fontWeight: 600, fontSize: nameSize(event.name, NAME_STEPS.grid), lineHeight: 1.04, letterSpacing: "-0.01em", color: text }}>
-            {event.name}
+          <div style={{ ...clamp(target, 3), ...nameType(look, target, { fontSize: nameSize(event.name, NAME_STEPS.grid), lineHeight: 1.04, letterSpacing: "-0.01em" }), color: text }}>
+            {displayName(look, event.name)}
           </div>
           <Meta
             date={event.date}
@@ -276,11 +298,12 @@ function Grid({ input, target }: Props) {
 
 function Spotlight({ input, target }: Props) {
   const { event, theme, photos } = input;
+  const look = theme.look;
   const slots = FULL_SET_SLOTS.spotlight;
   const band = THEME_IMAGE_BOXES.spotlight!;
   const base = theme.accent.base;
   return (
-    <Canvas background={WHITE} target={target}>
+    <Canvas background={look.palette.paper} target={target} input={input} tone="paper">
       {photos.map((photo, i) => (
         <Slot key={i} rect={slots[i]} photo={photo} radius={4} />
       ))}
@@ -292,14 +315,14 @@ function Spotlight({ input, target }: Props) {
           </>
         ) : (
           <>
-            <Fill width={band.width} height={band.height} style={{ background: DEEP_NIGHT }} />
+            <Fill width={band.width} height={band.height} style={{ background: look.palette.deep }} />
             <Fill width={band.width} height={band.height} style={{ backgroundImage: `radial-gradient(ellipse 70% 120% at 92% 0%, ${withAlpha(base, 0.6)} 0%, ${withAlpha(base, 0)} 70%)` }} />
           </>
         )}
       </div>
       <div style={{ position: "absolute", left: 64, right: 340, top: 1536, bottom: 0, display: "flex", flexDirection: "column", justifyContent: "center", gap: 14 }}>
-        <div style={{ ...clamp(target, 2), fontFamily: headingFont(target), fontWeight: 600, fontSize: nameSize(event.name, NAME_STEPS.spotlight), lineHeight: 1.05, letterSpacing: "-0.01em", color: WHITE }}>
-          {event.name}
+        <div style={{ ...clamp(target, 2), ...nameType(look, target, { fontSize: nameSize(event.name, NAME_STEPS.spotlight), lineHeight: 1.05, letterSpacing: "-0.01em" }), color: WHITE }}>
+          {displayName(look, event.name)}
         </div>
         <Meta
           date={event.date}
@@ -320,10 +343,11 @@ function Spotlight({ input, target }: Props) {
 
 function Prints({ input, target, shadows }: Props) {
   const { event, theme, photos } = input;
+  const look = theme.look;
   const slots = FULL_SET_SLOTS.prints;
   const texture = THEME_IMAGE_BOXES.prints!;
   return (
-    <Canvas background={theme.accent.tint} target={target}>
+    <Canvas background={theme.accent.tint} target={target} input={input} tone="paper">
       {theme.image && (
         <>
           <Img src={theme.image.src} width={texture.width} height={texture.height} focus={texture.focus} style={{ position: "absolute", left: 0, top: 0, opacity: 0.12 }} />
@@ -350,10 +374,10 @@ function Prints({ input, target, shadows }: Props) {
       })}
       <div style={{ position: "absolute", left: 640, right: 88, top: 1300, display: "flex", flexDirection: "column", gap: 18 }}>
         <div style={{ display: "flex", width: 48, height: 8, background: theme.accent.base }} />
-        <div style={{ ...clamp(target, 3), fontFamily: headingFont(target), fontWeight: 600, fontSize: nameSize(event.name, NAME_STEPS.prints), lineHeight: 1.05, letterSpacing: "-0.01em", color: INK }}>
-          {event.name}
+        <div style={{ ...clamp(target, 3), ...nameType(look, target, { fontSize: nameSize(event.name, NAME_STEPS.prints), lineHeight: 1.05, letterSpacing: "-0.01em" }), color: look.palette.ink }}>
+          {displayName(look, event.name)}
         </div>
-        {event.date && <div style={{ display: "flex", fontWeight: 600, fontSize: 28, color: MUTED }}>{event.date.label}</div>}
+        {event.date && <div style={{ display: "flex", fontWeight: 600, fontSize: 28, color: look.palette.muted }}>{event.date.label}</div>}
         {event.hashtag && <div style={{ ...ellipsis(), fontWeight: 700, fontSize: 28, color: theme.accent.ink }}>{`#${event.hashtag}`}</div>}
       </div>
       <Lockup height={30} colors={ON_LIGHT} style={{ position: "absolute", right: 88, bottom: 80 }} />

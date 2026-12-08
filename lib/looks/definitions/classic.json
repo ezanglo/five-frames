@@ -1,0 +1,38 @@
+{
+  "id": "classic",
+  "version": 1,
+  "label": "Classic",
+  "description": "Engraved serif capitals on ivory, framed by a fine double rule. A wedding invitation, set in type.",
+  "occasions": [
+    "wedding",
+    "christening"
+  ],
+  "defaultFor": [
+    "wedding"
+  ],
+  "typography": {
+    "display": "cormorant-600",
+    "accentFace": "cormorant-600",
+    "case": "upper",
+    "tracking": 0.12,
+    "scale": 0.84
+  },
+  "palette": {
+    "paper": "#FBF9F4",
+    "ink": "#1D1B17",
+    "muted": "#67625A",
+    "night": "#1B1A17",
+    "deep": "#1B1A17",
+    "detail": "#9A8159"
+  },
+  "surface": {
+    "texture": "none"
+  },
+  "ornaments": {
+    "keepsake": "double-rule",
+    "signage": "double-rule"
+  },
+  "themeImage": "standard",
+  "accentUse": "marks",
+  "suggestedAccent": "midnight"
+}

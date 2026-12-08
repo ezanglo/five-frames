@@ -1,0 +1,37 @@
+{
+  "id": "boardroom",
+  "version": 1,
+  "label": "Boardroom",
+  "description": "Clean grotesk on a warm grey, one fine rule. Your company's night, kept professional.",
+  "occasions": [
+    "corporate"
+  ],
+  "defaultFor": [
+    "corporate"
+  ],
+  "typography": {
+    "display": "space-grotesk-700",
+    "accentFace": "space-grotesk-700",
+    "case": "as-typed",
+    "tracking": -0.02,
+    "scale": 0.9
+  },
+  "palette": {
+    "paper": "#F7F7F5",
+    "ink": "#14171C",
+    "muted": "#5C626C",
+    "night": "#14171C",
+    "deep": "#14171C",
+    "detail": "#14171C"
+  },
+  "surface": {
+    "texture": "none"
+  },
+  "ornaments": {
+    "keepsake": "keyline",
+    "signage": "keyline"
+  },
+  "themeImage": "quiet",
+  "accentUse": "marks",
+  "suggestedAccent": "midnight"
+}

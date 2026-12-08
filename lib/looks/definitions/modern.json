@@ -1,0 +1,36 @@
+{
+  "id": "modern",
+  "version": 1,
+  "label": "Modern",
+  "description": "Tight grotesk on pure white with crop-mark corners. Quiet, graphic, confident.",
+  "occasions": [
+    "wedding",
+    "corporate"
+  ],
+  "defaultFor": [],
+  "typography": {
+    "display": "space-grotesk-700",
+    "accentFace": "space-grotesk-700",
+    "case": "as-typed",
+    "tracking": -0.03,
+    "scale": 0.94
+  },
+  "palette": {
+    "paper": "#FFFFFF",
+    "ink": "#111111",
+    "muted": "#5F5F5F",
+    "night": "#101010",
+    "deep": "#101010",
+    "detail": "#111111"
+  },
+  "surface": {
+    "texture": "none"
+  },
+  "ornaments": {
+    "keepsake": "corner-ticks",
+    "signage": "corner-ticks"
+  },
+  "themeImage": "standard",
+  "accentUse": "marks",
+  "suggestedAccent": "midnight"
+}

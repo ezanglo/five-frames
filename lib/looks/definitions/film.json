@@ -1,0 +1,36 @@
+{
+  "id": "film",
+  "version": 1,
+  "label": "Film",
+  "description": "Typewriter capitals, film grain and sprocket holes along the edges.",
+  "occasions": [
+    "reunion",
+    "other"
+  ],
+  "defaultFor": [],
+  "typography": {
+    "display": "space-mono-700",
+    "accentFace": "space-mono-700",
+    "case": "upper",
+    "tracking": 0.02,
+    "scale": 0.8
+  },
+  "palette": {
+    "paper": "#F4F3EF",
+    "ink": "#161616",
+    "muted": "#5D5D5D",
+    "night": "#0D0D0D",
+    "deep": "#0D0D0D",
+    "detail": "#2A2A2A"
+  },
+  "surface": {
+    "texture": "grain"
+  },
+  "ornaments": {
+    "keepsake": "sprockets",
+    "signage": "sprockets"
+  },
+  "themeImage": "standard",
+  "accentUse": "marks",
+  "suggestedAccent": "marigold"
+}

@@ -1,0 +1,38 @@
+{
+  "id": "soft",
+  "version": 1,
+  "label": "Soft",
+  "description": "A gentle serif on cloud white, with a scalloped edge.",
+  "occasions": [
+    "birthday",
+    "christening"
+  ],
+  "defaultFor": [
+    "christening"
+  ],
+  "typography": {
+    "display": "cormorant-600",
+    "accentFace": "cormorant-600",
+    "case": "as-typed",
+    "tracking": 0,
+    "scale": 1.08
+  },
+  "palette": {
+    "paper": "#F9FAFC",
+    "ink": "#232634",
+    "muted": "#606476",
+    "night": "#232634",
+    "deep": "#232634",
+    "detail": "#AEB9DA"
+  },
+  "surface": {
+    "texture": "none"
+  },
+  "ornaments": {
+    "keepsake": "scallop-border",
+    "signage": "scallop-border"
+  },
+  "themeImage": "standard",
+  "accentUse": "marks",
+  "suggestedAccent": "ocean"
+}

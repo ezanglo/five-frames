@@ -19,6 +19,8 @@ import {
 } from "./signage-layout";
 import { escapeXml } from "./svg";
 import { formatJoinCode, JOIN_CODE_PLACEHOLDER } from "@/lib/join-code/code";
+import { ornamentElements } from "@/lib/looks/ornaments";
+import type { LookDefinition } from "@/lib/looks/schema";
 
 export { SIGNAGE_FORMATS, isSignageFormat, type SignageFormat } from "./signage-formats";
 
@@ -82,6 +84,8 @@ export type SignageInput = {
   joinAddress: string;
   /** The table-number card's number, 1–100. Required by that format; the others ignore it. */
   tableNumber?: number;
+  /** The event's look (D31), already gated by plan (`effectiveLook`). Absent = Original. */
+  look?: LookDefinition;
 };
 
 export type SignageRenderOptions = {
@@ -112,6 +116,7 @@ export async function renderEventSignage(
       hasImage: formatTakesImage(format) && input.themeImage !== null,
       code,
       tableNumber: input.tableNumber,
+      ...(input.look && input.look.id !== "original" ? { look: input.look } : {}),
       join:
         input.qr.kind === "live" && input.qr.joinCode
           ? { address: input.joinAddress, code: formatJoinCode(input.qr.joinCode), placeholder: false }
@@ -124,7 +129,11 @@ export async function renderEventSignage(
     : null;
   // An image that can't be decoded degrades to the no-image field rather than failing the sign.
   const finalLayout = layout.image && !image ? layoutWithoutImage(layout, input.accent) : layout;
-  return { svg: writeSvg(finalLayout, input.eventName, image, matrix), layout: finalLayout };
+  const ornament =
+    finalLayout.ornament && input.look
+      ? ornamentElements(finalLayout.ornament.id, finalLayout.ornament.box, finalLayout.ornament.band, input.look, input.accent, "night", format)
+      : "";
+  return { svg: writeSvg(finalLayout, input.eventName, image, matrix, ornament), layout: finalLayout };
 }
 
 /** The QR format is all white; table-number cards keep the number dominant (architecture §7c). */
@@ -235,17 +244,17 @@ function fieldMarkup(layout: SignageLayout, image: string | null): string {
     const [a, b, c] = f.scrim;
     return (
       `<defs><clipPath id="ff-field"><rect x="${n(f.x)}" y="${n(f.y)}" width="${n(f.width)}" height="${n(f.height)}"/></clipPath>` +
-      `<linearGradient id="ff-scrim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${NIGHT}" stop-opacity="${a}"/><stop offset=".5" stop-color="${NIGHT}" stop-opacity="${b}"/><stop offset="1" stop-color="${NIGHT}" stop-opacity="${c}"/></linearGradient></defs>` +
+      `<linearGradient id="ff-scrim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${f.night}" stop-opacity="${a}"/><stop offset=".5" stop-color="${f.night}" stop-opacity="${b}"/><stop offset="1" stop-color="${f.night}" stop-opacity="${c}"/></linearGradient></defs>` +
       `<g clip-path="url(#ff-field)"><image href="${image}" x="${n(f.x)}" y="${n(f.y)}" width="${n(f.width)}" height="${n(f.height)}" preserveAspectRatio="xMidYMid slice"/>` +
       rect(f, "url(#ff-scrim)") +
       `</g>`
     );
   }
-  const glow = layout.glow?.color ?? NIGHT;
+  const glow = layout.glow?.color ?? f.night;
   return (
     `<defs><radialGradient id="ff-glow" cx="0.9" cy="0" r="0.9"><stop offset="0" stop-color="${glow}" stop-opacity=".6"/><stop offset="1" stop-color="${glow}" stop-opacity="0"/></radialGradient>` +
     `<radialGradient id="ff-glow2" cx="0" cy="1" r="0.7"><stop offset="0" stop-color="${glow}" stop-opacity=".22"/><stop offset="1" stop-color="${glow}" stop-opacity="0"/></radialGradient></defs>` +
-    rect(f, NIGHT) +
+    rect(f, f.night) +
     rect(f, "url(#ff-glow)") +
     rect(f, "url(#ff-glow2)")
   );
@@ -261,7 +270,7 @@ function bracketsMarkup(layout: SignageLayout): string {
     .join("");
 }
 
-function writeSvg(layout: SignageLayout, eventName: string, image: string | null, matrix: QrMatrix | null): string {
+function writeSvg(layout: SignageLayout, eventName: string, image: string | null, matrix: QrMatrix | null, ornament: string): string {
   const { width, height, lockup, plate, code, band } = layout;
   const tone = LOGO_TONES[lockup.tone];
   const scale = lockup.height / LOCKUP.height;
@@ -275,6 +284,7 @@ function writeSvg(layout: SignageLayout, eventName: string, image: string | null
     `<title>${escapeXml(title)}</title>`,
     rect({ x: 0, y: 0, width, height }, WHITE),
     fieldMarkup(layout, image),
+    ...(ornament ? [ornament] : []),
     `<g transform="translate(${n(lockup.x)} ${n(lockup.y)}) scale(${n(scale * 1e6) / 1e6})">${lockupMarkup(tone)}</g>`,
     ...layout.texts
       .filter((t) => t.role !== "previewLabel" && t.role !== "previewNote")

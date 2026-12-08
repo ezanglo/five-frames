@@ -1,0 +1,38 @@
+{
+  "id": "confetti",
+  "version": 1,
+  "label": "Confetti",
+  "description": "A round, friendly display face and confetti scattered at the edges, in your color.",
+  "occasions": [
+    "birthday",
+    "party"
+  ],
+  "defaultFor": [
+    "birthday"
+  ],
+  "typography": {
+    "display": "fredoka-600",
+    "accentFace": "fredoka-600",
+    "case": "as-typed",
+    "tracking": -0.005,
+    "scale": 1
+  },
+  "palette": {
+    "paper": "#FFFFFF",
+    "ink": "#1A1730",
+    "muted": "#5F5B73",
+    "night": "#1A1730",
+    "deep": "#1A1730",
+    "detail": "#F2B33D"
+  },
+  "surface": {
+    "texture": "none"
+  },
+  "ornaments": {
+    "keepsake": "confetti",
+    "signage": "confetti"
+  },
+  "themeImage": "standard",
+  "accentUse": "ornament",
+  "suggestedAccent": "coral"
+}

@@ -3,6 +3,7 @@ import "server-only";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import opentype from "opentype.js";
+import { LOOK_FONTS, type LookSignageFontId } from "@/lib/looks/fonts";
 import { escapeXml } from "./svg";
 
 /**
@@ -17,7 +18,11 @@ import { escapeXml } from "./svg";
  * empty boxes.
  */
 
-export type SignageFontId = "display600" | "body500" | "body600" | "body700" | "body800";
+/** The brand faces, plus each look's display face (lib/looks/fonts.ts, decision D31). */
+export type SignageFontId = LookSignageFontId | "body500" | "body600" | "body700" | "body800";
+
+const LOOK_FACES = Object.values(LOOK_FONTS);
+
 
 export type TextStyle = {
   font: SignageFontId;
@@ -33,7 +38,7 @@ export type TextMeasurer = (text: string, style: TextStyle) => TextMetrics;
 
 const FONT_DIR = join(process.cwd(), "lib/media/fonts");
 const FILES: Record<SignageFontId, string> = {
-  display600: "fraunces-600.ttf",
+  ...(Object.fromEntries(LOOK_FACES.map((f) => [f.signage, f.file])) as Record<LookSignageFontId, string>),
   body500: "plus-jakarta-sans-500.ttf",
   body600: "plus-jakarta-sans-600.ttf",
   body700: "plus-jakarta-sans-700.ttf",
@@ -41,6 +46,7 @@ const FILES: Record<SignageFontId, string> = {
 };
 
 const FALLBACK_FAMILY: Record<SignageFontId, string> = {
+  ...(Object.fromEntries(LOOK_FACES.map((f) => [f.signage, f.fallback.replaceAll('"', "'")])) as Record<LookSignageFontId, string>),
   display600: "Georgia, 'Times New Roman', serif",
   body500: "'Segoe UI', Helvetica, Arial, sans-serif",
   body600: "'Segoe UI', Helvetica, Arial, sans-serif",
@@ -49,25 +55,27 @@ const FALLBACK_FAMILY: Record<SignageFontId, string> = {
 };
 
 const WEIGHT: Record<SignageFontId, number> = {
-  display600: 600,
+  ...(Object.fromEntries(LOOK_FACES.map((f) => [f.signage, f.weight])) as Record<LookSignageFontId, number>),
   body500: 500,
   body600: 600,
   body700: 700,
   body800: 800,
 };
 
-let loaded: Record<SignageFontId, opentype.Font> | null = null;
+const loaded = new Map<SignageFontId, opentype.Font>();
 
+/** Parsed on first use: a sign in one look never parses another look's face. */
 function font(id: SignageFontId): opentype.Font {
-  loaded ??= Object.fromEntries(
-    (Object.keys(FILES) as SignageFontId[]).map((key) => {
-      const bytes = readFileSync(join(FONT_DIR, FILES[key]));
-      const buffer = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
-      return [key, opentype.parse(buffer as ArrayBuffer)];
-    }),
-  ) as Record<SignageFontId, opentype.Font>;
-  return loaded[id];
+  let parsed = loaded.get(id);
+  if (!parsed) {
+    const bytes = readFileSync(join(FONT_DIR, FILES[id]));
+    const buffer = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
+    parsed = opentype.parse(buffer as ArrayBuffer);
+    loaded.set(id, parsed);
+  }
+  return parsed;
 }
+
 
 type Piece =
   | { kind: "glyph"; glyph: opentype.Glyph; x: number }

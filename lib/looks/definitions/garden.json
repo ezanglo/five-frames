@@ -1,0 +1,37 @@
+{
+  "id": "garden",
+  "version": 1,
+  "label": "Garden",
+  "description": "A soft display serif on sage-white linen, with leafy corners.",
+  "occasions": [
+    "wedding",
+    "debut",
+    "christening"
+  ],
+  "defaultFor": [],
+  "typography": {
+    "display": "dm-serif-400",
+    "accentFace": "dm-serif-400",
+    "case": "as-typed",
+    "tracking": -0.005,
+    "scale": 1
+  },
+  "palette": {
+    "paper": "#F7F8F2",
+    "ink": "#1F2A22",
+    "muted": "#5B665D",
+    "night": "#17201A",
+    "deep": "#17201A",
+    "detail": "#6F8A6A"
+  },
+  "surface": {
+    "texture": "linen"
+  },
+  "ornaments": {
+    "keepsake": "botanical-corners",
+    "signage": "botanical-corners"
+  },
+  "themeImage": "standard",
+  "accentUse": "marks",
+  "suggestedAccent": "teal"
+}

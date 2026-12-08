@@ -1,4 +1,6 @@
 import type { AccentRoles } from "@/lib/theme/accents";
+import { LOOK_FONTS } from "@/lib/looks/fonts";
+import type { LookDefinition, OrnamentId } from "@/lib/looks/schema";
 import { lockupWidth } from "@/lib/brand/logo";
 import type { SignageFormat } from "./signage-formats";
 import type { TextMeasurer, TextStyle } from "./signage-fonts";
@@ -63,6 +65,12 @@ export type SignageContent = {
    * grouped code (`K7Q-M4X`), or the visibly-not-a-code placeholder on a preview.
    */
   join: { address: string; code: string; placeholder: boolean };
+  /**
+   * The event's look (D31), or absent for FiveFrames Original. It sets the name's face, case,
+   * tracking and size, the field's night and its edge ornament, and how strongly the field washes
+   * the theme image. It never reaches the white scan side, the plate or the fixed copy.
+   */
+  look?: LookDefinition;
 };
 
 export type TextRole =
@@ -99,7 +107,9 @@ export type SignageLayout = {
   width: number;
   height: number;
   /** The identity field, or null (QR format). */
-  field: (Rect & { scrim: readonly [number, number, number] }) | null;
+  field: (Rect & { scrim: readonly [number, number, number]; night: string }) | null;
+  /** The look's ornament, confined to a `band`-wide frame inside the field's edges (D31). */
+  ornament: { id: OrnamentId; box: Rect; band: number } | null;
   /** Where the theme image is drawn: the whole field, or nowhere. */
   image: Rect | null;
   /** Night + two accent glows when there is a field but no image. */
@@ -260,8 +270,29 @@ type NameRule = {
   maxLines: number;
   lineHeight: number;
   letterSpacing?: number;
+  /** A look's tracking in em; replaces `letterSpacing`, scaled with each step. */
+  tracking?: number;
   maxWidth: number;
 };
+
+/** The name rule in the event's look: its face, sizes and tracking. Original keeps the rule. */
+function lookRule<R extends NameRule>(content: SignageContent, rule: R): R {
+  const look = content.look;
+  if (!look || look.id === "original") return rule;
+  const { display, scale, tracking } = look.typography;
+  const font = LOOK_FONTS[display];
+  return {
+    ...rule,
+    font: font.signage,
+    steps: rule.steps.map((step) => Math.round(step * scale * 10) / 10),
+    lineHeight: font.script ? Math.max(rule.lineHeight, 1.18) : rule.lineHeight,
+    ...(tracking === null ? {} : { tracking, letterSpacing: undefined }),
+  };
+}
+
+function ruleStyle(rule: NameRule, size: number): TextStyle {
+  return { font: rule.font, size, letterSpacing: rule.tracking !== undefined ? size * rule.tracking : rule.letterSpacing };
+}
 
 /**
  * The long-name rule: the largest step at which the name wraps into `maxLines` and its block
@@ -274,12 +305,12 @@ function fitName(
   fits: (lines: string[], style: TextStyle) => boolean,
 ): { lines: string[]; style: TextStyle } {
   for (const size of rule.steps) {
-    const style: TextStyle = { font: rule.font, size, letterSpacing: rule.letterSpacing };
+    const style = ruleStyle(rule, size);
     const lines = wrapText(name, style, rule.maxWidth, tools);
     if (lines.length <= rule.maxLines && fits(lines, style)) return { lines, style };
   }
   const size = rule.steps[rule.steps.length - 1];
-  const style: TextStyle = { font: rule.font, size, letterSpacing: rule.letterSpacing };
+  const style = ruleStyle(rule, size);
   const lines = wrapText(name, style, rule.maxWidth, tools);
   if (lines.length <= rule.maxLines) return { lines, style };
   const kept = lines.slice(0, rule.maxLines - 1);
@@ -466,12 +497,29 @@ function fieldName(
   );
 }
 
-function field(width: number, height: number, content: SignageContent, scrim: readonly [number, number, number]) {
+/**
+ * The theme-image wash in the look's treatment: `hero` lightens the upper stops so the photo leads,
+ * `quiet` deepens them so type leads. The last stop, under the name and meta, never lightens.
+ */
+function washed(scrim: readonly [number, number, number], content: SignageContent): readonly [number, number, number] {
+  const treatment = content.look?.themeImage ?? "standard";
+  if (treatment === "hero") return [Math.round(scrim[0] * 40) / 100, Math.round(scrim[1] * 60) / 100, scrim[2]];
+  if (treatment === "quiet") return [Math.min(0.6, scrim[0] + 0.2), Math.min(0.75, scrim[1] + 0.2), scrim[2]];
+  return scrim;
+}
+
+function fieldOrnament(content: SignageContent, box: Rect, band: number): SignageLayout["ornament"] {
+  const id = content.look?.ornaments.signage ?? "none";
+  return id === "none" ? null : { id, box, band };
+}
+
+function field(width: number, height: number, content: SignageContent, scrim: readonly [number, number, number], band: number) {
   const rect = { x: 0, y: 0, width, height };
   return {
-    field: { ...rect, scrim },
+    field: { ...rect, scrim: washed(scrim, content), night: content.look?.palette.night ?? NIGHT },
     image: content.hasImage ? rect : null,
     glow: content.hasImage ? null : { color: content.accent.base },
+    ornament: fieldOrnament(content, rect, band),
   };
 }
 
@@ -494,10 +542,11 @@ function qrFormat(content: SignageContent, tools: LayoutTools): SignageLayout {
   const regionTop = lockup.y + lockup.height + 10;
   const regionBottom = plate.y - 12 - brackets.stroke / 2;
   const centre = 132;
-  const lineHeight = 1.12;
+  const rule = lookRule(content, { font: "display600", steps: [36, 32, 28], maxLines: 2, lineHeight: 1.12, maxWidth: width - 68 });
+  const lineHeight = rule.lineHeight;
   const { lines, style } = fitName(
     content.name,
-    { font: "display600", steps: [36, 32, 28], maxLines: 2, lineHeight, maxWidth: width - 68 },
+    rule,
     tools,
     (l, s) => {
       const last = centre + ((l.length - 1) / 2) * s.size * lineHeight;
@@ -507,7 +556,7 @@ function qrFormat(content: SignageContent, tools: LayoutTools): SignageLayout {
   );
   lines.forEach((line, i) => {
     const baseline = centre + (i - (lines.length - 1) / 2) * style.size * lineHeight;
-    texts.push(place(tools, "name", line, style, width / 2, "middle", baseline, INK));
+    texts.push(place(tools, "name", line, style, width / 2, "middle", baseline, content.look?.palette.ink ?? INK));
   });
 
   const qrCopy = plate.y + plate.height + 52;
@@ -522,6 +571,7 @@ function qrFormat(content: SignageContent, tools: LayoutTools): SignageLayout {
     width,
     height,
     field: null,
+    ornament: null,
     image: null,
     glow: null,
     lockup,
@@ -560,7 +610,7 @@ function tableCard(content: SignageContent, tools: LayoutTools): SignageLayout {
     ...fieldName(
       tools,
       content.name,
-      { font: "display600", steps: [30, 26, 22], maxLines: 3, lineHeight: 1.1, maxWidth: fieldWidth - 44, x: 28 },
+      lookRule(content, { font: "display600", steps: [30, 26, 22], maxLines: 3, lineHeight: 1.1, maxWidth: fieldWidth - 44, x: 28 }),
       meta.nameBaseline,
       lockup.y + lockup.height + 24,
     ),
@@ -573,7 +623,7 @@ function tableCard(content: SignageContent, tools: LayoutTools): SignageLayout {
     format: "table-card",
     width,
     height,
-    ...field(fieldWidth, height, content, [0.15, 0.45, 0.9]),
+    ...field(fieldWidth, height, content, [0.15, 0.45, 0.9], 16),
     lockup,
     plate,
     code,
@@ -608,7 +658,7 @@ function poster(content: SignageContent, tools: LayoutTools): SignageLayout {
     ...fieldName(
       tools,
       content.name,
-      { font: "display600", steps: [108, 92, 76, 64], maxLines: 2, lineHeight: 1.04, letterSpacing: -1, maxWidth: width * 0.94 - 80, x: 80 },
+      lookRule(content, { font: "display600", steps: [108, 92, 76, 64], maxLines: 2, lineHeight: 1.04, letterSpacing: -1, maxWidth: width * 0.94 - 80, x: 80 }),
       meta.nameBaseline,
       lockup.y + lockup.height + 40,
     ),
@@ -628,7 +678,7 @@ function poster(content: SignageContent, tools: LayoutTools): SignageLayout {
     format: "poster",
     width,
     height,
-    ...field(width, fieldHeight, content, [0.25, 0.4, 0.92]),
+    ...field(width, fieldHeight, content, [0.25, 0.4, 0.92], 40),
     lockup,
     plate,
     code,
@@ -666,7 +716,7 @@ function digital(content: SignageContent, tools: LayoutTools): SignageLayout {
     ...fieldName(
       tools,
       content.name,
-      { font: "display600", steps: [120, 102, 84, 72], maxLines: 3, lineHeight: 1.04, letterSpacing: -1, maxWidth: fieldWidth - 160, x: 96 },
+      lookRule(content, { font: "display600", steps: [120, 102, 84, 72], maxLines: 3, lineHeight: 1.04, letterSpacing: -1, maxWidth: fieldWidth - 160, x: 96 }),
       meta.nameBaseline,
       lockup.y + lockup.height + 40,
     ),
@@ -686,7 +736,7 @@ function digital(content: SignageContent, tools: LayoutTools): SignageLayout {
     format: "digital",
     width,
     height,
-    ...field(fieldWidth, height, content, [0.2, 0.4, 0.9]),
+    ...field(fieldWidth, height, content, [0.2, 0.4, 0.9], 48),
     lockup,
     plate,
     code,
@@ -727,9 +777,10 @@ function tableNumberCard(content: SignageContent, tools: LayoutTools): SignageLa
   // Sized against the widest number a set can contain, never the card's own.
   const numberSteps = [236, 212, 188];
   const maxNumberWidth = width - 2 * margin;
+  const numberFont = lookRule(content, { font: "display600", steps: numberSteps, maxLines: 1, lineHeight: 1, maxWidth: maxNumberWidth }).font;
   const numberStyle: TextStyle = {
-    font: "display600",
-    size: numberSteps.find((size) => tools.measure("100", { font: "display600", size }).width <= maxNumberWidth) ?? numberSteps.at(-1)!,
+    font: numberFont,
+    size: numberSteps.find((size) => tools.measure("100", { font: numberFont, size }).width <= maxNumberWidth) ?? numberSteps.at(-1)!,
   };
   const numberBaseline = 280;
   texts.push(place(tools, "tableNumber", String(number), numberStyle, cx, "middle", numberBaseline, WHITE));
@@ -738,7 +789,7 @@ function tableNumberCard(content: SignageContent, tools: LayoutTools): SignageLa
   const nameBaseline = content.hashtag ? 320 : 338;
   const { lines, style } = fitName(
     content.name,
-    { font: "display600", steps: [24, 21, 18], maxLines: 1, lineHeight: 1.1, maxWidth: maxNumberWidth },
+    lookRule(content, { font: "display600", steps: [24, 21, 18], maxLines: 1, lineHeight: 1.1, maxWidth: maxNumberWidth }),
     tools,
     () => true,
   );
@@ -758,9 +809,10 @@ function tableNumberCard(content: SignageContent, tools: LayoutTools): SignageLa
     format: "table-number",
     width,
     height,
-    field: { x: 0, y: 0, width, height: fieldHeight, scrim: [0, 0, 0] },
+    field: { x: 0, y: 0, width, height: fieldHeight, scrim: [0, 0, 0], night: content.look?.palette.night ?? NIGHT },
     image: null,
     glow: { color: content.accent.base },
+    ornament: fieldOrnament(content, { x: 0, y: 0, width, height: fieldHeight }, 18),
     lockup,
     plate,
     code,
@@ -773,7 +825,9 @@ function tableNumberCard(content: SignageContent, tools: LayoutTools): SignageLa
 }
 
 export function layoutSignage(format: SignageFormat, content: SignageContent, tools: LayoutTools): SignageLayout {
-  const clean = { ...content, name: words(content.name).join(" ") || "Your event" };
+  const name = words(content.name).join(" ") || "Your event";
+  const upper = content.look?.typography.case === "upper";
+  const clean = { ...content, name: upper ? name.toLocaleUpperCase("en") : name };
   switch (format) {
     case "qr":
       return qrFormat(clean, tools);

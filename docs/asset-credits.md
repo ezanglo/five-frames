@@ -51,3 +51,30 @@ Each photo ships as `<file>-480.webp` and `<file>-960.webp`, made by
 3. Run `pnpm tsx scripts/prepare-marketing-photos.ts <dir>`.
 4. Update each entry's size and `focus` in `lib/marketing/photos.ts`.
 5. Replace the rows above with the permission record.
+
+## Look fonts (`lib/media/fonts/`, decision D31)
+
+The display faces the looks name (`lib/looks/fonts.ts`). Each is a static instance of a Google
+Fonts family, downloaded on **2026-12-09** as a latin-subset TTF from the Fontsource mirror
+(`cdn.jsdelivr.net/fontsource/fonts/<family>@latest/latin-<weight>-normal.ttf`). The licence
+text was taken from the family's folder in the `google/fonts` GitHub repository and sits beside
+each file as `OFL-<Family>.txt`.
+
+**License: [SIL Open Font License 1.1](https://openfontlicense.org)**, checked 2026-12-09:
+free to use, bundle and embed, including in images generated for customers; the fonts may not
+be sold on their own; the licence must travel with the font files. The keepsakes and signage
+draw glyphs into images and outlines, which the OFL allows.
+
+| File | Family · weight | Used by looks | Licence file |
+|---|---|---|---|
+| `cormorant-garamond-600.ttf` | Cormorant Garamond 600 | Classic, Filipiniana, Soft, Romance (quotes) | `OFL-CormorantGaramond.txt` |
+| `playfair-display-700.ttf` | Playfair Display 700 | Gala, Glam | `OFL-PlayfairDisplay.txt` |
+| `great-vibes-400.ttf` | Great Vibes 400 | Romance | `OFL-GreatVibes.txt` |
+| `dm-serif-display-400.ttf` | DM Serif Display 400 | Garden, Retro, Postcard | `OFL-DMSerifDisplay.txt` |
+| `fredoka-600.ttf` | Fredoka 600 | Confetti, Playful | `OFL-Fredoka.txt` |
+| `space-grotesk-700.ttf` | Space Grotesk 700 | Modern, Bold pop, Boardroom, Mono | `OFL-SpaceGrotesk.txt` |
+| `space-mono-700.ttf` | Space Mono 700 | Film | `OFL-SpaceMono.txt` |
+
+Ornaments and textures are drawn in code (`lib/looks/ornaments.ts`), not third-party assets.
+`botanical-corners` and `calado-border` are in-house geometric placeholders until commissioned
+illustration replaces them (docs/progress.md lists what the illustrator supplies).

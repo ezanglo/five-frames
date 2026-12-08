@@ -1,0 +1,38 @@
+{
+  "id": "gala",
+  "version": 1,
+  "label": "Gala",
+  "description": "A high-contrast serif in capitals, art-deco corners in champagne gold, a deep evening field.",
+  "occasions": [
+    "debut",
+    "corporate"
+  ],
+  "defaultFor": [
+    "debut"
+  ],
+  "typography": {
+    "display": "playfair-700",
+    "accentFace": "playfair-700",
+    "case": "upper",
+    "tracking": 0.06,
+    "scale": 0.84
+  },
+  "palette": {
+    "paper": "#FAF7F0",
+    "ink": "#1A1712",
+    "muted": "#665F53",
+    "night": "#120F0A",
+    "deep": "#120F0A",
+    "detail": "#B89A5E"
+  },
+  "surface": {
+    "texture": "none"
+  },
+  "ornaments": {
+    "keepsake": "deco-corners",
+    "signage": "deco-corners"
+  },
+  "themeImage": "standard",
+  "accentUse": "marks",
+  "suggestedAccent": "marigold"
+}

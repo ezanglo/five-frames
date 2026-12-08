@@ -26,4 +26,19 @@ const body = localFont({
   preload: false,
 });
 
-export const keepsakeFontVariables = `${heading.variable} ${body.variable}`;
+/*
+ * The looks' display faces (lib/looks/fonts.ts, D31). `next/font/local` needs literal options, so
+ * each is declared here; the variable names must match `LOOK_FONTS[key].cssVariable`, which
+ * `fonts.test.ts` checks. With `preload: false` a face downloads only when a preview uses it.
+ */
+const cormorant = localFont({ src: "../../../lib/media/fonts/cormorant-garamond-600.ttf", weight: "600", variable: "--ff-look-cormorant", display: "block", preload: false });
+const playfair = localFont({ src: "../../../lib/media/fonts/playfair-display-700.ttf", weight: "700", variable: "--ff-look-playfair", display: "block", preload: false });
+const greatVibes = localFont({ src: "../../../lib/media/fonts/great-vibes-400.ttf", weight: "400", variable: "--ff-look-great-vibes", display: "block", preload: false });
+const dmSerif = localFont({ src: "../../../lib/media/fonts/dm-serif-display-400.ttf", weight: "400", variable: "--ff-look-dm-serif", display: "block", preload: false });
+const fredoka = localFont({ src: "../../../lib/media/fonts/fredoka-600.ttf", weight: "600", variable: "--ff-look-fredoka", display: "block", preload: false });
+const spaceGrotesk = localFont({ src: "../../../lib/media/fonts/space-grotesk-700.ttf", weight: "700", variable: "--ff-look-space-grotesk", display: "block", preload: false });
+const spaceMono = localFont({ src: "../../../lib/media/fonts/space-mono-700.ttf", weight: "700", variable: "--ff-look-space-mono", display: "block", preload: false });
+
+export const keepsakeFontVariables = [heading, body, cormorant, playfair, greatVibes, dmSerif, fredoka, spaceGrotesk, spaceMono]
+  .map((font) => font.variable)
+  .join(" ");

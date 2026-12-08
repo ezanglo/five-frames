@@ -21,6 +21,8 @@ import {
   THEME_IMAGE_BOXES,
   type Box,
 } from "./geometry";
+import { LOOK_FONTS } from "@/lib/looks/fonts";
+import type { LookDefinition } from "@/lib/looks/schema";
 import type { FullSetStyleId, SingleStyleId } from "./styles";
 import { FULL_SET_SHADOWS, FullSetKeepsake, type FullSetShadowSprites } from "./templates/full-set";
 import { shadowPad, type ShadowSpec } from "./templates/parts";
@@ -36,32 +38,42 @@ import { SingleKeepsake } from "./templates/single";
 
 const FONT_DIR = join(process.cwd(), "lib/media/fonts");
 
-type FontSpec = { name: string; data: ArrayBuffer; weight: 500 | 600 | 700 | 800; style: "normal" };
+type FontSpec = { name: string; data: ArrayBuffer; weight: 400 | 500 | 600 | 700 | 800; style: "normal" };
 
-let fontsPromise: Promise<FontSpec[]> | null = null;
+const fileCache = new Map<string, Promise<ArrayBuffer>>();
 
-function loadFonts(): Promise<FontSpec[]> {
-  fontsPromise ??= (async () => {
-    const file = async (name: string) => {
-      const buffer = await readFile(join(FONT_DIR, name));
-      return buffer.buffer.slice(buffer.byteOffset, buffer.byteOffset + buffer.byteLength) as ArrayBuffer;
-    };
-    const [fraunces, j500, j600, j700, j800] = await Promise.all([
-      file("fraunces-600.ttf"),
-      file("plus-jakarta-sans-500.ttf"),
-      file("plus-jakarta-sans-600.ttf"),
-      file("plus-jakarta-sans-700.ttf"),
-      file("plus-jakarta-sans-800.ttf"),
-    ]);
-    return [
-      { name: "Fraunces", data: fraunces, weight: 600, style: "normal" },
-      { name: "Plus Jakarta Sans", data: j500, weight: 500, style: "normal" },
-      { name: "Plus Jakarta Sans", data: j600, weight: 600, style: "normal" },
-      { name: "Plus Jakarta Sans", data: j700, weight: 700, style: "normal" },
-      { name: "Plus Jakarta Sans", data: j800, weight: 800, style: "normal" },
-    ];
-  })();
-  return fontsPromise;
+function fontFile(name: string): Promise<ArrayBuffer> {
+  let file = fileCache.get(name);
+  if (!file) {
+    file = readFile(join(FONT_DIR, name)).then(
+      (buffer) => buffer.buffer.slice(buffer.byteOffset, buffer.byteOffset + buffer.byteLength) as ArrayBuffer,
+    );
+    fileCache.set(name, file);
+  }
+  return file;
+}
+
+/**
+ * The fonts one render needs: the brand pair every template uses (Fraunces 600 and Plus Jakarta
+ * Sans 500–800), plus the look's display and accent faces (lib/looks/fonts.ts). Only those are
+ * handed to Satori, so an Original render parses exactly what it did before looks existed.
+ */
+async function loadFonts(look?: LookDefinition): Promise<FontSpec[]> {
+  const brand: [string, string, FontSpec["weight"]][] = [
+    ["Fraunces", "fraunces-600.ttf", 600],
+    ["Plus Jakarta Sans", "plus-jakarta-sans-500.ttf", 500],
+    ["Plus Jakarta Sans", "plus-jakarta-sans-600.ttf", 600],
+    ["Plus Jakarta Sans", "plus-jakarta-sans-700.ttf", 700],
+    ["Plus Jakarta Sans", "plus-jakarta-sans-800.ttf", 800],
+  ];
+  const extra = look
+    ? [...new Set([look.typography.display, look.typography.accentFace])]
+        .filter((key) => key !== "fraunces-600")
+        .map((key) => [LOOK_FONTS[key].family, LOOK_FONTS[key].file, LOOK_FONTS[key].weight] as [string, string, FontSpec["weight"]])
+    : [];
+  const all = [...brand, ...extra];
+  const data = await Promise.all(all.map(([, file]) => fontFile(file)));
+  return all.map(([name, , weight], i) => ({ name, data: data[i], weight, style: "normal" }));
 }
 
 /** Upright pixel dimensions of an image (display derivatives are already auto-oriented). */
@@ -94,11 +106,11 @@ export async function prepareImage(
 }
 
 /** Satori → PNG → JPEG. `sharp` writes no EXIF/ICC/XMP unless asked, so the output carries none. */
-export async function composeJpeg(element: ReactElement, canvas: Box): Promise<Buffer> {
+export async function composeJpeg(element: ReactElement, canvas: Box, look?: LookDefinition): Promise<Buffer> {
   const response = new ImageResponse(element, {
     width: canvas.width,
     height: canvas.height,
-    fonts: await loadFonts(),
+    fonts: await loadFonts(look),
   });
   const png = Buffer.from(await response.arrayBuffer());
   return sharp(png).flatten({ background: "#FFFFFF" }).jpeg({ quality: 88, chromaSubsampling: "4:2:0" }).toBuffer();
@@ -140,7 +152,7 @@ export async function renderSingleKeepsakeJpeg(source: SingleRenderSource): Prom
     { src: photo.src, width, height },
     source.message,
   );
-  return composeJpeg(<SingleKeepsake input={input} target="export" />, SINGLE_CANVAS);
+  return composeJpeg(<SingleKeepsake input={input} target="export" />, SINGLE_CANVAS, input.theme.look);
 }
 
 /**
@@ -201,5 +213,5 @@ export async function renderFullSetKeepsakeJpeg(source: FullSetRenderSource): Pr
     ...source.photos.map((bytes, i) => prepareImage(bytes, slots[i], FULL_SET_FOCUS)),
   ]);
   const input = buildFullSetKeepsakeInput(buildKeepsakeContext(source.event, theme as KeepsakeImageRef | null), source.style, photos as KeepsakeImageRef[]);
-  return composeJpeg(<FullSetKeepsake input={input} target="export" shadows={shadows as FullSetShadowSprites} />, FULL_SET_CANVAS);
+  return composeJpeg(<FullSetKeepsake input={input} target="export" shadows={shadows as FullSetShadowSprites} />, FULL_SET_CANVAS, input.theme.look);
 }
