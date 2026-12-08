@@ -423,24 +423,29 @@ export async function getBulkDownloadPartAction(eventId: string, partIndex: numb
   return part;
 }
 
-/** Bound to link rotate/revoke buttons (product.md §8.1, roadmap Slice 5); no redirect,
- *  so the route re-renders with the new (or cleared) token in place. */
+/** Bound to link rotate/revoke buttons (product.md §8.1, roadmap Slice 5). They are called
+ *  from a client component, so nothing re-renders on its own: revalidate the event layout or
+ *  the Links page keeps showing the dead link and join code (D32, criterion 107). */
 export async function rotateEventTokenAction(eventId: string) {
   const host = await requireHost();
   await rotateEventToken(host.id, eventId);
+  revalidatePath(`/events/${eventId}`, "layout");
 }
 
 export async function revokeEventTokenAction(eventId: string) {
   const host = await requireHost();
   await revokeEventToken(host.id, eventId);
+  revalidatePath(`/events/${eventId}`, "layout");
 }
 
 export async function rotateGalleryTokenAction(eventId: string) {
   const host = await requireHost();
   await rotateGalleryToken(host.id, eventId);
+  revalidatePath(`/events/${eventId}`, "layout");
 }
 
 export async function revokeGalleryTokenAction(eventId: string) {
   const host = await requireHost();
   await revokeGalleryToken(host.id, eventId);
+  revalidatePath(`/events/${eventId}`, "layout");
 }

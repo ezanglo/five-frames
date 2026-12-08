@@ -180,7 +180,10 @@ export function LookPicker({
   const selectedId = effective ?? fallback.id;
   const selectedLook = LOOK_DEFINITIONS.find((l) => l.id === selectedId) ?? fallback;
 
-  const first = recommendedLooks(occasion).filter(allowed);
+  const recommended = recommendedLooks(occasion).filter(allowed);
+  // A picked look from another occasion stays pinned on top, so the selection is never hidden
+  // behind "See all looks" after the occasion changes.
+  const first = recommended.some((l) => l.id === selectedId) ? recommended : [selectedLook, ...recommended];
   const shown = new Set(first.map((l) => l.id));
   const rest: { occasion: OccasionKey; looks: LookDefinition[] }[] = [];
   for (const other of OCCASION_KEYS) {
