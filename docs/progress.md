@@ -68,10 +68,35 @@ Last updated: 2026-10-11 (**D29 keepsake changes, D30 support downloads, the Pho
 - Non-testing release work (environment reconciliation, region alignment, raw-HEIC early rejection, legal copy, the expiry-warning channel) is listed
   under [Release follow-ups](#release-follow-ups-not-test-cases).
 
+- **Planned from pilot feedback (2026-12-08): `approved, not started`.** Three changes, specified
+  and approved. Building waits for the user's go-ahead. See
+  [Planned — pilot feedback](#planned--pilot-feedback-2026-12-08-approved-not-started).
+
 This file is current project state for a fresh implementation session, not a session log.
 History and reasoning live in [docs/decisions.md](./decisions.md) (consequential decisions) and
 git history (everything else). Update this file by rewriting it to match current reality, not by
 appending narrative.
+
+## Planned — pilot feedback (2026-12-08): `approved, not started`
+
+From the pilot events. Specified and approved by the user on 2026-12-08 (D31 and D32 Accepted,
+the design-direction.md amendments approved). Nothing is built. Building waits for the user's
+explicit go-ahead. Suggested order: the test-database split, then #1, #2, and #3 once its design
+board exists.
+
+| # | Change | Where it's specified | Needs |
+|---|---|---|---|
+| 1 | **Keepsake labels and picker choice.** Entry buttons say "Keepsake" / "Make a keepsake", never Share or Save; Share only where the share sheet exists; download is "Save image"; a clear This photo · Your five choice; no "open in another browser" advice | [design-direction.md → Guest keepsake flow](./design-direction.md) *(amended)* | Guest UI only. No schema or product change. Real-device recheck of Slice 16's share-sheet cases afterwards |
+| 2 | **Join code.** Six characters, typed on `/join`, a shortcut to the capture link; rotates and turns off with it; new guests only until capture closes for good; failure-limited | [product.md §8.1](./product.md), criteria 105–109, [D32](./decisions.md), [design-direction.md → Join code](./design-direction.md) | Migrations, signage layout, a local test database (below) |
+| 3 | **Occasions and looks.** 8 occasions, five looks each from a shared pool of ~21 parametric looks (JSON definitions); Free gets each occasion's default; phased launch | [product.md §10.1](./product.md), criteria 99–104, [D31](./decisions.md), [design-direction.md → Occasions and looks](./design-direction.md) | Design and illustration work first; then the look registry, migration and templates |
+
+**Prerequisite for #2 and #3: a local test database.** The user agreed (2026-12-08) to run a
+local Supabase in Docker for integration tests and migrations. Before it is used:
+- `vitest.config.ts` loads `.env.local`, which is production, and the `*.integration.test.ts`
+  suites aren't excluded, so a plain `pnpm test` runs them against production. Split them: `pnpm
+  test` runs unit tests only, and a separate integration command reads a local-only env file.
+- The integration setup must refuse to run against project `lrheuifbgbplekxnljfv`.
+- Migrations are applied to the local database only. Production needs the user's approval.
 
 ## Slice 27 — Operator support access (2026-10-11): `complete`
 

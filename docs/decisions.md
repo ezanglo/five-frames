@@ -1309,3 +1309,154 @@ per guest per 30 minutes.
 - Google Drive export stays owner-only when it ships.
 - The terms and privacy copy must say staff may download photos (product.md §5.1.3, §19).
 
+## D31 — Occasions and looks: curated variety recommended by occasion, not an editor
+
+**Status:** Accepted (2026-12-08). Not built. Product: product.md §10.1 ("Occasion and look"),
+§10.4, §10.5, §11.3, §15.3.1, criteria 99–104. Extends D19/D20 (theme and keepsake registry);
+supersedes nothing.
+
+**Decision:** The host picks the event's **occasion** (Wedding, Debut, Birthday, Christening &
+dedication, Party, Corporate, Reunion & trips, Other) and one of FiveFrames' **looks**. A look is a closed, curated visual
+treatment (type, texture or ornament, neutral backgrounds, how prominently the theme image is
+used) that dresses keepsakes of both families and every signage format. The occasion only
+orders the looks: its own come first, every other look is one tap away. Each occasion recommends
+five looks, one of them its default, drawn from one shared pool of about 21 looks (a look may serve
+several occasions). Other is a real occasion, and its default look is today's design. Launch is
+phased: Wedding, Debut and Birthday ship with five looks, the other occasions with at least three
+(about 14 looks), and every occasion reaches five in the first updates after launch.
+The guest still picks only the style, in the event's look. Paid plans get every look; Free gets
+each occasion's default look. The host keeps exactly one theme image, which some looks feature
+prominently.
+
+**Reasoning:**
+- The ten keepsake styles and five signage formats share one typographic voice and one sign
+  layout, so a wedding, a debut and a company offsite look the same. Hosts want outputs that
+  feel made for their celebration.
+- A look multiplies variety across the existing layouts (looks × five styles per family)
+  instead of adding bespoke templates, so each new look costs a design pass, not ten templates.
+- Debut and Christening & dedication are their own occasions: both are frequent Filipino
+  celebrations whose look differs from a playful birthday or a party.
+- A shared pool gives 40 recommendation slots (8 × 5) from about 21 designs, a little over half
+  the work of designing per occasion.
+- Recommending by occasion helps hosts choose without hiding anything from those whose event
+  fits no category (an engagement party, a 50th anniversary).
+- In the Philippines, signage built around the couple's prenup photo is expected. One theme
+  image, used boldly by some looks, covers it without multiple image layers (§10.5).
+- Other's default being today's design means live pilot events change nothing.
+
+**Alternatives rejected:**
+- **A design editor now:** out of scope for MVP (§10.5), and it undoes "an event with no
+  customization must look finished". Deferred, not ruled out (§18 Post-MVP).
+- **Separate keepsake style sets per occasion:** every style costs DOM/export parity work, and
+  the set would multiply by the number of occasions.
+- **Fewer looks (about 10 in total):** too little choice per occasion; the founders expect five
+  per occasion (2026-12-08).
+- **The occasion hides other occasions' looks:** hosts don't fit neatly into categories.
+- **Occasion-specific guest copy or capture behavior:** the occasion is a design filter only.
+- **Several theme images per event:** one photo, used prominently, is enough (founders'
+  decision, 2026-12-08).
+
+**Consequences:**
+- Schema: `events.occasion` (closed set, default `other`) and a nullable `events.look` (null =
+  the occasion's default). Forward migration only. Local `.env.local` points at production, so it
+  is written but **not applied** without explicit approval.
+- A client-safe look registry beside `lib/theme/accents.ts`: keys, labels, the occasions each look
+  is recommended for, each occasion's default, and plan availability. Host-facing controls show
+  labels, never keys.
+- **Looks are parametric, not bespoke templates.** A look is a set of tokens (type pairing,
+  texture or ornament, neutral palette, theme-image treatment) that every keepsake style and
+  signage format reads. 21 looks of hand-built layouts would be about 315 separate compositions.
+  Share font pairs across looks to keep the bundled font weight down.
+- Templates take look tokens through the existing closed render inputs. Nothing host-entered
+  reaches CSS or SVG. Each look's fonts are bundled TTFs (Satori and the outlined signage text both
+  need them).
+- Free gating where bytes are served: keepsake and signage routes check the look against
+  `eventPlanFeatures(event)`, the same way as `isStyleAllowed` and `isSignageFormatAllowed`.
+- Support access: `occasion` and `look` join `support_update_event`'s per-action allowlist and
+  `lib/support/labels.ts`.
+- Tests: DOM/export parity, `signage.test.ts` and the real-decoder QR tests run for every look.
+  The QR plate stays unthemed in every look.
+- Design work is the main cost. Launch with fewer occasions fully designed, and add looks later
+  (§18 Post-MVP).
+
+**Sourcing the looks (so they don't read as generic):**
+- Today every output uses one display face (Fraunces 600) and one sans (Plus Jakarta Sans) on flat
+  fills, and host previews use flat illustrations. That, more than layout, is why they look alike.
+- A human designer sets each look's direction. Hand-drawn ornament (Filipiniana lace, botanicals,
+  clouds) comes from a commissioned Filipino illustrator. Geometric patterns (confetti,
+  banderitas, stripes) can be drawn in-house.
+- Each look starts from a reference board of what Filipino hosts already choose (invitations,
+  debut and wedding signage, local stationery), not from a generic template.
+- Fonts and ornaments are licensed for generating images for customers. Open-licensed (OFL)
+  fonts are bundled freely; marketplace fonts and packs need an app or extended licence, checked
+  per asset. No AI-generated art (product.md §10.5).
+- Host previews switch to licensed real photography of Filipino events.
+- Before building all 21, 3–4 looks are rendered and shown to pilot hosts. A look ships only if
+  hosts pick it.
+- A look never filters or tints a guest's photo. Its character comes from type, texture,
+  ornament and the theme-image treatment.
+
+**Look definition files (the foundation for a later builder):**
+- Each look is one versioned JSON file (`id`, `version`, `label`, `occasions`, `defaultFor`,
+  `typography`, `palette`, `surface`, `ornaments`, `themeImage`, `accentUse`), validated in tests.
+  Every keepsake style and signage format renders from it.
+- Closed vocabulary only: fonts, textures and ornaments are names from bundled, licensed
+  registries, and placements and treatments come from fixed lists. No raw CSS, no host-entered
+  values, nothing that can reach the QR plate. Palette colours are look neutrals checked for
+  contrast with every accent; the accent itself stays the host's.
+- The validation suite renders every look × style × format, checks contrast, runs the signage
+  layout model and QR decode, and fails the build on a broken look.
+- Editing a look changes only what is generated afterwards, like any theme change (product.md
+  §10.1). Exported keepsakes and downloaded signage are untouched.
+- The files live in the repo and are reviewed like code. A later internal builder for FiveFrames
+  designers edits the same files within the same validation, and doesn't conflict with
+  product.md. A host-facing builder remains a product change (§18 Post-MVP).
+
+## D32 — Join code: a short, limited shortcut to the capture link
+
+**Status:** Accepted (2026-12-08). Not built. Product: product.md §8.1 ("Join code"), §11.2, §11.3,
+§13, §15.3.1, §16, §19, invariant 7, criteria 105–109. Narrows D28's "long and unguessable"
+reasoning for one extra entry path; the capture and gallery links themselves are unchanged.
+
+**Decision:** Every activated event has a six-character join code from an alphabet without
+look-alikes (no 0/O, 1/I/L), shown as `K7Q-M4X`. A guest types it on a public join page and is sent
+to the event's capture page. The code is tied to `event_token`: rotating the link mints a new code,
+turning the link off clears it. It admits new guests only until the automatic capture close.
+After that, it resolves only for a browser that already holds that event's guest-session cookie.
+Wrong codes are limited per network, and every failure gets one generic answer.
+
+**Reasoning:**
+- Pilot guests with older phones couldn't scan the QR. A code can be printed beside every QR and
+  read out by an MC, which is how Filipino events already run.
+- Six characters are easy to type and say. With about 30 symbols that is ~729 million codes. The
+  attempt limit, and codes going quiet at capture close, keep guessing a live code impractical.
+- A code only grants what the capture link grants. A guessed code lets a stranger join, not see
+  the gallery (invariant 8 holds).
+- Closing the code at the final capture close shrinks its useful life from months to days. The
+  cookie check keeps a code-joined guest's way back to their own photos (product.md §8.3).
+
+**Alternatives rejected:**
+- **8 characters:** safer, but harder to read out. The founders chose 6 (2026-12-08).
+- **A shorter capture link to type instead:** the token is the credential, and D28 rejected
+  shortening it.
+- **Code valid for the whole hosting period:** months of exposure for no guest benefit.
+- **A paid rate-limiting service:** new infrastructure. A small Postgres-backed limiter is enough.
+- **Per-IP limit on every attempt:** a venue shares one IP. Only failures count.
+
+**Consequences:**
+- Schema: `events.join_code` (unique, nullable), set and cleared with `event_token` in the same
+  statement or trigger, so activation, rotation and revocation can't leave a stale code. A
+  backfill for activated events with a token. A failure-counter table keyed by a salted hash of the
+  client IP (no raw IPs stored), pruned on a schedule. A Postgres function resolves a code and
+  records a failure in one call. Forward migrations only. Local `.env.local` points at
+  production, so they are written but not applied without explicit approval.
+- New public route `/join` as a plain HTML form with a server action, so it works without
+  client JavaScript on older browsers. It redirects to the existing capture link shape.
+- Signage: the code and the join page's address become laid-out text in
+  `lib/media/signage-layout.ts` on every format, outside the QR's quiet zone, with
+  `signage.test.ts` and the real-decoder QR tests updated. Previews use a placeholder code, never a
+  minted one.
+- Host event page and Settings → Links show the code. Support access sees it like the link.
+- Free shows the code (product.md §15.3.1).
+- The concurrency rule applies: code minting under rotation needs an integration test against a
+  real Postgres, not production.

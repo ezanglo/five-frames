@@ -4,7 +4,9 @@
 pass, "Desktop and browser" below). **Event Theme & Keepsakes and its Full Set amendment:
 approved by the user 2026-09-30** as the implementation target for Slices 15–17 (see that
 section). Slices 15 (theme foundation), 16 (keepsakes, both families) and 17 (themed signage) are built and
-verified. The contracted FiveFrames
+verified. **Amendments from pilot feedback, approved by the user 2026-12-08 (not built yet):**
+occasions and looks (D31), the join code (D32) and keepsake label fixes, marked *(amended)* or
+*(approved 2026-12-08)* where they apply. The contracted FiveFrames
 UI/UX designer handoff is the authoritative visual direction for the whole product. It
 **supersedes every previous visual exploration** recorded here before (the warm
 terracotta/cream guest, host, public-gallery and demo directions, and their Dribbble/Shopify/A24
@@ -241,8 +243,8 @@ The design target for Slices 15–17. The board, `docs/design-handoff/FiveFrames
 shows every surface and state. This section records the rules. Behavior is product.md §10/§11.3,
 D19 and architecture §7a–§7c. Nothing here changes it.
 
-**Principle:** the host gives the event its identity once (image, color, hashtag), and FiveFrames
-carries it everywhere. Nobody edits a layout. The default event (violet, no image, no hashtag) is
+**Principle:** the host gives the event its identity once (occasion and look, image, color,
+hashtag *(amended 2026-12-08)*), and FiveFrames carries it everywhere. Nobody edits a layout. The default event (violet, no image, no hashtag) is
 a first-class state: no surface shows an empty slot, placeholder image or blank hashtag area.
 
 ### References (2026-09-30, inspiration only; no assets or identities reused)
@@ -258,8 +260,10 @@ a first-class state: no surface shows an empty slot, placeholder image or blank 
 - **Modern QR welcome/seating signs** (e.g. https://www.etsy.com/market/qr_code_seating_chart_signage):
   a distance hierarchy of headline → calm white QR panel → one instruction. Used for the signage
   family.
-- Rejected as anti-references: ornamental/clip-art photobooth strips, and theme panels with free
-  color pickers and per-element controls.
+- Rejected as anti-references: clip-art photobooth strips, and theme panels with free color
+  pickers and per-element controls. *(Amended 2026-12-08: "ornamental" is no longer rejected
+  outright. Looks may carry commissioned, restrained ornament, see "Occasions and looks". Clip-art,
+  stock ornament packs used as-is, and ornament on a guest's photo stay rejected.)*
 
 ### Curated event colors (`lib/theme/` registry)
 
@@ -287,8 +291,78 @@ accent *text*: guest `text-brand` usages move to it, because marigold fill on wh
 `live`/`success`/`danger` status colors, host chrome, auth, marketing, the Operator Console, the
 FiveFrames logo and the QR plate are never themed.
 
+### Occasions and looks *(approved 2026-12-08, D31)*
+
+Behavior is product.md §10.1 ("Occasion and look") and D31. This is the design brief. The looks
+themselves need a design board, like the 2026-09-30 one, before they're built.
+
+**Why:** the pilot outputs read as one template. Every keepsake and sign is set in Fraunces 600 +
+Plus Jakarta Sans on flat fills, and the host previews use flat illustrations. A wedding, a debut
+and a company night look the same. Hosts should look at a look and think "oh, this looks good".
+
+**What a look changes, and what it doesn't**
+- It changes typography (a display and a body pairing, case and tracking), surface (paper or
+  texture, the look's own neutrals), ornament (commissioned, at look-defined edges, corners and
+  rules), and how prominent the theme image is (from a quiet band to the hero of the sign).
+- It doesn't change:
+  - the five style compositions per family;
+  - photo crops (`coverCrop`) or the slot geometry;
+  - the brandmark's position;
+  - the QR plate.
+  It never touches a guest's photo: no filter, tint, overlay or ornament on or across it.
+- The accent stays the host's. A look's neutrals are checked against all seven accents.
+- Guest screens are unchanged by the look in MVP: accent and theme image only.
+
+**The set.** 8 occasions, five recommended looks each, drawn from a shared pool of about 21
+(working names, design owns them):
+
+| Occasion | Its five looks (default first) |
+|---|---|
+| Wedding | Classic, Garden, Filipiniana, Romance, Modern |
+| Debut | Gala, Garden, Filipiniana, Romance, Glam |
+| Birthday | Confetti, Playful, Retro, Bold pop, Soft |
+| Christening & dedication | Soft, Heavenly, Classic, Garden, Playful |
+| Party | Bold pop, Confetti, Glam, Neon, FiveFrames Original |
+| Corporate | Boardroom, Modern, Mono, Gala, Neon |
+| Reunion & trips | Postcard, Fiesta, Tropical, Film, Retro |
+| Other | FiveFrames Original (today's design), Mono, Fiesta, Tropical, Film |
+
+Launch is phased: Wedding, Debut and Birthday get all five first, the others at least three.
+
+**Sourcing** (D31):
+- Each look starts from a reference board of what Filipino hosts already choose (local
+  invitations, debut and wedding signage, stationery).
+- Hand-drawn ornament (Filipiniana calado and piña, botanicals, clouds) comes from a commissioned
+  Filipino illustrator. Geometric patterns (confetti, banderitas, stripes) can be drawn in-house.
+- Fonts are OFL or licensed for generating customer images. No AI-generated art.
+- Before the full set is built, 3–4 looks are rendered on real photos and shown to pilot hosts.
+
+**Look definitions.** One versioned JSON file per look, from closed vocabularies only:
+- named fonts, textures and ornaments from bundled registries;
+- placements and theme-image treatments from fixed lists;
+- no raw CSS and no host values.
+
+A test suite renders every look × style × format and checks contrast, the signage layout model
+and QR decoding. A later internal builder edits these same files (D31).
+
+**Look studio** (amends "Host · Look studio" below):
+- **Occasion** is asked in Create → Details as a chip row (skippable, defaults to Other), and
+  appears at the top of Settings → Look.
+- **Look** comes first in the Look controls, above Theme image:
+  - The occasion's five looks are cards, each showing that look's Print keepsake and table card on
+    real sample photography, with the default marked "Recommended".
+  - **See all looks** expands the rest of the pool, grouped by occasion.
+  - On Free, only each occasion's default look is listed, with no locked or teaser cards.
+  - Selecting a look updates the Overview stage at once.
+  - A look's suggested color shows as a small swatch with "Use this color". It never changes the
+    host's color by itself.
+- **Samples** *(amended)*: licensed real photography of Filipino events replaces the illustrated
+  samples in host previews, in both families' sample orders.
+
 ### Guest screens
 
+- *(2026-12-08)* Guest screens don't take the look in MVP (product.md §10.1). Only the accent and
+  theme image apply, as below.
 - **Header / story panel with a theme image:** the image, cover-cropped at `50% 35%` (biased to
   the upper third, where faces are), under a legibility gradient (night at 25% → 15% → 86%,
   top → bottom). Same on the desktop story panel. **Without one:** night + a glow in the event
@@ -313,7 +387,7 @@ FiveFrames logo and the QR plate are never themed.
   Keepsakes · Signage) with one large swipeable preview. Continue stays pinned. An inline accent
   sample (a guest button + hashtag chip on the tint) sits under the swatches in every layout. It
   is the only immediate feedback on mobile.
-- **Controls, in order:** Theme image · Event color · Hashtag · Welcome message ("isn't printed on
+- **Controls, in order:** *(amended 2026-12-08: Look first, see "Occasions and looks")* Theme image · Event color · Hashtag · Welcome message ("isn't printed on
   keepsakes or signage") · Guest keepsakes toggle (the existing `sharing_enabled`, moved here
   because this is where its effect shows. When off, the Keepsakes tab dims with "Guests won't see
   these until you turn them on").
@@ -378,21 +452,36 @@ Rules for all five:
 
 ### Guest keepsake flow
 
-- **Entry points** (own view only): the share button on each completion / "Your photos" row, and
-  the own-photo viewer. The viewer shows two labelled groups: **Keepsake** → Share (accent) · Save
-  keepsake, and **Original photo** "Exactly as you took it" → Download. Keepsakes never appear in
-  capture, preview-before-commit, Your Five slots, or anyone's gallery view.
+> **Amendment approved 2026-12-08 (pilot feedback, not yet built).** In the pilot, guests read
+> keepsakes as "it just downloads" and needed help to find the five-photo keepsake. The entry
+> buttons were labelled Share and Save but only opened the picker, and with no share sheet the
+> picker's only action was a download. The bullets marked *(amended)* here and in "Full Set
+> keepsakes → Guest experience" replace the approved ones. **Rule: a guest-facing label says what
+> the control does.** Entry points open the picker and are named for that; Share exists only where
+> it opens the share sheet; the download is always "Save image". A unit test holds the labels to
+> their actions.
+
+- **Entry points** *(amended)* (own view only): a labelled **Keepsake** button on each
+  completion / "Your photos" row (not a bare share icon), and one **Make a keepsake** button in
+  the own-photo viewer's **Keepsake** group, beside **Original photo** "Exactly as you took it" →
+  Download. No entry point is labelled Share or Save, because none of them shares or saves.
+  Keepsakes never appear in capture, preview-before-commit, Your Five slots, or anyone's gallery
+  view.
 - **Picker (mobile):** one screen titled "Make a keepsake", with the subtitle "A new image made
   from your photo. Your original stays exactly as you took it." It has a large stage, all five
-  styles in one row of real thumbnails with names (fits at 360px), and Share + Save at the bottom.
+  styles in one row of real thumbnails with names (fits at 360px), and Share + **Save image** at
+  the bottom *(amended: was "Save")*.
   Print is preselected. Swiping the stage is a shortcut.
 - **Bytes before the tap (D19):** on open and on every selection, fetch that style's JPEG. Share
   shows "Getting it ready…" (tint + progress) until the bytes are held, then enables. Save is
   always available (`?download=1` navigation).
 - **States:** *share cancelled* → back to ready with **no message**. *Couldn't prepare* → a calm
   note on the subtle surface ("We couldn't get this keepsake ready. Your photo is safe…") and Try
-  again replaces Share. *No share sheet* (in-app browsers) → Share hidden, Save keepsake is the
-  primary, with a one-line explanation. *Saved* → "Saved. Look in your downloads or Photos."
+  again replaces Share. *No share sheet* (in-app browsers) *(amended)* → Share hidden, **Save
+  image** is the primary, and a visible line says "This browser can’t send straight to other apps.
+  Save the image, then share it from your Photos." Never suggest opening the page in another
+  browser: the guest session lives in the browser that joined, so the guest would arrive as a new
+  guest without their photos. *Saved* → "Saved. Look in your downloads or Photos."
 - **Desktop ≥ 1024:** the photo viewer's pattern. A subtle stage with the keepsake as large as
   fits, and a 400px panel with the five styles as a labelled list (thumb + name + one-line
   description), Share / Save, and the Original photo row. Not host software.
@@ -543,11 +632,14 @@ The form is 1056 × 1232 at (72, 72), with a gutter of 24.
   together**. *Download my photos* stays the one accent primary. The same card appears in the
   desktop split shell's action region.
 - **Picker IA:**
-  - The picker ("Make a keepsake") gains a two-segment switch above the stage, **One photo ·
-    Your five**, only while the Full Set is available.
+  - *(amended)* The picker ("Make a keepsake") gains a clear two-option choice above the stage,
+    **This photo · Your five**, each with a small thumbnail (the photo tapped; the five, fanned),
+    only while the Full Set is available or previewable (D29). It replaces the small segmented
+    switch, which pilot guests missed. No count, progress or "take more" copy on it.
   - Each family shows only its own five thumbnails and preselects its own default (Print ·
     Signature). Ten styles never appear together.
-  - It opens on **One photo** from a photo, and on **Your five** from the card.
+  - It opens on **This photo** from a photo. *(amended)* From the card it opens on **Your five**
+    with no "This photo" option, since no photo was chosen (it used to show photo 1).
   - Switching family keeps the picker open and prepares the new family's preselected style.
   - At 390, the 2:3 stage is about 262 × 393 and the thumbnails are 58 × 87.
 - **Your five subtitle:** "One new image made from your five photos. Your originals stay exactly
@@ -558,7 +650,8 @@ The form is 1056 × 1232 at (72, 72), with a gutter of 24.
   - Style switch: aborts the previous fetch, 160 ms cross-fade.
   - Share cancelled: silent.
   - Couldn't prepare: calm note, and Try again replaces Share.
-  - No share sheet: Save keepsake becomes the primary.
+  - No share sheet: Save image becomes the primary, with the same line as the Single-photo
+    picker *(amended)*.
   - Saved: one line.
   - The filename is `fiveframes-{event}-{style}.jpg`.
 - **Became unavailable while open:** if a prepare returns not-found, the switch disappears.
@@ -609,13 +702,19 @@ The FiveFrames brandmark construction is the primary reference. Besides it:
 - **Instant-print layouts, and the marketing hero's five prints**
   (`components/ff/marketing/hero-prints.tsx`): Prints.
 
-No branded template is copied. The references are not wedding-specific.
+No branded template is copied. The references are not wedding-specific. *(2026-12-08: the
+compositions stay occasion-neutral. Occasion character comes from the look, not the layout.)*
 
 ### Signage (`lib/media/signage.ts`)
 
 One system in five compositions: an **identity field** (theme image, or night + accent glow,
 carrying the lockup, the Fraunces name, date and hashtag), a **white scan side** (the QR plate,
 "Scan. You have five frames.", "No app. No account."), and a thin **accent band**.
+
+*(Approved 2026-12-08.)* The geometry below stays. In a look, the identity field takes the look's
+type, surface and ornament instead of Fraunces on night. A theme-image-led look may enlarge the
+field's image within each format's field box. The scan side also carries the **join code** (see
+"Join code" below). The QR plate rules don't change in any look.
 
 | Format | Canvas | Layout | QR |
 |---|---|---|---|
@@ -647,6 +746,33 @@ carrying the lockup, the Fraunces name, date and hashtag), a **white scan side**
   and a dark Download button per format (the existing route).
 - Create · Share ("You're all set") keeps its QR + link hand-off and points to the Look → Signage
   tab. It drops the "poster and phone-screen version are on your dashboard" line.
+
+### Join code *(approved 2026-12-08, D32)*
+
+Behavior is product.md §8.1 ("Join code") and criteria 105–109.
+
+- **The code:** six characters with no look-alikes, always shown grouped as `K7Q-M4X`. It is set
+  in Plus Jakarta Sans 700 with tabular figures and wide tracking, never in a look's display face.
+- **On signage:** one line on the scan side, below "No app. No account.": "Can't scan? Go to
+  **fiveframes.app/join** · **K7Q-M4X**". It is part of the layout model, outside the QR quiet
+  zone, and sized to each format's reading distance. On table numbers it sits under the plate.
+  - **Draft preview:** `•••-•••` with "Your code arrives when you activate". It's never a
+    plausible code.
+- **Host:**
+  - Create · Share ("You're all set") and the event page show the code large under the link, with
+    Copy and the line "Read it out or put it on screen for guests who can't scan."
+  - Settings → Links shows it with the capture link. Rotate says the code changes too.
+  - Turned-off link: no code shown.
+- **Guest `/join` page:** one plain screen, light, FiveFrames-branded only (no event theme, since
+  the event isn't known yet).
+  - Title "Join an event", one large input (`autocapitalize="characters"`, no autocorrect, 48px
+    tall) that formats as the guest types, and the button **Join**.
+  - It works as a plain HTML form without JavaScript, for older phones.
+  - A wrong, old or expired code: "That code didn't work. Check it with your host and try again."
+    The input is kept, and the message is the same whatever went wrong.
+  - Paused after many wrong codes: "Too many tries from this network. Wait a few minutes and try
+    again." No countdown.
+  - Success goes straight to the event's join screen, the same one the QR leads to.
 
 ## Accessibility baseline
 
@@ -729,9 +855,15 @@ one:
 - Decorative/fake numbers, countdowns not backed by the lifecycle, or engagement copy.
 - Building a handoff control whose behavior the product doesn't have — log it above instead.
 - For themes: a free color picker, per-element or per-surface theme controls, crop/position
-  editors, stickers or clip-art, calling keepsake styles "frames", tying the five styles to the
+  editors, stickers or clip-art, ornament or texture on a guest's photo, a host-entered value
+  inside a look, locked or teaser looks on Free, calling keepsake styles "frames", tying the five styles to the
   five-photo allowance, anything themed inside or under a QR plate, and a keepsake that crops the
   guest's photo or puts the brandmark on it.
+- For keepsake actions *(2026-12-08)*: a control labelled Share or Save that only opens the picker,
+  a download labelled Share, and advice to open the page in another browser (the guest would
+  become a new guest without their photos).
+- For the join code: a plausible-looking placeholder code, a code inside the QR quiet zone, a
+  message that tells a wrong code from an expired one, and event theming on `/join`.
 - For Full Sets:
   - any locked, greyed, teaser or progress state before five;
   - a Full Set built from four photos or with a gap filled;

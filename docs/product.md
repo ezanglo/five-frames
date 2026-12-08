@@ -1,7 +1,7 @@
 # FiveFrames — Product Definition
 
 Status: ready for technical bootstrap
-Last updated: 2026-10-12 (signage is print-ready files; printing is a separate, agreed add-on, never in a plan's price, §11.3, §15. Earlier the same day: Premium launch price is ₱1,399, reflecting its hands-on set-up and day-of help, §15, §15.3, §18, §19. Previously 2026-10-11: support access may download originals, individually and with "Download all", and make a guest's Full Set keepsake, each logged and shown to the host, §5, §5.1.3, §10.2.3, §18, criteria 22, 91 and 97 amended, criterion 98. Earlier the same day: keepsakes after expiry and Full Set previews: guests keep making keepsakes after hosted access expires, until the media is deleted; while capture is open a guest may preview "Your five" with fewer than five photos, without sharing or saving it; the host can make any one guest's Full Set keepsake from the Photos tab, §5, §10.2, §10.2.2, §10.2.3, invariant 14, criteria 94–97. Earlier the same day: operator support access: FiveFrames staff can open any event's host pages remotely, change its settings, and view and hide its photos, with every action logged and visible to the host. Plan, payment, deletion, ownership, deleting photos and downloading originals stay with the host, §5.1.3; §5, §5.1.1–§5.1.2, §10.1, §15.3, §18, invariants 9 and 13, criteria 22, 23, 43 amended, criteria 89–93 added. Earlier the same day: table-number cards are on Standard as well as Premium, §11.3, criterion 78. Earlier the same day: Free events get the full theme and live dashboard counts, §15.3.1; criteria 83 and 85 withdrawn. Earlier the same day: the paid plans are renamed Standard and Premium, §15.3. Earlier: "Download all" saves ZIP files of up to 500 photos each, on every plan, in MVP, §11.2.3; criteria 33 and 88. Earlier the same day: Premium adds co-host access after launch, §11.2.2; Send to Google Drive and co-host access may be shown as "coming soon" on Premium, §11.2.1–§11.2.2; criterion 87. Earlier the same day: Free is a lighter event: link and on-screen QR only, accent color only, one keepsake style per family, no live counts, §15.3.1; invariant 15 and criteria 75, 82–86 amended. Earlier the same day: plans: a host's first event is Free, then Standard ₱499 or Premium ₱999, one-time fees with no renewals, differing only in guest capacity, hosted access and a few Premium extras, §15.3; Free activation without payment, §7.2; operators may override any event's guest capacity upwards, on any plan, §5.1; Google Drive export, §11.2.1; table-number cards, §11.3; time sections as the default gallery view, §7.5; criteria 70–86). Previously 2026-10-02 (sales-led launch: self-service online payment is built but switched off at launch, so every sale is arranged in conversation and confirmed by a FiveFrames operator, §7.2; e-wallet transfers as a manual payment method, §7.2.1; an Operator Console payment ledger, §5.1.1; criteria 17 and 69). Previously 2026-09-30 (added Event Theme & Keepsakes, §10: one optional host-set event theme — image, accent color, hashtag — carried across guest screens, signage and five FiveFrames keepsake styles that replace the single branded share card; themed signage with previews, §11.3; host-only theme previews allowed before payment, §7.2. Amended the same day: keepsakes now come in two families — five Single-photo keepsake styles and five Full Set keepsake styles that combine a guest session's five committed captures, one of them built on the FiveFrames brandmark's construction, §10.2–§10.2.2; criteria 54–66)
+Last updated: 2026-12-08 (join code: each activated event has a six-character code that guests type on FiveFrames' join page when their phone can't scan the QR. It is a shortcut to the capture link, shown beside every QR, rotated and turned off with the link, limited against guessing, and lets new guests in only until capture closes for good, §8.1, §11.2, §11.3, §13, §15.3, §15.3.1, §16, §18, §19, invariant 7, criteria 105–109. Earlier the same day: occasions and looks: the host picks the event's occasion (Wedding, Debut, Birthday, Christening & dedication, Party, Corporate, Reunion & trips, Other) and one of FiveFrames' looks, which dresses keepsakes and signage. Each occasion recommends five looks from one shared set, and every look stays available. The guest still picks the style. Free gets each occasion's default look. A look may be built around the theme image, §10, §10.1, §10.2, §10.4, §10.5, §11.1, §11.3, §13, §15.3, §15.3.1, §18, §19, criterion 75 amended, criteria 99–104). Previously 2026-10-12 (signage is print-ready files; printing is a separate, agreed add-on, never in a plan's price, §11.3, §15. Earlier the same day: Premium launch price is ₱1,399, reflecting its hands-on set-up and day-of help, §15, §15.3, §18, §19. Previously 2026-10-11: support access may download originals, individually and with "Download all", and make a guest's Full Set keepsake, each logged and shown to the host, §5, §5.1.3, §10.2.3, §18, criteria 22, 91 and 97 amended, criterion 98. Earlier the same day: keepsakes after expiry and Full Set previews: guests keep making keepsakes after hosted access expires, until the media is deleted; while capture is open a guest may preview "Your five" with fewer than five photos, without sharing or saving it; the host can make any one guest's Full Set keepsake from the Photos tab, §5, §10.2, §10.2.2, §10.2.3, invariant 14, criteria 94–97. Earlier the same day: operator support access: FiveFrames staff can open any event's host pages remotely, change its settings, and view and hide its photos, with every action logged and visible to the host. Plan, payment, deletion, ownership, deleting photos and downloading originals stay with the host, §5.1.3; §5, §5.1.1–§5.1.2, §10.1, §15.3, §18, invariants 9 and 13, criteria 22, 23, 43 amended, criteria 89–93 added. Earlier the same day: table-number cards are on Standard as well as Premium, §11.3, criterion 78. Earlier the same day: Free events get the full theme and live dashboard counts, §15.3.1; criteria 83 and 85 withdrawn. Earlier the same day: the paid plans are renamed Standard and Premium, §15.3. Earlier: "Download all" saves ZIP files of up to 500 photos each, on every plan, in MVP, §11.2.3; criteria 33 and 88. Earlier the same day: Premium adds co-host access after launch, §11.2.2; Send to Google Drive and co-host access may be shown as "coming soon" on Premium, §11.2.1–§11.2.2; criterion 87. Earlier the same day: Free is a lighter event: link and on-screen QR only, accent color only, one keepsake style per family, no live counts, §15.3.1; invariant 15 and criteria 75, 82–86 amended. Earlier the same day: plans: a host's first event is Free, then Standard ₱499 or Premium ₱999, one-time fees with no renewals, differing only in guest capacity, hosted access and a few Premium extras, §15.3; Free activation without payment, §7.2; operators may override any event's guest capacity upwards, on any plan, §5.1; Google Drive export, §11.2.1; table-number cards, §11.3; time sections as the default gallery view, §7.5; criteria 70–86). Previously 2026-10-02 (sales-led launch: self-service online payment is built but switched off at launch, so every sale is arranged in conversation and confirmed by a FiveFrames operator, §7.2; e-wallet transfers as a manual payment method, §7.2.1; an Operator Console payment ledger, §5.1.1; criteria 17 and 69). Previously 2026-09-30 (added Event Theme & Keepsakes, §10: one optional host-set event theme — image, accent color, hashtag — carried across guest screens, signage and five FiveFrames keepsake styles that replace the single branded share card; themed signage with previews, §11.3; host-only theme previews allowed before payment, §7.2. Amended the same day: keepsakes now come in two families — five Single-photo keepsake styles and five Full Set keepsake styles that combine a guest session's five committed captures, one of them built on the FiveFrames brandmark's construction, §10.2–§10.2.2; criteria 54–66)
 Initial market: Philippines
 
 ---
@@ -282,6 +282,16 @@ The revealed gallery is the finished event result: one page of everyone's visibl
 
 Both links are long and unguessable. The host can rotate or revoke either link if it leaks.
 
+**Join code.** For phones that can't scan a QR, every activated event also has a short **join code**: six characters with no look-alike letters or digits (for example `K7Q-M4X`), which a guest types on FiveFrames' join page to reach the event. The code is a shortcut to the capture link, not a separate kind of access:
+
+- It grants exactly what the capture link grants: joining, and capturing while capture is open. It never opens the gallery, and there is no gallery code.
+- It exists only once the event is activated, like the link (Invariant §12.7).
+- Rotating the capture link gives the event a new code, and the old one stops working. Turning the link off turns the code off.
+- It lets new guests join only until capture closes for good (the automatic close, §7.3). While the host has merely closed capture, it leads to the same calm "closed" state as the link. After capture closes for good, it only brings a guest back to their own photos on the phone they joined with, and does nothing for anyone else.
+- It is short on purpose, so wrong guesses are limited. A wrong, old or expired code always gets the same calm message, which never confirms that an event exists or names it. The limit is generous enough for a whole venue typing it on one Wi-Fi network.
+- A guest who joins by code is an ordinary guest: the same capacity, five frames and rules as one who scanned the QR.
+- Case, spaces and dashes don't matter when typing it.
+
 ### 8.2 Gallery visibility
 
 Host-selected, with two tiers:
@@ -385,13 +395,14 @@ The five-frame allowance is per guest session (§9.1); it does not by itself bou
 
 > The original photo stays the original. The event theme creates optional branded keepsakes around it.
 
-It is deliberately constrained. The host sets three optional things; FiveFrames supplies the designs; the guest picks a style. There is no design editor anywhere in it, and an event with no customization at all must look finished.
+It is deliberately constrained. The host picks the event's occasion and one of FiveFrames' looks, and sets three optional things; FiveFrames supplies the designs; the guest picks a style. There is no design editor anywhere in it, and an event with no customization at all must look finished.
 
 **Terminology.**
 
 - "Frame" continues to mean one of a guest's five captures (§9). Keepsake designs are **keepsake styles**. Product copy must never call them frames or suggest they relate to the capture allowance.
 - There are two keepsake families (§10.2). A **Single-photo keepsake** is made from one capture in one of five **Single-photo keepsake styles**. A **Full Set keepsake** is made from all five of a guest session's committed captures in one of five **Full Set keepsake styles**. These are two separate curated sets of five. Copy never merges them into a single count ("ten styles", "10 frames"). Final guest-facing labels belong to design.
 - That each family has five styles is a nod to the brand, not a change to the five-capture rule.
+- A **look** is a FiveFrames-designed visual treatment that dresses an event's keepsakes and signage: its typography, texture or ornament, and how the theme image is used (§10.1). A look is not a keepsake style. The look sets how everything is dressed; the style sets how the photos are arranged. Every style is available in every look. Copy never calls looks "frames".
 
 **Product benefit.** Every keepsake carries a subtle FiveFrames brandmark, so keepsakes guests share also act as organic, word-of-mouth discovery for FiveFrames. This benefit never outranks the guest experience: the mark stays subtle and the output must never feel like an advertisement.
 
@@ -401,11 +412,27 @@ Each event has exactly **one** theme. It is event-scoped, set by the host, and *
 
 | Part | What the host sets | When not set |
 |---|---|---|
+| **Occasion** | What kind of event it is: Wedding, Debut, Birthday, Christening & dedication, Party, Corporate, Reunion & trips, or Other | Other |
+| **Look** | One of FiveFrames' looks, recommended for the occasion | The occasion's default look |
 | **Theme image** | One still image representing the event | FiveFrames' default no-image treatment |
 | **Accent color** | One event color | FiveFrames violet |
 | **Hashtag** | One optional event hashtag | No hashtag appears anywhere, with no empty space or placeholder where it would have been |
 
 Themed outputs also use the event's existing name and date. The existing **welcome message** (the host message, §11.1) remains the guest-facing greeting on the join screen. It is not a keepsake or signage caption, and this feature adds no separate tagline or caption field.
+
+**Occasion and look**
+
+- **The occasion only orders the looks.** It decides which looks the host sees first, and nothing else: it never changes the capture flow, the plan, the price, the frame count, guest-facing copy, or anything outside the Look. The host can change it whenever configuration is editable.
+- **Recommend, never restrict.** The host sees the occasion's looks first and can open every other look their plan offers ("see all looks") and pick any of them. Nothing is hidden because of the occasion.
+- **Each occasion recommends five looks**, one of which is its default. The looks come from one shared FiveFrames set, and a look may be recommended for more than one occasion (a classic look suits a wedding, a debut and a christening). Other is a real occasion with its own five looks, suited to any event. Its default look is FiveFrames' original design, so an event that never chooses an occasion or a look looks exactly as events did before looks existed. Copy never ties an occasion's five looks to the five photos (§10).
+- **Until the host picks a look, the event follows its occasion's default.** Changing the occasion then changes the look with it. Once the host has picked a look, changing the occasion keeps that look.
+- **What a look decides:** typography, texture or ornament, the look's own neutral backgrounds, and how prominently the theme image appears. Some looks are built around the theme image, for example a couple's prenup photo leading a wedding's signage and keepsakes. These are FiveFrames' design, not a second host color or a branding system, and the accent color (below) still applies in every look.
+- **Every look must look finished** with no theme image, with the default violet and with no hashtag, and must keep every keepsake rule (§10.2) and every QR rule (§11.3).
+- **A look may suggest an accent color.** It never changes the host's chosen accent unless the host chooses to.
+- **Where a look applies:** keepsakes of both families and every signage format. Guest-facing screens keep the accent color and theme image as they are; a look doesn't restyle them in MVP.
+- **One look per event.** Looks are not combined, and parts of one look can't be mixed with another.
+- Looks are never sold on their own. Paid plans offer every look; a Free event offers each occasion's default look (§15.3.1).
+- The final occasion labels, the looks, their names, and which look is each occasion's default belong to design.
 
 **Theme image**
 
@@ -414,7 +441,7 @@ Themed outputs also use the event's existing name and date. The existing **welco
 - One image at a time. The host can replace or remove it whenever event configuration is editable. Removing it returns every surface to the default no-image treatment.
 - Supported: one still photo or artwork as JPEG, PNG or static WebP. Raw HEIC/HEIF files are not supported in MVP (§14). Not supported: video, animated images, multi-page documents, or multiple layers. A sensible maximum file size applies; the exact limit is an architecture/design detail.
 - An unsupported or failed upload leaves the previous theme image (or the default) in place, with a calm explanation.
-- FiveFrames decides how the image is cropped and placed on each surface. The host picks the image but does not lay it out surface by surface.
+- FiveFrames decides how the image is cropped and placed on each surface, in each look. The host picks the image but does not lay it out surface by surface.
 - **Who sees it:** anyone who can reach a surface that shows it. That means guests holding the event link (including before joining and while capture is closed), anyone who sees printed or digital signage, and anyone a guest shares a keepsake with. At upload, the host is told plainly that the theme image is public-facing event presentation, not private gallery content. It is still delivered in the app through access-checked, non-guessable URLs (§8.4), and it is permanently deleted along with the event's media (§15.2).
 
 **Accent color**
@@ -442,10 +469,10 @@ Themed outputs also use the event's existing name and date. The existing **welco
 **Configuring and previewing**
 
 - Theme setup belongs naturally in the host's create/edit journey. Conceptually: *Create event → Look* during creation, and *Settings → Look* afterwards. Exact screen composition belongs to design. The Look step is skippable, and skipping it leaves the defaults.
-- On the same page, the host can see how the theme affects the main outputs: representative guest screens, **the five Single-photo keepsake styles and the five Full Set keepsake styles** (on sample or representative photos), and **each signage format**. They don't have to open or configure each output separately.
+- On the same page, the host can see how the theme affects the main outputs: representative guest screens, **the five Single-photo keepsake styles and the five Full Set keepsake styles** (on sample or representative photos), and **each signage format**, all in the selected look. Comparing looks takes one tap, not a separate page per look. They don't have to open or configure each output separately.
 - **Before payment** (Draft, pending payment): configuring and previewing are allowed. Previews are host-only, use sample photography, and show signage with a visibly marked placeholder QR that encodes no working link. Nothing can be downloaded or distributed, and nothing a guest could reach is created (§7.2, Invariant §12.7).
 - **After activation:** previews show the real outputs, and signage can be downloaded with the event's real QR (§11.3).
-- **Changing the theme later** takes effect for everything displayed or generated afterwards. It never changes the event link, the QR destination, the lifecycle state, or payment. Signage already printed or downloaded keeps working, and keepsakes already exported stay as they were.
+- **Changing the theme later**, including the occasion or look, takes effect for everything displayed or generated afterwards. It never changes the event link, the QR destination, the lifecycle state, or payment. Signage already printed or downloaded keeps working, and keepsakes already exported stay as they were.
 
 ### 10.2 Keepsakes
 
@@ -463,14 +490,14 @@ A **keepsake** is a new, photobooth-style still image that FiveFrames generates 
 **Rules for both families**
 
 - The same styles are available for every event on a paid plan. A Free event offers one style per family, the preselected ones (§15.3.1). Hosts do not create or upload templates. Guests do not edit them.
-- Every style must draw meaningfully on the event theme — the accent color always, and the theme image where the style uses one — and must look complete and polished with no theme image, with the default violet, and with no hashtag.
+- Every style, in every look, must draw meaningfully on the event theme — the accent color always, and the theme image where the style uses one — and must look complete and polished with no theme image, with the default violet, and with no hashtag.
 - The guest's photography is always the hero of the composition. The theme image is never laid over a guest's photograph, never replaces one, and is never placed where it could be mistaken for a guest capture.
 - **A keepsake never contains:**
   - **the guest's display name.** This keeps the share card's existing behavior; public gallery viewers see no photographer attribution either;
   - any other guest's captures, names, or messages;
   - the event (capture) link or QR code, or the gallery link. A keepsake shared publicly must never become a way into the event or its gallery;
   - host account information, internal identifiers, frame counts, remaining frames, or unrelated event details such as timezone, lifecycle state, capacity, or payment.
-- **The guest chooses only the style**, from the family they opened, with one FiveFrames-chosen style preselected. The guest cannot drag or reposition elements, add stickers, place or write text, change fonts or colors, change or remove the event branding or hashtag, remove the FiveFrames brandmark, apply filters or effects, or create a custom frame. There is one choice to make, with no multi-step editor.
+- **The guest chooses only the style**, from the family they opened, with one FiveFrames-chosen style preselected, always in the event's look. The guest cannot change the look, drag or reposition elements, add stickers, place or write text, change fonts or colors, change or remove the event branding or hashtag, remove the FiveFrames brandmark, apply filters or effects, or create a custom frame. There is one choice to make, with no multi-step editor.
 - **One photo and all five are distinct choices.** Making a keepsake of one photo and making one of all five are clearly separate, each with its own five styles. The guest is never shown all ten styles as one flat list. The exact picker structure belongs to design.
 - **Original download is unchanged.** The guest's existing download of their own originals (§8.3) remains a separate, always-available action, independent of keepsakes and of the sharing setting.
 - Making a keepsake **never consumes a frame**, never counts as a capture, never changes the guest's capture state, and never appears in the gallery. A guest may make keepsakes more than once and in more than one style. Ordinary fair-use protection against automated abuse is acceptable.
@@ -590,8 +617,8 @@ Sharing is **host-controlled** and **enabled by default**.
 
 ### 10.4 Who controls what
 
-- **Host:** the event theme image, the accent color, and the optional hashtag, plus the existing sharing setting (§10.3).
-- **FiveFrames:** the five Single-photo and five Full Set keepsake style designs, including the brandmark-derived signature Full Set layout; which style of each family is preselected; the photo order and crops inside a Full Set; all layout rules; typography; how the theme image is cropped and placed; where the FiveFrames brandmark goes; signage and QR composition (§11.3); and the accessibility and scannability safeguards.
+- **Host:** the event's occasion and look, the theme image, the accent color, and the optional hashtag, plus the existing sharing setting (§10.3).
+- **FiveFrames:** the looks, which looks each occasion recommends and which is its default; the five Single-photo and five Full Set keepsake style designs, including the brandmark-derived signature Full Set layout; which style of each family is preselected; the photo order and crops inside a Full Set; all layout rules; typography; how the theme image is cropped and placed; where the FiveFrames brandmark goes; signage and QR composition (§11.3); and the accessibility and scannability safeguards.
 - **Guest:** whether to make a keepsake of one photo or, once available, of all five; and which of that family's five styles to use when sharing or saving it.
 
 Guests do not change event branding. Hosts do not create template layouts. Nobody gets a freeform editor.
@@ -608,6 +635,7 @@ Event Theme & Keepsakes must not grow into a general design tool (a Canva-like e
 - guest filters, beauty filters, or any photo effects on originals;
 - arbitrary guest text or text placement;
 - host-created template layouts;
+- host-made looks, combining looks, or mixing parts of different looks;
 - upload-your-own frame overlay;
 - animated or video keepsake templates;
 - AR;
@@ -629,7 +657,7 @@ Event Theme & Keepsakes must not grow into a general design tool (a Canva-like e
 
 - Event name, date, timezone, host message (the guest-facing welcome message).
 - Plan (§15.3): Free (only if the account hasn't used it), Standard or Premium, chosen before activation and fixed after it.
-- Event theme — "Look" (§10.1): optional theme image, accent color, and optional hashtag, with previews of representative guest screens, the five Single-photo and five Full Set keepsake styles, and each signage format. All optional, with polished defaults.
+- Event theme — "Look" (§10.1): the event's occasion and look, optional theme image, accent color, and optional hashtag, with previews of representative guest screens, the five Single-photo and five Full Set keepsake styles, and each signage format, in the selected look. All optional, with polished defaults.
 - Gallery reveal timing (after event / immediate / custom time).
 - Gallery visibility (anyone with link / only me).
 - Gallery layout (Masonry by default, Rows or Grid) and time sections (on by default; §7.5).
@@ -643,7 +671,7 @@ Event Theme & Keepsakes must not grow into a general design tool (a Canva-like e
 - Gallery grid with moderation: **hide, unhide, delete, favorite**. (This is the host's management view; the revealed gallery's layout, §7.5, doesn't change it.)
 - Downloads: individual captures, and "Download all" as ZIP files of up to 500 photos each (§11.2.3), on every plan.
 - Send to Google Drive (Premium only, after launch, §11.2.1).
-- Gallery link, capture link, and event signage (§11.3).
+- Gallery link, capture link, the event's join code (§8.1), shown large enough to read out or put on a screen, and event signage (§11.3).
 - Sharing and visibility settings.
 
 #### 11.2.1 Send to Google Drive (Premium)
@@ -695,17 +723,17 @@ Once an event on a paid plan is activated, the host can obtain a small set of pr
 
 **Standard and Premium events also get table-number cards.** One standing card per table, each showing its table number large and readable from across a room, together with the event's QR. They replace the plain table numbers a wedding or corporate event would otherwise buy. The host's only input is how many tables there are (1–100). The cards share one design, differ only in the number, and download together. Every card's QR is the same event capture link: there are no per-table links, and FiveFrames records nothing about which table a guest scanned from. Table-number cards are a numbered sign, not a seating tool: no guest names, seating charts, or table assignments.
 
-Each format includes the event name, the event's QR code, a short guest instruction, a clear "No app. No account." reassurance, and FiveFrames identity. Messaging emphasizes the core mechanic without pressure — for example, "Scan. You have five frames." rather than urgency-driven copy.
+Each format includes the event name, the event's QR code, the join code with the join page's address for phones that can't scan (§8.1), a short guest instruction, a clear "No app. No account." reassurance, and FiveFrames identity. Messaging emphasizes the core mechanic without pressure — for example, "Scan. You have five frames." rather than urgency-driven copy.
 
-**Theming.** Every format uses the event's accent color, and shows the hashtag when one is set. The theme image appears on the formats where FiveFrames' composition can include it without compromising scannability or legibility. FiveFrames decides this per format — the plain printable QR, for example, may omit it. A format with no theme image and no hashtag must still look finished.
+**Theming.** Every format is drawn in the event's look (§10.1), uses the event's accent color, and shows the hashtag when one is set. The theme image appears on the formats where FiveFrames' composition can include it without compromising scannability or legibility, and a look built around the theme image may make it the main visual on those formats. FiveFrames decides this per format and per look — the plain printable QR, for example, may omit it. A format with no theme image and no hashtag must still look finished.
 
 **The QR comes first.** Styling is always subordinate to scannability:
 
 - The QR is always dark on a light background, with high contrast, a clear margin around it, and a size suited to its format.
-- No imagery, accent tint, logo, or mark ever goes inside the QR or its clear margin, and the theme never lowers its contrast.
+- No imagery, accent tint, logo, mark or text (the join code included) ever goes inside the QR or its clear margin, and the theme never lowers its contrast.
 - Theming never changes what the QR points to. The host can't edit the QR's destination; it is always the event's capture link (§8.1).
 
-**Previews.** Before downloading, the host can preview every format — QR, table card, poster, digital, and on Standard and Premium, a table-number card — with their theme applied. A preview matches the real output closely enough that the host knows what will be printed or displayed. Before activation, previews use a visibly marked placeholder QR that encodes no working link and can't be downloaded (§7.2, §10.1). After activation, the preview shows the real QR and each format can be downloaded.
+**Previews.** Before downloading, the host can preview every format — QR, table card, poster, digital, and on Standard and Premium, a table-number card — with their theme applied. A preview matches the real output closely enough that the host knows what will be printed or displayed. Before activation, previews use a visibly marked placeholder QR that encodes no working link, and a placeholder join code that works nowhere, and can't be downloaded (§7.2, §10.1). After activation, the preview shows the real QR and each format can be downloaded.
 
 **Changing the theme** after downloading signage affects only what is downloaded afterwards. Signage already printed keeps scanning to the same link.
 
@@ -729,7 +757,7 @@ These must hold regardless of architecture. How they are enforced is an engineer
 4. A committed capture is final for the guest — no guest-side delete or replace — and host-side removal never restores a frame. A frame returns only when the system never safely accepted the media, meaning no capture was ever committed.
 5. Limits are enforced **server-side and authoritatively**. Client state is never the source of truth for remaining frames.
 6. Guest capture is possible **only** while the event is activated (paid, or the account's one Free event), active, and capture has been explicitly opened by the host and not yet closed.
-7. An event must be activated before an event link or QR exists. Unpaid or unconfirmed paid events are not distributable. Activation comes from the payment provider's own trusted flow for self-service payments, from an authorized FiveFrames operator verifying actual receipt for manual payments, or from the server granting the host account's one Free event on the Free plan — **never from the host self-declaring payment** (§7.2).
+7. An event must be activated before an event link, QR or join code exists. Unpaid or unconfirmed paid events are not distributable. Activation comes from the payment provider's own trusted flow for self-service payments, from an authorized FiveFrames operator verifying actual receipt for manual payments, or from the server granting the host account's one Free event on the Free plan — **never from the host self-declaring payment** (§7.2).
 8. Media is never served from guessable public URLs, and a hidden or unrevealed gallery is never viewable by an unauthorized party.
 9. A host can only access, moderate or download events they own. An operator reaches a customer's event only through support access (§5.1.3), within its limits.
 10. Original media is never modified. Derived assets are additional files. Event theme, keepsake styles (Single-photo and Full Set), and FiveFrames branding exist only in derived outputs, never in the stored original. A Full Set never replaces or alters the individual captures it combines.
@@ -762,8 +790,10 @@ Venue conditions are assumed to be bad: congested Wi-Fi, weak mobile data, inter
 | Keepsake generation, sharing, or saving fails (either family) | Calm message; guest can retry. The captures, the frames, and the originals are unaffected. |
 | The host hides one of a guest's five captures | The Full Set is unavailable to that guest while the capture is hidden, with nothing suggesting a locked or missing item; it returns if the host unhides the capture. Single-photo keepsakes of the other captures are unaffected. |
 | Device or browser has no share sheet (e.g., some in-app browsers) | The keepsake can still be saved as an image. |
+| A guest's phone can't scan the QR | The guest types the join code shown beside it on the join page and reaches the same event (§8.1). |
+| A guest types a wrong or expired join code, or too many wrong ones | The same calm message either way, without saying whether the event exists; after many wrong tries from one network, a short pause before trying again. |
 | Theme image upload fails or the file is unsupported | The previous theme image (or the default) stays in place, with a calm explanation. Nothing else about the event changes. |
-| Host never sets a theme | Every guest screen, keepsake style of both families, and signage format uses the polished defaults (no image, FiveFrames violet, no hashtag). |
+| Host never sets a theme | Every guest screen, keepsake style of both families, and signage format uses the polished defaults (occasion Other and its default look, no image, FiveFrames violet, no hashtag). |
 
 ---
 
@@ -821,8 +851,9 @@ Every plan runs a real event with the same core: five frames per guest, the same
 | Operator capacity override (§9.5) | Yes | Yes | Yes |
 | Hosted access (§15.2) | 7 days | 6 months | 12 months |
 | Download grace period after expiry (§15.2) | ~30 days | ~30 days | ~30 days |
-| Sharing the event | Event link, on-screen QR and the phone-screen format only (§15.3.1) | Link, printable QR, table card, poster, phone-screen, table-number cards (§11.3) | Same |
-| Event theme (§10.1) | Theme image, accent color, hashtag | Same | Same |
+| Sharing the event | Event link, join code, on-screen QR and the phone-screen format only (§15.3.1) | Link, join code, printable QR, table card, poster, phone-screen, table-number cards (§11.3) | Same |
+| Event theme (§10.1) | Occasion, theme image, accent color, hashtag | Same | Same |
+| Looks (§10.1) | Each occasion's default look | Every look | Same |
 | Keepsake styles (§10.2) | One per family: the preselected Single-photo style and the signature Full Set style | All five in each family | Same |
 | Live guest and photo counts on the dashboard (§11.2) | Yes | Yes | Yes |
 | Send to Google Drive (§11.2.1) | — | — | Yes, after launch (shown as "coming soon") |
@@ -837,9 +868,10 @@ Every plan runs a real event with the same core: five frames per guest, the same
 
 A Free event is the real product with fewer extras. Everything not listed here works exactly as on a paid plan.
 
-- **Sharing the event: link and on-screen QR only.** The host gets the event link, the QR on screen (to show or screenshot), and the phone-screen (digital) signage format to send in a group chat. There is no printable QR, table card, poster or table-number card download. The QR rules (§11.3) are unchanged.
+- **Sharing the event: link, join code and on-screen QR only.** The host gets the event link, the join code (§8.1), the QR on screen (to show or screenshot), and the phone-screen (digital) signage format to send in a group chat. There is no printable QR, table card, poster or table-number card download. The QR rules (§11.3) are unchanged.
 - **Keepsakes: one style per family.** Guests can still make keepsakes of their own photos, under the same sharing setting and rules (§10.2, §10.3). A Single-photo keepsake uses the preselected Single-photo style. A Full Set keepsake, once a guest happens to have five committed photos, uses the signature Full Set style. There is no style choice to make. The Full Set stays optional and is never a goal (§10.2.2): a guest with fewer than five photos still has the Single-photo keepsake.
-- **Unchanged on Free:** five frames per guest, the event theme (image, accent color and hashtag, §10.1), live guest and photo counts on the dashboard, capture open and close, the gallery and its reveal, link, visibility, layouts and time sections, moderation, guests' own photos and downloads, host downloads (Invariant §12.11), and the brandmark.
+- **Looks: each occasion's default look.** The host picks an occasion as on any plan, and the event uses that occasion's default look. The host can also pick another occasion's default look. The other looks are offered on paid plans only. Keepsakes and signage follow the chosen look as on any plan.
+- **Unchanged on Free:** five frames per guest, the event theme (occasion, image, accent color and hashtag, §10.1), live guest and photo counts on the dashboard, capture open and close, the gallery and its reveal, link, visibility, layouts and time sections, moderation, guests' own photos and downloads, host downloads (Invariant §12.11), and the brandmark.
 
 These limits are enforced on the server for Free events (Invariant §12.15), not only hidden in the interface.
 
@@ -850,14 +882,14 @@ These limits are enforced on the server for Free events (Invariant §12.15), not
 
 **Branding is the same on every plan.** No plan, price or arrangement removes the FiveFrames brandmark from keepsakes or FiveFrames identity from signage (§10.2, §10.5).
 
-**Not in MVP:** self-service upgrades between plans, paid capacity add-ons, plan-specific frame counts, and any plan-specific change to the guest experience beyond Free's keepsake styles (§15.3.1).
+**Not in MVP:** self-service upgrades between plans, paid capacity add-ons, plan-specific frame counts, and any plan-specific change to the guest experience beyond Free's keepsake styles and looks (§15.3.1).
 
 ---
 
 ## 16. Platform Requirements
 
 - **Mobile-first web application.** No native app, no install, no app store.
-- Must work from a QR scan or a pasted link, in one tap, with no account.
+- Must work from a QR scan or a pasted link, in one tap, or from a typed join code (§8.1), with no account. The join code helps phones whose camera can't read a QR; it doesn't extend support to browsers older than below.
 - Must work on current iOS and Android, Safari and Chrome, and common in-app browsers (Facebook, Messenger, Instagram).
 - Requires camera and photo-library access via standard web/native picker flows.
 - Must tolerate poor connectivity and interrupted sessions.
@@ -909,7 +941,7 @@ Classified so bootstrap can tell what is fixed from what is preferred.
 - One unpaid customer-facing state, with no separate persisted "arranged" payment state (§7.2). During the sales-led launch: the price breakdown and a calm "activates once FiveFrames confirms your payment" status, with no host payment action. With self-service on: "Pay online" as the primary action, plus calm secondary copy for hosts who already arranged payment directly with FiveFrames.
 - Event link + printable QR issued only once the event is activated: payment confirmed through either path, or Free activation.
 - Host-controlled capture open/close, with automatic safety-net close.
-- Guest join via QR/link with display name and anonymous session; no accounts.
+- Guest join via QR/link, or a six-character join code typed on the join page (§8.1), with display name and anonymous session; no accounts.
 - 5 photo frames per guest session, enforced server-side.
 - Capture flow: capture/select → preview → optional message → confirm → direct upload → commit.
 - Reliable upload behavior under bad network, with safe retries and no duplicate commits.
@@ -918,7 +950,7 @@ Classified so bootstrap can tell what is fixed from what is preferred.
 - Separate view-only gallery link; visibility "anyone with link" or "only me"; link rotation/revocation.
 - Host moderation: hide, unhide, delete, favorite.
 - Host downloads: individual originals, and "Download all" as ZIP files of up to 500 photos each with a one-by-one fallback (§11.2.3), on every plan.
-- Event theme (§10.1): optional theme image, accent color (default violet, with an automatic contrast safeguard), and optional hashtag, configurable in Draft and afterwards, with host-only previews of guest screens, keepsake styles, and signage. Polished defaults when nothing is set.
+- Event theme (§10.1): the event's occasion (Wedding, Debut, Birthday, Christening & dedication, Party, Corporate, Reunion & trips, Other) and one of FiveFrames' looks, recommended for that occasion and dressing keepsakes and signage. At launch, Wedding, Debut and Birthday recommend all five of their looks and every other occasion at least three; every occasion reaches five in the first updates after launch; optional theme image, accent color (default violet, with an automatic contrast safeguard), and optional hashtag, configurable in Draft and afterwards, with host-only previews of guest screens, keepsake styles, and signage. Polished defaults when nothing is set.
 - Keepsakes (§10.2), in two families, the same for every event. Each keepsake is themed, carries a subtle, non-removable FiveFrames brandmark, and never contains the guest's display name. Keepsakes replace the single branded share card.
   - **Single-photo keepsakes** (§10.2.1): exactly five Single-photo styles, which a guest chooses between when sharing or saving one of their own captures. Works for portrait, landscape and square photos.
   - **Full Set keepsakes** (§10.2.2): exactly five Full Set styles, one of them the signature layout built on the FiveFrames brandmark's construction, combining the guest session's five committed captures in commit order. Available only once five committed captures already exist, with no pressure before then; no guest messages; mixed orientations supported; no layout editing.
@@ -928,7 +960,7 @@ Classified so bootstrap can tell what is fixed from what is preferred.
 - Hosted access for the plan's period (7 days, 6 months or 12 months), with expiry warning, grace period and download access.
 - Public pre-purchase demo (§7.1): sample/non-persistent content only, no real event, no real link or QR ever issued.
 - Event capacity (§9.5) set by plan (10, 100 or 300 guest sessions), with a calm at-capacity state for new joins once reached, and an operator capacity override on any plan.
-- Event signage (§11.3): printable QR, table card, poster, and digital/phone-screen formats, plus table-number cards on Standard and Premium, each carrying event name, QR, guest instruction, "No app. No account." reassurance and FiveFrames identity. All are themed with the event's accent color and hashtag, and with the theme image where it fits, while the QR stays the priority. The host can preview every format before download, and can preview before activation with a placeholder QR.
+- Event signage (§11.3): printable QR, table card, poster, and digital/phone-screen formats, plus table-number cards on Standard and Premium, each carrying event name, QR, guest instruction, "No app. No account." reassurance and FiveFrames identity. All are drawn in the event's look and themed with its accent color and hashtag, and with the theme image where it fits, while the QR stays the priority. The host can preview every format before download, and can preview before activation with a placeholder QR.
 - Guest trust cues on the join screen (§4 principle 9): no app required, no account required, captures follow this event's access rules.
 - Operator Console (§5.1): event list/search and per-event operational detail view across all events, plus the three operator mutations — confirm a supplier-assisted/manual payment, record a manual refund, override an event's guest capacity — each performed only through the Console rather than an ad hoc or undocumented process. A read-only payment ledger with monthly totals and an export (§5.1.1). Support access to any event's host pages, with a permanent support log shown to the host (§5.1.3).
 
@@ -950,6 +982,8 @@ Classified so bootstrap can tell what is fixed from what is preferred.
 - Host choosing a default keepsake style for their event, in either family (MVP: FiveFrames preselects one per family; the guest chooses).
 - Keepsakes made from revealed gallery captures by the host or by gallery viewers (MVP: a guest's own captures only).
 - Changes to either keepsake style set (additional or seasonal styles). Paid template packs stay excluded.
+- Completing every occasion's five looks, where launch ships fewer (§18 Required). More occasions or looks, including seasonal looks. Looks stay unsold on their own.
+- A Look editor (deliberately deferred: §10.4 and §10.5 still apply in MVP).
 - Physical prints of keepsakes, including Full Sets (physical fulfillment). Not in MVP.
 
 ### Explicitly excluded
@@ -972,6 +1006,7 @@ Native apps · guest accounts, email or OTP · unlimited uploads · configurable
 - Selling directly, in conversation and usually with an in-person demo, is the right way to land the first paid events (§7.2, sales-led launch).
 - The pre-purchase demo (§7.1) meaningfully increases a prospective host's willingness to pay, without being mistaken for a free way to run a real event.
 - An optional event theme and photobooth-style keepsakes make FiveFrames feel premium to hosts without making setup feel like work. Most hosts should be happy with the defaults or a quick theme.
+- Looks recommended by occasion give hosts enough variety that their keepsakes and signage feel made for their celebration, without an editor, and a look built around the host's one theme image (for example a prenup photo) meets what Filipino hosts expect from event signage.
 - Keepsakes carrying a subtle FiveFrames brandmark produce meaningful organic discovery, without guests perceiving them as advertising. A shared Full Set in the brandmark-derived signature layout is recognizably FiveFrames even before the logo is noticed.
 - Offering a Full Set once five captures exist does not, in practice, push guests to use frames they otherwise wouldn't. To watch in pilot events; if it does, the offer's presentation changes, not the five-frame rule.
 
@@ -993,6 +1028,7 @@ Native apps · guest accounts, email or OTP · unlimited uploads · configurable
 - A keepsake of either family, once shared or saved, can't be recalled by later host moderation, turning sharing off, a theme change, or expiry (§10.3). A Full Set exported before the host hid or deleted one of its five captures keeps that capture.
 - The theme image is public-facing event presentation: anyone with the event link, anyone who sees the signage, and anyone a keepsake is shared with may see it. Hosts are told this at upload (§10.1).
 - One host account per event until co-host access ships for Premium (§11.2.2); until then, and on Free and Standard, couples, families, or coordinators needing shared access is a known gap.
+- A join code is short enough to guess. Wrong guesses are limited, codes stop letting new guests in once capture closes for good, and a guessed code only lets someone join, never see the gallery. Someone with many networks could still find some live event's code; the host can hide unwanted photos and rotate the link (§8.1). Accepted.
 - Someone can create more host accounts to get more Free events. Host sign-up requires email confirmation, and a Free event's 10 guests and 7 days limit what this is worth. Accepted.
 - A Google Drive copy is outside FiveFrames' control once made: later moderation, expiry and deletion don't reach it (§11.2.1).
 
@@ -1105,7 +1141,7 @@ Observable behavior that defines launch readiness.
 72. Free activation only ever activates the Free plan. An Standard or Premium event activates only through confirmed payment, exactly as in criteria 10, 17 and 18.
 73. A Free, Standard or Premium event admits at most 10, 100 or 300 guest sessions respectively, under concurrent joins, unless an operator raised its capacity. The next guest sees the calm "event is full" state of criterion 15.
 74. Hosted access ends 7 days, 6 months or 12 months after activation, by plan. The host can download (and on Premium, send to Google Drive) at any point during that period and through the grace period after it. No plan offers a renewal or extension of hosted access.
-75. On every plan, guests get the same five frames, capture flow, gallery and sharing rules. Beyond reaching capacity, the only thing a guest sees that depends on the plan is Free's single keepsake style per family (§15.3.1).
+75. On every plan, guests get the same five frames, capture flow, gallery and sharing rules. Beyond reaching capacity, the only things a guest sees that depend on the plan are Free's single keepsake style per family and its default looks (§15.3.1).
 
 **Operator capacity override (§9.5)**
 76. An authorized operator can raise any event's guest capacity, on any plan including Free, in the Operator Console, and can't save it without typing a reason. Each override is a permanent log entry showing the event, old and new capacity, the reason, the operator and the time, and the event's Console page lists that history newest first. No one can edit or delete an entry. They can't lower capacity, or raise capacity for an event they own. Raising capacity creates no payment record and changes no plan, price or access period. A guest who was turned away as "full" can join as soon as it's raised.
@@ -1147,6 +1183,21 @@ Observable behavior that defines launch readiness.
 96. The host, filtering the Photos tab to one guest whose five are all committed and visible, can make and save that guest's Full Set keepsake in any Full Set style their plan offers. It contains exactly that guest's five photos in the order the guest's own Full Set uses. It is offered for no other guest, and the server refuses it otherwise.
 97. In support access, an operator can make a guest's Full Set keepsake from the Photos tab exactly as in criterion 96. The host's event page lists it once per guest per visit as made by "FiveFrames support".
 98. In support access, an operator can download any original photo and use "Download all". The host's event page lists each original download and each "Download all" part as done by "FiveFrames support", and the Console names the operator.
+
+**Occasions and looks (§10.1)**
+99. When creating an event, the host can pick its occasion (Wedding, Debut, Birthday, Christening & dedication, Party, Corporate, Reunion & trips, Other) or skip it, and change it whenever configuration is editable. A skipped occasion is Other. The occasion changes nothing outside the Look: not the capture flow, plan, price, frame count or guest-facing copy.
+100. In the Look, the host sees the five looks recommended for the event's occasion first (fewer for some occasions at launch, §18), can see every other look their plan offers, and can pick any of them. Until the host picks a look, the event uses its occasion's default and follows it when the occasion changes. A look the host picked stays when the occasion changes.
+101. An event with no occasion or look chosen, including every event created before looks existed, renders every keepsake style and signage format exactly as it did before looks existed.
+102. In every look, every Single-photo style, every Full Set style and every signage format is polished with no theme image, the default violet and no hashtag; reflects the accent color, and the theme image where it uses one; and keeps every keepsake rule (criteria 44–48, 54–66) and QR rule (criteria 49–53). A look never changes the host's accent color on its own.
+103. A guest picks only the style, from the family they opened, rendered in the event's look, and has no way to change the look.
+104. On a Free event, the host is offered only each occasion's default look, and the server refuses keepsakes and signage in any other look for that event. Standard and Premium events offer every look.
+
+**Join code (§8.1)**
+105. On every plan, an activated event has a six-character join code with no look-alike characters, shown on the host's event page large enough to read out, and on every signage format beside the QR and outside its clear margin. A Draft or unpaid event has no code, and its previews show a visibly marked placeholder that works nowhere.
+106. A guest who types the code on the join page, in any case and with or without spaces or a dash, reaches the same event page as scanning the QR, and joins under the same capacity and five-frame rules. The code never opens the gallery.
+107. After the host rotates the capture link, the old code stops working, and the host's pages and any signage downloaded afterwards show the new one. After the host turns the link off, no code works.
+108. After capture closes for good, the code lets no new guest join. On the phone a guest joined with, it still brings them back to their own photos.
+109. A wrong, old or expired code gets the same calm message, which never says whether an event exists or names it. After many wrong codes from one network, the join page pauses for a short while with a calm message. A venue full of guests typing the right code on one network is not affected.
 
 ---
 
