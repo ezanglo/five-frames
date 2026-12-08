@@ -477,6 +477,10 @@ Already covered in C (previews) and E (download buttons). Add, if not yet shown:
 | | | C5. Capture link shows the gallery link once capture closes |
 | | | C6. Free: unlimited small events (≈30/month cap), upgradable |
 | | | C7. Paid extras on top of a plan: printing the signage for the host, a physical photobook album, a video slideshow / highlights |
+| | | C8. Ready-printed hard/cardboard QR table stands that explain what FiveFrames is and what guests should do |
+| | | C9. Capture opens at a scheduled time instead of by the host's tap (host can still open or close it early) |
+| | | C10. Flag photos that aren't "good" (blurry, dark, or anything else we can detect): to the guest before keeping, and to the host in Photos (with a filter) |
+| | | C11. Post-MVP: a monthly or yearly subscription to keep photos past hosted access |
 
 Rule of thumb: if it could **lose a photo, leak a photo, or embarrass a host on the day**, it's A. Everything else waits for pilot evidence.
 
@@ -533,6 +537,10 @@ Rule of thumb: if it could **lose a photo, leak a photo, or embarrass a host on 
 | C5 | Deliberately separate (product.md §13): the capture link never leads to the gallery, partly because a host can set the gallery to "only me" | Possible if it respects the gallery's visibility and reveal. Product change |
 | C6 | product.md §7.2 and §16: one Free event per account, ever; self-service upgrades are a non-goal | Business decision first (§8 Pricing): does unlimited Free undercut Standard ₱499? Then product.md, then code (the one-Free guard, D16) |
 | C7 | **Printing signage:** agreed as a separate, quoted add-on (Key decisions, product.md §11.3, §15). Nothing in the app records it yet, so handle it outside the app and keep it out of the Console's plan payment (progress.md "Release follow-ups"). **Photobook, slideshow:** Replay is post-MVP; a photobook editor and print ordering are non-goals | Printing: a product decision, then a build slice once hosts actually ask for it. Photobook and slideshow: ask pilot hosts what they'd pay for |
+| C8 | Paid plans already download a table card, poster and table-number cards. None has an explainer or step-by-step infographic. Physical stands fall under the printing add-on (C7) | Write the stand's content first (what it is, scan, five shots, keeping is final, call to action). A new sign layout goes through `lib/media/signage-layout.ts`, and the QR plate stays unthemed. Try it as printed cards at the pilots first |
+| C9 | product.md §7.3 and invariant 6 (§12): the event date never opens capture, the host opens it explicitly. Acceptance criterion 11 says the same. It also reverses my A2 note ("never automatically") | **Product change.** Decide whether a time the host sets counts as their explicit choice. Then: the "Almost time" screen, early open/close overrides, and how it sits with the 72-hour safety net. Settle before building A2, since it changes what that button is |
+| C10 | Nothing built. product.md §18 excludes AI in the capture flow, and originals are never modified (invariant 10) | Agreed: flag whatever we can reliably detect (e.g. blur, too dark, overexposed, low resolution), using simple, explainable checks, never AI. A hint, never a block: the guest still decides. For the host it needs a score stored at commit. Ask pilot hosts whether they'd use the filter |
+| C11 | product.md §15 and §18: no renewals, extensions or subscriptions. Hosted access is one-time | Post-MVP. A product and pricing change. Park until pilots show hosts want to keep photos on FiveFrames instead of downloading |
 
 ---
 
@@ -572,11 +580,21 @@ into the self-service price. We should decide if that's what we want.
 
 | Question | Option A | Option B | Option C | Our choice |
 |---|---|---|---|---|
-| Lead with | Managed events | Self-service | Both, managed first | |
-| First event type | Weddings | Birthdays/debuts | Whatever pilots we can get | |
-| On-site presence | Never | Pilots only | Offered as a paid add-on | |
+| Lead with | Managed events | Self-service | Both, managed first | **Both, managed and self-service** |
+| First event type | Weddings | Birthdays/debuts | Whatever pilots we can get | **Whatever pilots we can get** |
+| On-site presence | Never | Pilots only | Offered as a paid add-on | **Pilots only** (§7). Otherwise remote; maybe an ocular visit for big clients |
 
 ⚠️ Any service package we sketch today is a hypothesis. Pilots tell us what to actually sell.
+
+### What we said (meeting #1)
+
+- Lead with both, managed and self-service.
+- Physically attending: not for now. We can provide prints, shipped only. For big clients, maybe an ocular visit beforehand to check the signal.
+- We can also set up remotely and stay on call.
+- Service level: we need a stated response time and weekend availability, since most events happen on weekends. ⚠️ Numbers not set yet.
+- Event types: any event we can get. We'll learn what works.
+- What makes us a real supplier: sample prints and a Facebook page.
+- "Help on the day" in Premium is sustainable. It's meant to be self-service anyway, so it's light work unless something goes wrong.
 
 ---
 
@@ -620,7 +638,16 @@ The product has no "free pilot" activation. What exists:
 Not an option: recording a payment that didn't happen. The ledger is our bookkeeping, and the
 amount must be above ₱0 anyway.
 
-**[DECIDE]** Pilot activation approach: ______________________
+**[DECIDE]** Pilot activation approach: **the pilot runs on the plan it's testing (Standard or
+Premium), and we activate it at no cost to the host as a "complimentary activation", ideally
+marked with a code like `PILOT`.** That's Option 3.
+
+⚠️ Not built, and it's a product change, not just a build task. product.md invariant 7 (§12)
+allows only confirmed payment or the account's one Free event, and §18 excludes "operators
+bypassing payment confirmation or forcing an event active". Done right it would be: a decision,
+a product.md update, then a slice that activates through the shared `activateEvent` (D16),
+operator-only and logged, and never counted as money received in the payments ledger. Until it
+ships, a pilot uses Option 1 or 2.
 
 ### Proposed initial pilot offer (draft for discussion)
 
@@ -631,7 +658,7 @@ amount must be above ₱0 anyway.
 | Included (proposal) | Not included (proposal) |
 |---|---|
 | Setting up the event with the host (theme photo, color, hashtag) | Professional photography |
-| QR signage: files, or a few printed table cards (decide) | Unlimited printing, stands, frames |
+| Printed QR signage (table cards etc.), so the pilot shows the best version of the service (agreed) | Unlimited printing, stands, frames |
 | Instructions for the host on opening/closing capture | Our physical presence (unless we choose it for a specific pilot) |
 | Being reachable by chat during the event | Guaranteed result if the venue has no signal at all |
 | Help downloading the full gallery after | Editing or retouching photos |
@@ -648,15 +675,23 @@ amount must be above ₱0 anyway.
 - Mix of event types if possible
 - Not someone's once-in-a-lifetime wedding as the *very first* pilot (maybe start with a birthday or a family gathering)
 
+**What we said (meeting #1):**
+
+- Roughly 20–50 guests. That fits Standard (100) or Premium (300). On Free (10) it would need a capacity override
+- Within Malolos, Bulacan
+- Both of us will be reachable
+- The venue needs working mobile data
+- Mix of event types: we already have a christening
+
 **[DECIDE]**
 
 | | Our answer |
 |---|---|
-| How many pilots can we realistically support in Oct–Nov? | |
+| How many pilots can we realistically support in Oct–Nov? | 3: one already (the christening), targeting 2 more |
 | Max per weekend | |
-| Geographic limit | |
-| Remote only / on-site for the first one or two / case by case | |
-| Event types we'll accept | |
+| Geographic limit | Bulacan only |
+| Remote only / on-site for the first one or two / case by case | On-site for pilots (§7) |
+| Event types we'll accept | Any |
 | Who's our first ask (names) | |
 
 ### How we prepare each pilot
@@ -763,6 +798,20 @@ chat thread per client are enough. No CRM or booking system until we actually fe
 - **Photo privacy (our rule):** we don't look at a customer's photos unless they ask us to help. Support access logs every view, and the host sees it. We never post their photos without separate written permission.
 - **After the event:** Free events expire after 7 days (paid: 6 or 12 months), then 30 days of download-only grace, then automatic permanent deletion. ⚠️ The expiry warning is only shown inside the app, not emailed. **We** should remind pilot hosts to download.
 
+### What we said (meeting #1)
+
+- **Contact channels:** the Facebook page first, then Instagram, WhatsApp, phone, and email through the website.
+- **Prep per event:** about 30 minutes explaining it to the host, plus a few hours preparing prints.
+- **Printed signage lead time:** at least 3 days, depending on delivery. 1 day if they're nearby. This goes in our terms.
+- **Who controls it on the night:** the host. We step in through support access.
+- **Being there:** yes, for pilots.
+- **Poor connectivity:** suggest the host keeps capture open longer so guests can upload later if they want. ⚠️ The safety net still closes capture 72 hours after the event date, and it can't reopen.
+- **Guest instructions:** table cards are much better with an infographic and a clear call to action (C8). Also ask the MC or host to mention it.
+- **If it breaks:** the host calls us. Say clearly up front that FiveFrames doesn't replace the photographer or photobooth, and that if something goes wrong they can get a refund (recorded manually in the Console).
+- **Photo privacy rule:** agreed, as written above.
+- **After the event:** keep the 30-day grace period. Add automated email reminders one month, 2 weeks and 1 day before, and on the day. ⚠️ Not built (the warning is in-app only). Also decide what they count down to (end of hosted access, or permanent deletion), since a 7-day Free event has no "one month before". Noted for the follow-up review of this meeting.
+- **Product ideas raised here:** scheduled capture opening (C9), a blurry/dark photo hint (C10), and a post-MVP subscription to keep photos (C11). See §4.
+
 ---
 
 ## Section 8 — Registration, finances, and pricing (10 min)
@@ -782,6 +831,9 @@ accountant/lawyer. Requirements, fees and timelines change.
 | **Start sole prop, incorporate later** | Common path | What's the trigger to switch (revenue, partners, risk)? |
 | **Other (e.g. partnership, regular corporation)** | Two owners | Worth asking an accountant, since there are two of us |
 
+**What we said (meeting #1):** sole proprietorship registered with DTI, under my name, business
+name **FiveFrames**, with **Malolos City** (city/municipality) scope.
+
 ### Registration checklist (verify each)
 
 - [ ] Business name registration (DTI for sole prop / SEC for corporations)
@@ -798,6 +850,13 @@ accountant/lawyer. Requirements, fees and timelines change.
 - Who tracks income and expenses, and where? (A spreadsheet is enough. The Console's payments ledger has a monthly export for this.)
 - Do we pay ourselves anything yet? (Probably not — but say it out loud.)
 - How much personal money are we willing to put in before it pays for itself?
+
+**What we said (meeting #1):**
+- A separate account under the business name: yes.
+- Today, payments go to our personal bank accounts, GCash and Maya.
+- Tracking: a spreadsheet. Income from the Console's payments ledger export, expenses tracked and exported from Resiboo.
+- Paying ourselves: not at first. We set a monthly/yearly income target first.
+- Personal money in: up to ₱50,000.
 
 ### Budget worksheet
 
@@ -821,7 +880,12 @@ Vercel (hosting), Supabase (database), Cloudflare R2 (photo storage), the `fivef
 | Contingency (~10–20%?) | | | | |
 | **Total** | | | | |
 
-**[DECIDE]** Starting budget for the next 3 months: ₱ __________
+**[DECIDE]** Starting budget for the next 3 months: ₱ **50,000**
+
+- Little spending expected over the next 3 months, unless we go to events in person.
+- Clients pay for their own prints.
+- First month: the one-time registration fees.
+- ⚠️ Pilots include printed signage for free (§6). Print cost and who pays for pilot prints aren't confirmed: we haven't talked to anyone yet. Expect an answer this week.
 
 ### Pricing
 
@@ -1011,44 +1075,44 @@ Fill in during the meeting. Three kinds:
 
 | Decision | Options | When | Our choice | Reasoning | Follow-up |
 |---|---|---|---|---|---|
-| How we activate free pilots | Free + capacity override / token payment / build something | TODAY | | | |
-| Number of pilots, Oct–Nov | 1 / 2–3 / 4+ | TODAY | | | |
-| Event types and size | | TODAY | | | |
-| Geographic limit | | TODAY | | | |
-| On-site for first pilot? | Yes / no | TODAY | | | |
-| What's included free | §6 table | TODAY | | | |
+| How we activate free pilots | Free + capacity override / token payment / build something | TODAY | Build a complimentary activation (e.g. code `PILOT`) on the plan being tested | Pilots should show the real paid plan, not Free's limits | Product change first (invariant 7, §18). Until then, Option 1 or 2 (§6) |
+| Number of pilots, Oct–Nov | 1 / 2–3 / 4+ | TODAY | 3: one already (christening), 2 more | | Find 2 more hosts |
+| Event types and size | | TODAY | Any type, roughly 20–50 guests | Learn what works | |
+| Geographic limit | | TODAY | Bulacan only (Malolos area) | We can reach them if something goes wrong | |
+| On-site for first pilot? | Yes / no | TODAY | Yes, for pilots | | |
+| What's included free | §6 table | TODAY | §6 table, plus printed signage | Show the best version of the service | Pilot print cost and who pays: confirm this week |
 | Success criteria | §6 list | TODAY | | | |
 
 ### Business direction
 
 | Decision | Options | When | Our choice | Reasoning | Follow-up |
 |---|---|---|---|---|---|
-| Lead with managed, self-service, or both | | TODAY (for now) | | | |
-| First target event type | | DEFER to after pilots | | | |
+| Lead with managed, self-service, or both | | TODAY (for now) | Both | Same platform; managed is Premium | |
+| First target event type | | DEFER to after pilots | Any, for now | | Revisit after pilots |
 | Does Premium keep "set up with you / help on the day"? | Keep / move to managed tier | DEFER | | | |
 
 ### Service operations
 
 | Decision | Options | When | Our choice | Reasoning | Follow-up |
 |---|---|---|---|---|---|
-| Official client contact channel | Messenger / Viber / email / phone | TODAY | | | |
+| Official client contact channel | Messenger / Viber / email / phone | TODAY | Facebook page first; also Instagram, WhatsApp, phone, website email | | Create the page; set `SALES_CONTACT` |
 | Day-of support hours | | TODAY | | | |
-| Our photo-privacy rule | §7 draft | TODAY | | | |
+| Our photo-privacy rule | §7 draft | TODAY | §7 draft, as written | | |
 | Who gets operator access | Me / both / later | TODAY | | | |
 
 ### Budget
 
 | Decision | Options | When | Our choice | Reasoning | Follow-up |
 |---|---|---|---|---|---|
-| 3-month budget | | TODAY | | | |
+| 3-month budget | | TODAY | ₱50,000 | Mostly registration fees; clients pay for prints | |
 | Spending limit without asking each other | | TODAY | | | |
 
 ### Registration
 
 | Decision | Options | When | Our choice | Reasoning | Follow-up |
 |---|---|---|---|---|---|
-| Sole prop / OPC / other | | RESEARCH | | | |
-| Whose name | | RESEARCH | | | |
+| Sole prop / OPC / other | | RESEARCH | Sole prop (DTI), Malolos City scope | | |
+| Whose name | | RESEARCH | Mine; business name FiveFrames | | |
 | Register before or after pilots | | RESEARCH | | | |
 | Lawyer review of Terms/Privacy | Now / before paid sales | DEFER | | | |
 
@@ -1140,12 +1204,19 @@ Only what's needed to run a good real-world pilot. No feature wish lists.
 **Key decisions**
 - Premium goes from ₱999 to ₱1,399, because it's the managed, hands-on plan. Standard stays ₱499
 - Signage is sold as **print-ready files**, not printed items. If a host asks us to print, it's a separate add-on we quote first and they agree to before we print or charge anything. Never a hidden charge. The site, the host screens and the Terms now say so
--
--
+- We lead with both managed and self-service. On-site for pilots only; otherwise remote and on call
+- Pilots: 3 in total (the christening plus 2 more), Bulacan only, any event type, roughly 20–50 guests, printed signage included free
+- Pilots run on the real paid plan through a complimentary activation (a `PILOT` code). ⚠️ This is a product change and isn't built (§6)
+- Printed signage needs at least 3 days' lead time (1 day if nearby)
+- Registration: DTI sole proprietorship under my name, business name FiveFrames, Malolos City scope
+- Budget: up to ₱50,000 over the next 3 months; we don't pay ourselves yet
 
 **Open questions**
--
--
+- When is the christening, and can complimentary activation be decided and built before it? If not, which fallback (§6 Option 1 or 2)?
+- Our response time and weekend hours, in numbers
+- Email expiry reminders: what they count down to, and how they work on a 7-day Free event (for the follow-up review of this meeting)
+- Pilot prints: cost and who pays (answer expected this week)
+- Scheduled capture (C9) changes a product invariant. Decide it before building A2
 
 **Product feedback** (see §4 buckets)
 - Must fix before the first pilot: confirm on Keep (A1), make "open capture" the main button (A2), check keepsakes after capture closes (A3)
@@ -1155,16 +1226,21 @@ Only what's needed to run a good real-world pilot. No feature wish lists.
 **Business ideas (parked, not tasks)**
 - Unlimited small Free events (≈30/month), upgradable for more guests. Leads into a "memories" mobile app (C6, discuss under §8 Pricing)
 - Paid add-ons on top of a plan: printing the signage (agreed, handled outside the app for now), a physical photobook album, a video slideshow / highlights (C7)
+- Ready-printed table stands with an explainer infographic (C8)
+- Capture opening at a scheduled time (C9); a "not a good photo" hint (blur, dark, etc.) for guests and hosts (C10)
+- Post-MVP: a monthly or yearly subscription to keep photos (C11)
 
 **Agreed responsibilities**
 -
 -
 
 **Budget decisions**
--
+- ₱50,000 for the next 3 months, mostly one-time registration fees in month one. Clients pay for their prints; pilot prints not confirmed yet (this week)
+- A business account under FiveFrames; until then, personal bank, GCash and Maya
+- Tracking in a spreadsheet: income from the Console ledger export, expenses from Resiboo
 
 **Pilot commitments**
-- Number of pilots:
+- Number of pilots: 3 (one already: a christening; 2 more to find)
 - First pilot target date:
 - First people we'll ask:
 
