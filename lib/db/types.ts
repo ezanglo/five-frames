@@ -26,6 +26,10 @@ export type EventRow = {
   hashtag: string | null;
   /** A key into the curated registry in lib/theme/accents.ts; unknown keys render as violet. */
   accent_color: string;
+  /** The occasion key (lib/looks/occasions.ts); only orders the looks (D31). */
+  occasion: string;
+  /** A look registry key, or null = the occasion's default (D31). Read through `effectiveLook`. */
+  look: string | null;
   /** Normalized theme image in the private `event-theme` bucket, or null (architecture §7a). */
   theme_image_path: string | null;
 

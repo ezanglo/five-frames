@@ -184,6 +184,12 @@ change, not a refactor.
   nothing for an absolutely positioned box sized in percent or by `right`/`bottom` insets (use
   pixel sizes), and rejects `undefined` style values. Large blurred shadows dominate render time,
   so the export uses pre-blurred bitmaps. After any template change, re-check DOM/export parity.
+- **Looks (D31) resolve only through `effectiveLook` (`lib/looks/registry.ts`)**, which applies
+  the occasion default and Free's gate. Never read `events.look` directly in a renderer. A look is
+  a JSON file from the closed vocabulary in `lib/looks/schema.ts`; ornaments stay in their edge
+  band and never reach the QR plate or a photo. FiveFrames Original must stay byte-identical
+  (`lib/looks/original-parity.test.tsx`); regenerate its golden file only for a deliberate change
+  to the original design.
 - **Signage draws only what `lib/media/signage-layout.ts` places.** Any new mark, text or image
   on a sign goes into the layout model first, so `signage.test.ts` checks it against the plate,
   the quiet zone and the safe area. Text is outlined from the bundled TTFs, not `<text>`. Keep the

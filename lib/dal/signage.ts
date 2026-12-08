@@ -7,6 +7,8 @@ import { canEditEventTheme } from "@/lib/events/lifecycle";
 import { TABLE_NUMBER_PREVIEW, isSignageFormatAllowed, parseTableCount } from "@/lib/media/signage-formats";
 import { renderTableNumberZip } from "@/lib/media/table-numbers";
 import { eventPlanFeatures } from "@/lib/plans/registry";
+import { isOccasionKey } from "@/lib/looks/occasions";
+import { effectiveLook, isLookId } from "@/lib/looks/registry";
 import {
   PREVIEW_QR,
   formatTakesImage,
@@ -76,6 +78,10 @@ export type SignagePreviewOverrides = {
   accent?: string | null;
   /** An unsaved hashtag ("" clears it); anything the validator refuses is ignored. */
   hashtag?: string | null;
+  /** An unsaved occasion; anything not in the registry is ignored. */
+  occasion?: string | null;
+  /** An unsaved look ("" = follow the occasion); gated by the event's plan like a save. */
+  look?: string | null;
 };
 
 export async function getSignagePreview(
@@ -139,12 +145,17 @@ function presentation(event: EventRow, overrides: SignagePreviewOverrides, origi
     const normalized = normalizeHashtag(overrides.hashtag);
     if (normalized.ok) hashtag = normalized.value;
   }
+  const occasion = isOccasionKey(overrides.occasion) ? overrides.occasion : event.occasion;
+  const look =
+    typeof overrides.look === "string" ? (overrides.look === "" ? null : isLookId(overrides.look) ? overrides.look : event.look) : event.look;
   return {
     eventName: event.name,
     eventDate: event.event_date,
     hashtag,
     accent: deriveAccentRoles(accent),
     joinAddress: joinPageAddress(origin),
+    // Resolved and plan-gated here, where the bytes are made (D31, criterion 104).
+    look: effectiveLook({ occasion, look, plan: event.plan }),
   };
 }
 

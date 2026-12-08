@@ -17,8 +17,15 @@ import { LookPreview } from "./look-preview";
 import type { SignageFormat } from "@/lib/media/signage-formats";
 import type { PlanFeatures } from "@/lib/plans/registry";
 import { ThemeImageControl } from "./theme-image-control";
+import { LookPicker } from "./look-picker";
+import { themeImageKey } from "./signage-preview";
+import type { OccasionKey } from "@/lib/looks/occasions";
+import { isLookAllowed } from "@/lib/looks/registry";
 
 export type LookInitial = {
+  occasion: OccasionKey;
+  /** The picked look, or null = follow the occasion's default (D31). */
+  look: string | null;
   accent: AccentKey;
   hashtag: string;
   message: string;
@@ -31,7 +38,7 @@ type FormValues = Omit<LookInitial, "imageUrl">;
 /**
  * The Look studio (design-direction "Host · Look studio"; product.md §10.1). One composition for
  * Create → Look (step 2 of 3, optional) and Settings → Look. Controls, in order: theme image,
- * event color, hashtag, welcome message, Guest keepsakes. Beside them (≥ 1024) or below them,
+ * occasion and look (D31), theme image, event color, hashtag, welcome message, Guest keepsakes. Beside them (≥ 1024) or below them,
  * the live preview.
  *
  * Two persistence models, on purpose: the theme image saves itself the moment its upload commits
@@ -74,6 +81,8 @@ export function LookStudio({
   saved?: boolean;
 }) {
   const baseline: FormValues = {
+    occasion: initial.occasion,
+    look: initial.look,
     accent: initial.accent,
     hashtag: initial.hashtag,
     message: initial.message,
@@ -88,6 +97,8 @@ export function LookStudio({
     setValues((v) => ({ ...v, [key]: value }));
 
   const dirty =
+    values.occasion !== baseline.occasion ||
+    values.look !== baseline.look ||
     values.accent !== baseline.accent ||
     values.hashtag.trim().replace(/^#+/, "") !== baseline.hashtag ||
     values.message.trim() !== baseline.message.trim() ||
@@ -95,6 +106,8 @@ export function LookStudio({
   useUnsavedChanges(mode === "settings" && dirty, pending);
 
   const hashtag = normalizeHashtag(values.hashtag);
+  // Previews show what the plan will render: a look it doesn't offer falls back to the default.
+  const previewLook = values.look && isLookAllowed(values.look, features) ? values.look : null;
   const previewState: LookPreviewState = useMemo(
     () => ({
       name: eventName,
@@ -103,8 +116,10 @@ export function LookStudio({
       accent: values.accent,
       hashtag: hashtag.ok ? hashtag.value : null,
       imageUrl,
+      occasion: values.occasion,
+      look: previewLook,
     }),
-    [eventName, dateLabel, values.message, values.accent, hashtag.ok, hashtag.ok ? hashtag.value : null, imageUrl], // eslint-disable-line react-hooks/exhaustive-deps
+    [eventName, dateLabel, values.message, values.accent, hashtag.ok, hashtag.ok ? hashtag.value : null, imageUrl, values.occasion, previewLook], // eslint-disable-line react-hooks/exhaustive-deps
   );
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
@@ -118,9 +133,37 @@ export function LookStudio({
     setValues(baseline);
   }
 
+  const lookPicker = (
+    <LookPicker
+      occasion={values.occasion}
+      look={values.look}
+      onOccasionChange={set("occasion")}
+      onLookChange={set("look")}
+      accent={values.accent}
+      onUseAccent={set("accent")}
+      features={features}
+      context={{
+        name: eventName,
+        eventDate,
+        accent: values.accent,
+        hashtag: null,
+        imageUrl,
+        signageFormat: features.printSignage ? "table-card" : "digital",
+        signage: {
+          eventId,
+          accent: values.accent,
+          hashtag: null,
+          imageKey: themeImageKey(imageUrl),
+          occasion: values.occasion,
+        },
+      }}
+    />
+  );
+
   const controls = (
     <div className="flex flex-col gap-6 md:max-lg:grid md:max-lg:grid-cols-2 md:max-lg:items-start md:max-lg:gap-x-8">
-      <div className="flex flex-col gap-6">
+      <div className="flex flex-col gap-6 md:max-lg:col-span-2">{lookPicker}</div>
+      <div className="flex flex-col gap-6 border-t border-line pt-6">
         <ThemeImageControl eventId={eventId} imageUrl={imageUrl} onImageChange={setImageUrl} />
         <div className="flex flex-col gap-3 border-t border-line pt-6" id={`${eventId}-color`}>
           <AccentSwatches value={values.accent} onChange={set("accent")} describedBy={`${eventId}-color-hint`} />
@@ -131,7 +174,7 @@ export function LookStudio({
           </p>
         </div>
       </div>
-      <div className="flex flex-col gap-6 border-t border-line pt-6 md:max-lg:border-t-0 md:max-lg:pt-0">
+      <div className="flex flex-col gap-6 border-t border-line pt-6">
         <div ref={hashtagRef}>
           <HashtagField value={values.hashtag} onChange={set("hashtag")} />
         </div>
@@ -215,7 +258,7 @@ export function LookStudio({
         <div className="flex flex-col gap-1">
           <h2 className="font-heading text-title font-semibold text-ink">Look</h2>
           <p className="text-caption font-medium text-ink-muted">
-            Your event’s image, color and hashtag. Used on guest screens, keepsakes and signage.
+            Your event’s look, image, color and hashtag. The look dresses keepsakes and signage.
           </p>
         </div>
         {saved && !dirty && (

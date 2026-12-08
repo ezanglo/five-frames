@@ -1311,7 +1311,10 @@ per guest per 30 minutes.
 
 ## D31 — Occasions and looks: curated variety recommended by occasion, not an editor
 
-**Status:** Accepted (2026-12-08). Not built. Product: product.md §10.1 ("Occasion and look"),
+**Status:** Accepted (2026-12-08). Built 2026-12-09 on `feat/pilot-feedback` (architecture §7i):
+17 launch looks, the registry, the migration (local only, not applied to production) and the host
+Look UI. The looks' design is a draft awaiting visual approval (design-direction.md → "Launch
+looks: design pass"). Product: product.md §10.1 ("Occasion and look"),
 §10.4, §10.5, §11.3, §15.3.1, criteria 99–104. Extends D19/D20 (theme and keepsake registry);
 supersedes nothing.
 

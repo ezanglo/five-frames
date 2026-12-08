@@ -14,6 +14,13 @@ export type LookPreviewState = {
   accent: AccentKey;
   hashtag: string | null;
   imageUrl: string | null;
+  /**
+   * The unsaved occasion and look (D31), already limited to what the plan offers. Keepsake and
+   * signage previews read them; the guest-screen frame never does (looks don't restyle guest
+   * screens in MVP), so `parseLookPreviewMessage` drops them.
+   */
+  occasion?: string;
+  look?: string | null;
 };
 
 export const LOOK_PREVIEW_MESSAGE = "ff-look-preview";

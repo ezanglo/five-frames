@@ -359,6 +359,95 @@ and QR decoding. A later internal builder edits these same files (D31).
 - **Samples** *(amended)*: licensed real photography of Filipino events replaces the illustrated
   samples in host previews, in both families' sample orders.
 
+#### Launch looks: design pass *(draft, 2026-12-09, awaiting human visual verification)*
+
+> **Status: DRAFT, awaiting visual approval.** Built autonomously on `feat/pilot-feedback`,
+> following `/design-app` by hand. Nothing here is approved until a human has looked at the
+> rendered looks (contact sheets: run `LOOK_SHEET_DIR=<dir> pnpm vitest run
+> lib/looks/looks-render.test.ts`). The step "show 3–4 looks to pilot hosts" (D31) has not happened.
+
+**Research** (inspiration only; nothing copied, hotlinked or downloaded). Generic searches on
+Filipino wedding and debut signage, photobooth print templates, invitation type pairings and party
+typography:
+
+- Wedding signage boards: [pinterest.com/fetelledesigns/wedding-signage-ideas](https://www.pinterest.com/fetelledesigns/wedding-signage-ideas/);
+  modern welcome sign: [etsy.com/listing/4376539068](https://www.etsy.com/listing/4376539068).
+- Photobooth print templates: [B&W editorial](https://www.pinterest.com/pin/908953137758507113/),
+  [geometric floral](https://www.pinterest.com/pin/308004062032085723/),
+  [black and gold](https://www.pinterest.com/pin/722475965231865881/).
+- Party type: [dribbble.com/search/party-typography](https://dribbble.com/search/party-typography).
+- Debut palettes and themes (one metallic, gold, Filipiniana heritage motifs):
+  [eventnest.ph](https://eventnest.ph) debut colour-palette and theme guides.
+- Stationery trends 2026: [thewed.com](https://thewed.com); invitation font pairing (a script or
+  display face with a serif, at most three faces): figma.com wedding font-pairing guide ([figma.com](https://www.figma.com));
+  Filipiniana templates: [canva.com/templates/s/filipiniana](https://www.canva.com/templates/s/filipiniana/).
+
+**Three finalists** for the system's anchor:
+
+| | Direction | Strength | Risk |
+|---|---|---|---|
+| **A** *(chosen)* | **Editorial stationery suite.** A print shop's voice: wide-tracked serif capitals or one script line, a fine rule or keyline, paper neutrals, the accent as a single mark | Extends the approved Fraunces editorial identity; reads as "made for this wedding" without clip-art; every look is type + paper + one ornament, which the parametric model does well | Can feel quiet for birthdays and parties, so those looks push type and ornament harder |
+| B | Ornament-led photobooth templates: florals, corner sprays, gold keylines | What hosts recognise from booth prints | Depends on illustration we don't have yet; drifts toward stock-pack sameness; rejected as the *anchor*, kept as the direction for Garden and Filipiniana once commissioned art lands |
+| C | Bold poster type: the name is the image | Strong at party scale, great on signage | Fights the photos on keepsakes; kept as the voice of Bold pop and Retro only |
+
+**Choice: A**, because design-direction.md already holds an approved editorial identity (Fraunces,
+paper, one accent) and A extends it instead of replacing it. B and C survive as individual looks.
+
+**How a look is built** (lib/looks/, D31): a display face (7 OFL faces, `docs/asset-credits.md`),
+case, tracking and size scale; paper/ink/muted/night/deep neutrals plus one ornament "detail"
+neutral; a paper texture (grain, linen, dots); one edge ornament in a 40 px band on keepsakes and
+inside the identity field's band on signage; a theme-image treatment (`quiet`, `standard`, `hero`).
+Body text stays Plus Jakarta Sans everywhere. The QR plate and scan side never change.
+
+**The 17 launch looks, by occasion** (default first; ✦ = planned, not built):
+
+| Occasion | Looks |
+|---|---|
+| Wedding | Classic, Garden, Filipiniana, Romance, Modern |
+| Debut | Gala, Garden, Filipiniana, Romance, Glam |
+| Birthday | Confetti, Playful, Retro, Bold pop, Soft |
+| Christening & dedication | Soft, Classic, Garden, Playful, ✦ Heavenly |
+| Party | Bold pop, Confetti, Glam, FiveFrames Original, ✦ Neon |
+| Corporate | Boardroom, Modern, Mono, Gala, ✦ Neon |
+| Reunion & trips | Postcard, Film, Retro, ✦ Fiesta, ✦ Tropical |
+| Other | FiveFrames Original, Mono, Film, ✦ Fiesta, ✦ Tropical |
+
+**Rationale per occasion:**
+
+- **Wedding · Classic** (default): the invitation suite set in type: Cormorant capitals tracked
+  wide on ivory, a fine double rule in antique gold. It's what Filipino couples already print, and
+  works with no theme image. *Garden* (DM Serif on sage-white linen, leaf corners) and
+  *Filipiniana* (piña ivory, spaced capitals, calado-style border) carry the two most-requested
+  local themes; both use **placeholder ornament** until commissioned art arrives. *Romance* puts
+  one script line over a prenup photo (`hero`). *Modern* is for minimalist couples.
+- **Debut · Gala** (default): the debut ball, with Playfair capitals, art-deco corners in
+  champagne gold, and a deep evening field. Research shows debuts favour one metallic and a
+  ball-gown mood. *Glam* adds sparkle stars in the host's accent.
+- **Birthday · Confetti** (default): Fredoka's round letters and confetti in the accent and a warm
+  gold, at the edges only. *Playful* (dotted paper), *Retro* (cream, stripes, grain), *Bold pop*
+  (grotesk capitals, colour blocks) and *Soft* (cloud white, scallops) cover kids to milestone
+  birthdays.
+- **Christening & dedication · Soft** (default): a gentle serif and a scalloped edge in pale
+  blue-grey. *Heavenly* (clouds) needs illustration and is planned.
+- **Party · Bold pop** (default): type as image (finalist C), loud on purpose.
+- **Corporate · Boardroom** (default): Space Grotesk on warm grey with one keyline and a `quiet`
+  image wash, so a company logo image reads as artwork, not a party.
+- **Reunion & trips · Postcard** (default): a travel postcard with an airmail edge, a perforated
+  rule and grain. *Film* (sprockets, typewriter capitals) suits trips. *Fiesta* (banderitas)
+  and *Tropical* are planned.
+- **Other · FiveFrames Original** (default): exactly today's design, so live pilot events are
+  unchanged (criterion 101). *Mono* and *Film* are neutral alternatives.
+
+**Checks that hold for every look** (tests): every neutral clears contrast with all seven accents
+(ink ≥ 7:1 on paper and white, muted and accent ink ≥ 4.5:1 on paper, onDark ≥ 4.5:1 on night,
+ink and muted ≥ 4.5:1 on every tint); every look × style × format renders; signage keeps the plate,
+quiet zone, safe area and decodes; the Original golden hashes are unchanged. Not checked
+automatically: how each look *looks*, which needs the human review above.
+
+**Known gaps for the designer:** placeholder ornaments (Garden's botanicals, Filipiniana's
+calado); sample photography in host previews is still the illustrated scenes (the amended
+"licensed real photography of Filipino events" needs licensed photos); four planned looks.
+
 ### Guest screens
 
 - *(2026-12-08)* Guest screens don't take the look in MVP (product.md §10.1). Only the accent and

@@ -13,6 +13,8 @@ import {
   closeCapture,
   createDraftEvent,
   getEventForHost,
+  InvalidLookError,
+  LookNotOnPlanError,
   openCapture,
   revokeEventToken,
   revokeGalleryToken,
@@ -43,6 +45,8 @@ import { isGalleryLayout } from "@/lib/gallery/layouts";
 import { zonedDateTimeLocalToUtcIso } from "@/lib/events/timezone";
 import { getRequestBaseUrl } from "@/lib/http/base-url";
 import { isPaidPlanId, isPlanId } from "@/lib/plans/registry";
+import { DEFAULT_OCCASION, isOccasionKey } from "@/lib/looks/occasions";
+import { isLookId } from "@/lib/looks/registry";
 
 const REVEAL_MODES: RevealMode[] = ["after_event", "immediate", "custom"];
 const VISIBILITIES: GalleryVisibility[] = ["anyone_with_link", "only_me"];
@@ -123,7 +127,38 @@ function parseTimeSections(
   return { galleryTimeSections: formData.get("galleryTimeSections") === "on" };
 }
 
-type LookInput = Pick<EventConfigInput, "hostMessage" | "hashtag" | "accentColor" | "sharingEnabled">;
+type LookInput = Pick<EventConfigInput, "hostMessage" | "hashtag" | "accentColor" | "sharingEnabled"> &
+  Partial<Pick<EventConfigInput, "occasion" | "look">>;
+
+/**
+ * Occasion and look (D31), when the form carries them: the occasion chips (Create · Details and
+ * the top of Look) and the look cards. "" for the look means "follow the occasion". The keys are
+ * validated again, and the look gated by plan, in the DAL.
+ */
+function parseOccasionAndLook(formData: FormData): { ok: true; input: Partial<Pick<EventConfigInput, "occasion" | "look">> } | { ok: false; error: string } {
+  const input: Partial<Pick<EventConfigInput, "occasion" | "look">> = {};
+  if (formData.has("occasion")) {
+    const occasion = field(formData, "occasion") ?? DEFAULT_OCCASION;
+    if (!isOccasionKey(occasion)) return { ok: false, error: "Choose one of the occasions." };
+    input.occasion = occasion;
+  }
+  if (formData.has("look")) {
+    const look = field(formData, "look");
+    if (look !== null && !isLookId(look)) return { ok: false, error: "Choose one of the looks." };
+    input.look = look;
+  }
+  return { ok: true, input };
+}
+
+/** A look the plan doesn't offer becomes a calm form error instead of a crash. */
+async function lookSafe<T>(save: () => Promise<T>): Promise<{ ok: true; value: T } | { ok: false; error: string }> {
+  try {
+    return { ok: true, value: await save() };
+  } catch (error) {
+    if (error instanceof LookNotOnPlanError || error instanceof InvalidLookError) return { ok: false, error: error.message };
+    throw error;
+  }
+}
 
 /**
  * Look (Create · Look, Settings · Look): event color, hashtag, welcome message and the Guest
@@ -138,10 +173,13 @@ function parseLook(formData: FormData): { ok: true; input: LookInput } | { ok: f
 
   const accentRaw = field(formData, "accentColor") ?? DEFAULT_ACCENT;
   if (!isAccentKey(accentRaw)) return { ok: false, error: "Choose one of the event colors." };
+  const occasionAndLook = parseOccasionAndLook(formData);
+  if (!occasionAndLook.ok) return occasionAndLook;
 
   return {
     ok: true,
     input: {
+      ...occasionAndLook.input,
       hostMessage: field(formData, "hostMessage"),
       hashtag: hashtag.value,
       accentColor: accentRaw,
@@ -159,10 +197,14 @@ export async function createEventAction(
   const details = parseDetails(formData);
   if (!details) return { error: "Give your event a name." };
 
+  const occasion = parseOccasionAndLook(formData);
+  if (!occasion.ok) return { error: occasion.error };
+
   const draft = await createDraftEvent(host.id, details.name);
   await updateEventConfig(host.id, draft.id, {
     ...details,
     ...parseAfterParty(formData, details.timezone),
+    ...occasion.input,
   });
   redirect(`/events/${draft.id}/setup?step=look`);
 }
@@ -177,9 +219,13 @@ export async function saveDetailsStepAction(
   const details = parseDetails(formData);
   if (!details) return { error: "Give your event a name." };
 
+  const occasion = parseOccasionAndLook(formData);
+  if (!occasion.ok) return { error: occasion.error };
+
   const updated = await updateEventConfig(host.id, eventId, {
     ...details,
     ...parseAfterParty(formData, details.timezone),
+    ...occasion.input,
   });
   if (!updated) notFound();
   redirect(`/events/${eventId}/setup?step=look`);
@@ -196,8 +242,9 @@ export async function saveLookStepAction(
   const look = parseLook(formData);
   if (!look.ok) return { error: look.error };
 
-  const updated = await updateEventConfig(host.id, eventId, look.input);
-  if (!updated) notFound();
+  const saved = await lookSafe(() => updateEventConfig(host.id, eventId, look.input));
+  if (!saved.ok) return { error: saved.error };
+  if (!saved.value) notFound();
   redirect(`/events/${eventId}/setup?step=share`);
 }
 
@@ -234,8 +281,9 @@ export async function saveLookSettingsAction(
   const look = parseLook(formData);
   if (!look.ok) return { error: look.error };
 
-  const updated = await changeEventSettings(host.id, eventId, look.input);
-  if (!updated) notFound();
+  const saved = await lookSafe(() => changeEventSettings(host.id, eventId, look.input));
+  if (!saved.ok) return { error: saved.error };
+  if (!saved.value) notFound();
   redirect(`/events/${eventId}/settings/look?saved=1`);
 }
 

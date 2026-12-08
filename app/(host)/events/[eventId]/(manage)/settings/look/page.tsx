@@ -1,3 +1,4 @@
+import { occasionOf } from "@/lib/looks/occasions";
 import { eventPlanFeatures } from "@/lib/plans/registry";
 import { requireEventAccess } from "@/lib/auth/event-session";
 import { getEventThemeForHost } from "@/lib/dal/event-theme";
@@ -38,7 +39,9 @@ export default async function LookSettingsPage({
       initialTab={preview === "signage" || preview === "table-numbers" ? "signage" : undefined}
       initialSignageFormat={preview === "table-numbers" ? "table-number" : undefined}
       initial={{
-        accent: theme?.accent ?? "violet",
+        occasion: occasionOf(event.occasion),
+            look: event.look,
+            accent: theme?.accent ?? "violet",
         hashtag: event.hashtag ?? "",
         message: event.host_message ?? "",
         sharingEnabled: event.sharing_enabled,

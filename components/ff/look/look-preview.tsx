@@ -66,7 +66,14 @@ function useIsDesktop(): boolean | null {
 }
 
 function signageLookOf(eventId: string, state: LookPreviewState): SignageLook {
-  return { eventId, accent: state.accent, hashtag: state.hashtag, imageKey: themeImageKey(state.imageUrl) };
+  return {
+    eventId,
+    accent: state.accent,
+    hashtag: state.hashtag,
+    imageKey: themeImageKey(state.imageUrl),
+    occasion: state.occasion,
+    look: state.look,
+  };
 }
 
 /**
@@ -75,7 +82,7 @@ function signageLookOf(eventId: string, state: LookPreviewState): SignageLook {
  */
 function keepsakeContextOf(state: LookPreviewState, eventDate: string | null): KeepsakeContext {
   return buildKeepsakeContext(
-    { name: state.name, event_date: eventDate, hashtag: state.hashtag, accent_color: state.accent },
+    { name: state.name, event_date: eventDate, hashtag: state.hashtag, accent_color: state.accent, occasion: state.occasion, look: state.look },
     state.imageUrl ? { src: state.imageUrl } : null,
   );
 }

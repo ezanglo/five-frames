@@ -361,6 +361,14 @@ applied first, with the user's approval. Signage layouts changed: the QR plate i
 QR format, poster and table-number card, and every format has a join line. HOST-12 and the
 signage print-and-scan checks rerun.
 
+### Occasions and looks (D31, 2026-12-09) — LOOK-01, LOOK-02, LOOK-03 new; keepsake and signage cases rerun
+
+Built on `feat/pilot-feedback`, not deployed. Migration `20261209010000_occasions_and_looks.sql`
+must be applied first, with the user's approval. Looks are a **design draft awaiting visual
+approval** (design-direction.md → "Launch looks: design pass"). Existing events render exactly as
+before (golden-hash test), so pilot events need no recheck. Keepsake (GAL-*) and signage (HOST-12)
+cases rerun once in one non-Original look.
+
 ## Test target
 
 One Vercel deployment of the final intended release code. Every case runs against it.
@@ -1251,6 +1259,47 @@ Open gallery links on a phone that is **not** signed in as host A.
 - **Result:** NOT RUN
 - **Evidence / notes:** Local integration tests cover the limit, a 120-guest venue with the right
   code never paused, concurrent failures counted exactly, and pruning.
+
+#### LOOK-01 · Occasion and look in Create and Settings (criteria 99, 100, 102)
+- **Where:** local or deployed build, a host browser at 1280 and 390 wide. Browser automation may
+  run the functional part; the visual judgement is HUMAN-ONLY.
+- **Steps:**
+  1. Create an event, skip the occasion and continue. In Look, check that Other is selected and its
+     first card, FiveFrames Original, is marked Recommended and selected.
+  2. Pick Wedding. Classic becomes selected (following the occasion). The Overview previews update.
+  3. Pick Romance, then switch the occasion to Debut. Romance stays selected.
+  4. Open "See all looks". Every other look appears once, grouped by occasion.
+  5. Pick Gala and tap "Use this color". The color changes to the suggested one only then.
+  6. Save, reload Settings → Look, and check the occasion and look round-trip.
+- **PASS when:** every step behaves as described, no raw key (`bold-pop`, `christening`) is ever
+  shown, keepsakes and signage previews show the selected look, and guest-screen previews don't
+  change with the look.
+- **Result:** NOT RUN
+- **Evidence / notes:** Unit tests cover the resolver; integration tests cover the save paths.
+
+#### LOOK-02 · Every look looks finished (criterion 102) — HUMAN-ONLY visual review
+- **Where:** a developer machine.
+- **Steps:** run `LOOK_SHEET_DIR=/tmp/looks pnpm vitest run lib/looks/looks-render.test.ts` and
+  review each `/tmp/looks/<look>.png` (5 Single + 5 Full Set styles). On a test event, download
+  every signage format in at least Classic, Gala, Confetti, Postcard and Film, with and without a
+  theme image, and print the poster and table card.
+- **PASS when:** a designer approves each look as finished with no theme image, violet and no
+  hashtag. Text is legible, ornaments never touch a photo, and the printed QRs scan.
+- **Result:** NOT RUN (draft looks; Garden and Filipiniana ornaments are placeholders)
+- **Evidence / notes:** Automated: contrast with every accent, every look × style renders,
+  every look × format keeps the plate, quiet zone and safe area, and decodes (`lib/looks/*.test.ts`).
+
+#### LOOK-03 · Free gets default looks only (criterion 104)
+- **Where:** local or deployed build.
+- **Steps:**
+  1. On a Free event, open Look. Only each occasion's default is listed, with no locked cards.
+  2. Pick another occasion's default (e.g. Confetti on a Wedding) and save.
+  3. On a draft, before choosing Free, pick Romance. Then choose Free and open Look and a sign.
+- **PASS when:** step 2 saves. In step 3 the previews and downloads show Wedding's default
+  (Classic), never Romance.
+- **Result:** NOT RUN
+- **Evidence / notes:** `lib/dal/looks.integration.test.ts` covers the save refusal on both paths
+  and the render fallback.
 
 ### F. Operator / manual payment
 

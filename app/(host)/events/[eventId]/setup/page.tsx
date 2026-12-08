@@ -1,3 +1,4 @@
+import { occasionOf } from "@/lib/looks/occasions";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import {
@@ -141,6 +142,8 @@ export default async function EventSetupPage({
           activated={false}
           features={eventPlanFeatures(event)}
           initial={{
+            occasion: occasionOf(event.occasion),
+            look: event.look,
             accent: theme?.accent ?? "violet",
             hashtag: event.hashtag ?? "",
             message: event.host_message ?? "",

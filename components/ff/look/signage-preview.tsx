@@ -32,6 +32,9 @@ export type SignageLook = {
   hashtag: string | null;
   /** Changes whenever the theme image does, so the preview is re-rendered. */
   imageKey: string;
+  /** The unsaved occasion and look (D31); "" look = follow the occasion. */
+  occasion?: string;
+  look?: string | null;
 };
 
 /** A short, stable key for the current theme image (never the URL itself). */
@@ -43,8 +46,10 @@ export function themeImageKey(imageUrl: string | null): string {
   return hash.toString(36);
 }
 
-function previewSrc(look: SignageLook, format: SignageFormat, attempt: number): string {
+export function previewSrc(look: SignageLook, format: SignageFormat, attempt: number): string {
   const query = new URLSearchParams({ accent: look.accent, hashtag: look.hashtag ?? "", v: look.imageKey });
+  if (look.occasion) query.set("occasion", look.occasion);
+  if (look.look !== undefined) query.set("look", look.look ?? "");
   if (attempt) query.set("r", String(attempt));
   return `/events/${look.eventId}/signage/${format}/preview?${query}`;
 }

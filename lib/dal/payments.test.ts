@@ -23,6 +23,8 @@ describe("isDuplicatePayment", () => {
     event_token: "tok",
     gallery_token: "gal",
     join_code: null,
+    occasion: "other",
+    look: null,
     activated_at: new Date().toISOString(),
     activating_payment_id: "payment-winner",
     capture_opened_at: null,

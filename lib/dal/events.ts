@@ -9,7 +9,9 @@ import {
 import { generateLinkToken } from "@/lib/auth/link-tokens";
 import type { EventRow, GalleryLayout, GalleryVisibility, RevealMode } from "@/lib/db/types";
 import { isGalleryLayout } from "@/lib/gallery/layouts";
-import type { PlanId } from "@/lib/plans/registry";
+import { eventPlanFeatures, type PlanId } from "@/lib/plans/registry";
+import { isOccasionKey, type OccasionKey } from "@/lib/looks/occasions";
+import { isLookAllowed, isLookId } from "@/lib/looks/registry";
 import { isAccentKey } from "@/lib/theme/accents";
 import { InvalidHashtagError, normalizeHashtag } from "@/lib/theme/hashtag";
 import { getEventAccessFor } from "@/lib/dal/event-access";
@@ -39,7 +41,30 @@ export type EventConfigInput = {
   /** A curated registry key (lib/theme/accents.ts). Theme image changes go through
    *  lib/dal/event-theme.ts, never through here. */
   accentColor: string;
+  /** The event's occasion (D31): it only orders the looks the host sees first. */
+  occasion: OccasionKey;
+  /** A look registry key, or null to follow the occasion's default (D31). Gated by plan. */
+  look: string | null;
 };
+
+export class InvalidLookError extends Error {
+  constructor() {
+    super("Choose one of the looks.");
+    this.name = "InvalidLookError";
+  }
+}
+
+/** A Free event may use only an occasion's default look (product.md §15.3.1, criterion 104). */
+export class LookNotOnPlanError extends Error {
+  constructor() {
+    super("This look comes with Standard and Premium. On Free, pick an occasion's recommended look.");
+    this.name = "LookNotOnPlanError";
+  }
+}
+
+function assertLookOnPlan(input: Partial<EventConfigInput>, event: Pick<EventRow, "plan">) {
+  if (input.look && !isLookAllowed(input.look, eventPlanFeatures(event))) throw new LookNotOnPlanError();
+}
 
 export class InvalidAccentError extends Error {
   constructor() {
@@ -87,6 +112,14 @@ function toRow(input: Partial<EventConfigInput>) {
   if (input.accentColor !== undefined) {
     if (!isAccentKey(input.accentColor)) throw new InvalidAccentError();
     row.accent_color = input.accentColor;
+  }
+  if (input.occasion !== undefined) {
+    if (!isOccasionKey(input.occasion)) throw new InvalidLookError();
+    row.occasion = input.occasion;
+  }
+  if (input.look !== undefined) {
+    if (input.look !== null && !isLookId(input.look)) throw new InvalidLookError();
+    row.look = input.look;
   }
   return row;
 }
@@ -197,10 +230,16 @@ export async function updateEventConfig(
   eventId: string,
   input: Partial<EventConfigInput>,
 ): Promise<EventRow | null> {
+  const row = toRow(input);
+  if (input.look) {
+    const event = await getEventForHost(hostId, eventId);
+    if (!event) return null;
+    assertLookOnPlan(input, event);
+  }
   const supabase = createServiceClient();
   const { data, error } = await supabase
     .from("events")
-    .update(toRow(input))
+    .update(row)
     .eq("id", eventId)
     .eq("host_id", hostId)
     .select()
@@ -226,6 +265,7 @@ export async function changeEventSettings(
   const row = toRow(input);
   const access = await getEventAccessFor(userId, eventId, ["owner", "support"]);
   if (!access) return null;
+  assertLookOnPlan(input, access.event);
   if (access.role === "owner") return updateEventConfig(userId, eventId, input);
   return supportUpdateEvent(userId, eventId, action, row);
 }

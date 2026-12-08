@@ -6,7 +6,7 @@ import { getRequestBaseUrl } from "@/lib/http/base-url";
 /**
  * The Look page's signage preview (architecture §7c "Routes and gating"): the production
  * renderer, host-owned, inline only. Before activation it draws the URL-less placeholder QR; it
- * never mints a token. `accent` and `hashtag` carry the host's unsaved choices and are validated
+ * never mints a token. `accent`, `hashtag`, `occasion` and `look` carry the host's unsaved choices and are validated
  * in the DAL like a save.
  */
 export async function GET(
@@ -20,6 +20,8 @@ export async function GET(
   const svg = await getSignagePreview(host.id, eventId, format, await getRequestBaseUrl(), {
     accent: search.get("accent"),
     hashtag: search.get("hashtag"),
+    occasion: search.get("occasion"),
+    look: search.get("look"),
   });
   if (!svg) {
     return NextResponse.json({ error: "Not found" }, { status: 404 });

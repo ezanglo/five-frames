@@ -42,6 +42,8 @@ const SETTINGS_FIELD_LABELS: Record<string, string> = {
   sharing_enabled: "guest keepsakes",
   hashtag: "hashtag",
   accent_color: "color",
+  occasion: "occasion",
+  look: "look",
 };
 
 export function settingsFieldLabel(column: string): string {

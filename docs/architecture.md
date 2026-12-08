@@ -1602,6 +1602,70 @@ the legacy `share_path` cleanup (`pnpm ops:retire-share-cards`).
   gallery layouts, lifecycle deletion) run against the dev R2 bucket through `test/storage.ts`.
   Unit tests mock nothing new.
 
+## 7i. Occasions and looks (D31) — built 2026-12-09
+
+Product: product.md §10.1 "Occasion and look", criteria 99–104. Design: design-direction.md →
+"Occasions and looks" (the looks themselves are a draft awaiting visual approval).
+
+**Data.** `events.occasion` (closed set, default `other`, check constraint) and `events.look`
+(nullable key, shape-checked only; null = follow the occasion's default). Migration
+`20261209010000_occasions_and_looks.sql`, which also adds both to `support_update_event`'s
+`settings_changed` allowlist. Local only: not applied to production.
+
+**Registry (`lib/looks/`, client-safe).**
+
+- `definitions/*.json`: one versioned file per look from a closed vocabulary, validated by
+  `schema.ts` (`parseLookDefinition`) at load. Font keys come from `fonts.ts`, texture and ornament
+  names from `schema.ts`/`ornaments.ts`. No CSS, no host values.
+- `registry.ts`: `OCCASION_LOOKS` (each occasion's looks, default first), `PLANNED_LOOKS`,
+  `isLookAllowed` (Free: any occasion's default), and **`effectiveLook({occasion, look, plan})`**,
+  the one resolver every renderer uses. A chosen look wins; otherwise the occasion's default; a
+  look the plan doesn't offer resolves to the occasion's default.
+- `ornaments.ts`: deterministic, parametric SVG ornaments and textures. Every ornament is clipped to
+  an edge band (`frameClipPath`): 40 px on keepsakes, and a per-format band inside the signage
+  field. Colors come from the look palette and accent roles only.
+
+**Where the look applies.**
+
+- *Keepsakes:* `buildKeepsakeContext` copies `theme.look = effectiveLook(...)` into the closed
+  context. Templates read it through `templates/look.ts` (`nameType`, `accentFaceType`,
+  `displayName`, `lookLayers`). The canvas draws the texture first and the ornament last. The
+  compositions, slots, crops and brandmark positions are unchanged. The export loads only the
+  look's faces (`render.tsx`). The preview loads all seven faces lazily through `next/font/local`
+  (`components/ff/keepsakes/fonts.ts`).
+- *Signage:* `presentation()` in `lib/dal/signage.ts` adds the resolved look (with the Look page's
+  unsaved `occasion`/`look` overrides). `layoutSignage` swaps the name face, case, tracking and
+  steps (`lookRule`), the field's night and its scrim treatment, and places `layout.ornament` in
+  the field's band. The scan side, plate, quiet zone, brackets, fixed copy and join line never
+  change. Text is still outlined from the bundled TTFs (`signage-fonts.ts` parses each face on
+  first use).
+- *Guest screens:* unchanged by the look in MVP.
+
+**Original is byte-identical.** An event with no occasion or look renders FiveFrames Original, and
+`lib/looks/original-parity.test.tsx` holds every template's markup and every signage SVG to hashes
+captured before looks existed (criterion 101).
+
+**Gating (criterion 104).** A Free event can save only an occasion's default look
+(`LookNotOnPlanError` in `lib/dal/events.ts`, owner and support paths), and every renderer resolves
+through `effectiveLook`, so a stored non-default look is never rendered on Free: it falls back to
+the occasion's default instead of failing a guest's keepsake. The host UI lists only the plan's
+looks (`looksForPlan`).
+
+**Host UI.** Create → Details has the occasion chips (skippable). Look (create and settings) opens
+with `LookPicker`: occasion chips, the occasion's looks as cards (a Print keepsake DOM preview plus
+the production table card or phone-screen SVG), "See all looks" grouped by occasion, and the
+look's suggested color with "Use this color" (never applied by itself).
+
+**Tests.**
+
+- `lib/looks/looks.test.ts`: files, occasion lists, the resolver, the gate, contrast with every
+  accent, font coverage, ornament determinism and clipping.
+- `looks-render.test.ts`: every look × style through Satori.
+- `looks-signage.test.ts`: every look × format for the layout rules and a real QR decode.
+- `original-parity.test.tsx`.
+- `lib/dal/looks.integration.test.ts`: columns, saves, the support log, and the Free gate at save
+  and at render.
+
 ## 8. Payment
 
 **Payment mode (decision D23).** `PAYMENT_MODE` in `lib/payments/mode.ts` is a checked-in

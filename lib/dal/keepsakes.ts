@@ -138,6 +138,10 @@ function keepsakeEventSource(event: EventRow) {
     event_date: event.event_date,
     hashtag: event.hashtag,
     accent_color: event.accent_color,
+    // The look is resolved and plan-gated by `buildKeepsakeContext` (D31, criterion 104).
+    occasion: event.occasion,
+    look: event.look,
+    plan: event.plan,
   };
 }
 
