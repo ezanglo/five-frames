@@ -1,6 +1,6 @@
 # FiveFrames — Progress
 
-Last updated: 2026-10-11 (**D29 keepsake changes, D30 support downloads, the Photos tab viewer and the Terms/Privacy pages are `complete`: tests and the user's local check passed.** Not deployed; production already has the D30 migration (applied by mistake, see below), and the legal pages await a lawyer's review. **Slice 27, operator support access, is `complete`: migration on dev, all tests and the human checklist passed.** Slice 26, "Download all" as ZIP files, is `complete`. Slice 25, media storage on Cloudflare R2, is `complete`. Slice 24, table-number cards, is `complete`. Slice 23, time sections, is `complete`. Slice 22, the operator capacity override, is `complete`. Slice 21, the Free first event, is `complete`. Slice 20 is complete and deploys with 21. Sales-led payment (D23) and Slice 19 still await a new RC and human verification.)
+Last updated: 2026-12-09 (**Pilot feedback built on `feat/pilot-feedback`: join code, occasions and looks, keepsake labels. Awaiting the user's review, visual approval and real-device checks.** **D29 keepsake changes, D30 support downloads, the Photos tab viewer and the Terms/Privacy pages are `complete`: tests and the user's local check passed.** Not deployed; production already has the D30 migration (applied by mistake, see below), and the legal pages await a lawyer's review. **Slice 27, operator support access, is `complete`: migration on dev, all tests and the human checklist passed.** Slice 26, "Download all" as ZIP files, is `complete`. Slice 25, media storage on Cloudflare R2, is `complete`. Slice 24, table-number cards, is `complete`. Slice 23, time sections, is `complete`. Slice 22, the operator capacity override, is `complete`. Slice 21, the Free first event, is `complete`. Slice 20 is complete and deploys with 21. Sales-led payment (D23) and Slice 19 still await a new RC and human verification.)
 
 - **Plans (D24), Slices 20–24 (roadmap.md).** Slice 20, the plan model, is `complete`. See
   [Slice 20](#slice-20--plan-model-2026-10-11-complete). It must deploy together with Slice 21,
@@ -68,36 +68,158 @@ Last updated: 2026-10-11 (**D29 keepsake changes, D30 support downloads, the Pho
 - Non-testing release work (environment reconciliation, region alignment, raw-HEIC early rejection, legal copy, the expiry-warning channel) is listed
   under [Release follow-ups](#release-follow-ups-not-test-cases).
 
-- **Planned from pilot feedback (2026-12-08): `approved, not started`.** Three changes, specified
-  and approved. Building waits for the user's go-ahead. See
-  [Planned — pilot feedback](#planned--pilot-feedback-2026-12-08-approved-not-started).
+- **Pilot feedback (D31 looks, D32 join code, keepsake labels): `built, awaiting human review`.**
+  On `feat/pilot-feedback`, not pushed or deployed; two migrations await production approval.
+  See [Pilot feedback](#pilot-feedback-2026-12-09-built-awaiting-human-review).
 
 This file is current project state for a fresh implementation session, not a session log.
 History and reasoning live in [docs/decisions.md](./decisions.md) (consequential decisions) and
 git history (everything else). Update this file by rewriting it to match current reality, not by
 appending narrative.
 
-## Planned — pilot feedback (2026-12-08): `approved, not started`
+## Pilot feedback (2026-12-09): `built, awaiting human review`
 
-From the pilot events. Specified and approved by the user on 2026-12-08 (D31 and D32 Accepted,
-the design-direction.md amendments approved). Nothing is built. Building waits for the user's
-explicit go-ahead. Build order (changed by the user, 2026-12-09): the test-database split, then
-#2 join code, #3 occasions and looks, and #1 keepsake labels last. Nothing depends on #1, and its
-real-device recheck joins the one pass after all three.
+Built on branch `feat/pilot-feedback` by the user's scheduled overnight run (authorized
+2026-12-09 01:52, YOLO for that run). The user's build order was: the test-database split, #2 join
+code, #3 occasions and looks, then #1 keepsake labels. Everything is committed and nothing is
+pushed. Nothing is deployed, and no migration has run on production.
 
-| # | Change | Where it's specified | Needs |
+| # | Change | Commit | Status |
 |---|---|---|---|
-| 1 | **Keepsake labels and picker choice.** Entry buttons say "Keepsake" / "Make a keepsake", never Share or Save; Share only where the share sheet exists; download is "Save image"; a clear This photo · Your five choice; no "open in another browser" advice | [design-direction.md → Guest keepsake flow](./design-direction.md) *(amended)* | Guest UI only. No schema or product change. Real-device recheck of Slice 16's share-sheet cases afterwards |
-| 2 | **Join code.** Six characters, typed on `/join`, a shortcut to the capture link; rotates and turns off with it; new guests only until capture closes for good; failure-limited | [product.md §8.1](./product.md), criteria 105–109, [D32](./decisions.md), [design-direction.md → Join code](./design-direction.md) | Migrations, signage layout, a local test database (below) |
-| 3 | **Occasions and looks.** 8 occasions, five looks each from a shared pool of ~21 parametric looks (JSON definitions); Free gets each occasion's default; phased launch | [product.md §10.1](./product.md), criteria 99–104, [D31](./decisions.md), [design-direction.md → Occasions and looks](./design-direction.md) | Design and illustration work first; then the look registry, migration and templates |
+| 0 | **Test-database split.** `pnpm test` is unit-only and reads no env file. `pnpm test:integration` reads `.env.test.local` and refuses any non-loopback Supabase URL, any real R2 bucket, and anything naming `lrheuifbgbplekxnljfv` | `50ba747` | `complete` (guard checked: it refuses production) |
+| 2 | **Join code (D32).** `events.join_code` owned by a trigger tied to `event_token`; `/join` (plain form, works without JS); per-network failure limit; join line on every signage format; code on the event page, Share step and Settings → Links | `49d8ba5` | `built, awaiting human verification` |
+| 3 | **Occasions and looks (D31).** 17 launch looks as JSON definitions; look-aware keepsakes and signage; `events.occasion`/`events.look`; Free gate; Look picker in Create and Settings → Look | `2bbd065`, `dccfc00` | `built, design draft awaiting human visual approval` |
+| 1 | **Keepsake labels and the This photo · Your five choice** | `8aab80e` | `built, awaiting real-device verification` |
+| — | **Fixes found by local e2e** (Links page stale after Rotate/Revoke; picked look hidden after an occasion change) | `24cb403` | `complete` (retested) |
 
-**Prerequisite for #2 and #3: a local test database.** The user agreed (2026-12-08) to run a
-local Supabase in Docker for integration tests and migrations. Before it is used:
-- `vitest.config.ts` loads `.env.local`, which is production, and the `*.integration.test.ts`
-  suites aren't excluded, so a plain `pnpm test` runs them against production. Split them: `pnpm
-  test` runs unit tests only, and a separate integration command reads a local-only env file.
-- The integration setup must refuse to run against project `lrheuifbgbplekxnljfv`.
-- Migrations are applied to the local database only. Production needs the user's approval.
+### Judgment calls made during the run (please review)
+
+- **Local grants.** `supabase/roles.sql` restores the legacy default grants production was created
+  with, so local privileges match production (a fresh local project grants less).
+- **Local storage.** An optional `R2_ENDPOINT` (and `R2_REGION`) points the R2 client at the local
+  Supabase S3 endpoint for integration tests and the local dev server. Production leaves it unset.
+  It is documented in `.env.test.example`, not `.env.example`, because production doesn't use it.
+- **Join failure limit: 40 failures per network per 10 minutes.** Only failures count, so a venue
+  full of guests on one Wi-Fi typing correct codes is never paused (80 correct joins from one
+  network passed e2e). The network key is an HMAC of the IP under `GUEST_SESSION_SECRET` with its
+  own label, so no new secret is needed. The IP comes from `x-real-ip`, then the first
+  `x-forwarded-for`. **Check on a Vercel deployment that a client can't spoof it.**
+- **Signage.** The QR plate is slightly smaller on the QR, poster and table-number formats to
+  make room for the join line. The plate still holds a version-3 symbol, keeps its untouched quiet
+  zone, and every format still decodes (real decoder). A preview shows a visibly-not-a-code
+  placeholder (`•••-•••`) in a muted colour; tests check that a preview QR decodes to no
+  destination (`decodedDestination`).
+- **Free with a stored non-default look** (for example, after a plan change) renders the
+  occasion's default; it is never refused at render. Saving a non-default look on Free is refused
+  (`LookNotOnPlanError`). The e2e run flagged that criterion 104 says the server "refuses"; no
+  bytes in a non-allowed look are ever produced, so this reads as product-faithful.
+- **Look scales.** Classic, Filipiniana and Gala were raised to 0.84, Mono to 0.82, Bold Pop to 0.9
+  and Film to 0.8, so condensed or script names stay readable on the smallest card.
+- **Ornaments** draw on top of the field but are clipped to the edge band (40 px on keepsakes; a
+  field band on signage). They never reach a photo or the QR plate.
+- **Body font** stays Plus Jakarta Sans in every look. Only display faces change.
+- **Look card thumbnails** show a table card when the plan includes print signage, otherwise the
+  digital sign.
+- **The "This photo" choice is hidden** when the picker opens from "See them together" (the Your
+  five card). It isn't meaningful there.
+- **Docker.** Local commands use an anonymous `DOCKER_CONFIG` to get past a broken credential
+  helper. No effect on the project.
+- **e2e dev server.** It ran from a clean `git archive` copy of HEAD in the scratchpad, whose only
+  env file held the local values, so neither `.env.local` nor any production key could load.
+- **Romance on signage.** The e2e run noted that Romance draws a dark field on signage, while
+  the design brief describes blush-white. This is left for the visual review.
+
+### Design drafts awaiting the user's visual approval
+
+[design-direction.md → Launch looks: design pass](./design-direction.md) is marked a draft and
+`awaiting human visual verification`. It holds three finalists. **A, editorial stationery, is
+chosen as the anchor**; B and C are recorded with the reasoning. It also has the 17 looks and the
+rationale per occasion. Every look × style × format renders, clears contrast with every accent and
+decodes, but nobody has looked at them yet. To render contact sheets:
+`LOOK_SHEET_DIR=<dir> pnpm vitest run lib/looks/looks-render.test.ts`.
+
+### Placeholder art the designer must supply
+
+- Garden: botanical corner illustrations (now generated placeholder sprigs).
+- Filipiniana: calado border illustration (now a generated geometric placeholder).
+- Licensed Filipino event sample photography for the look cards (they use the existing samples).
+- Planned looks not in this release: Heavenly, Neon, Fiesta, Tropical (`PLANNED_LOOKS`).
+
+Fonts added are all OFL and recorded in [asset-credits.md](./asset-credits.md).
+
+### Env vars to add
+
+None for production. The join limit reuses `GUEST_SESSION_SECRET`. For local work, copy
+`.env.test.example` to `.env.test.local` (already done on this machine).
+
+### Before production (needs the user's approval)
+
+- Migrations `20261209000000_join_code.sql` and `20261209010000_occasions_and_looks.sql`
+  (applied locally only). Join code must deploy with its code: the trigger issues codes for every
+  live event when it runs.
+- Real-device checks: release-validation.md KEEP-L1, JOIN-01–03, LOOK-01–03.
+
+### Final test run, on `24cb403` (2026-12-09)
+
+| Command | Result |
+|---|---|
+| `supabase db reset --local` | done (all migrations from scratch) |
+| `pnpm typecheck` | pass |
+| `pnpm lint` | pass |
+| `pnpm test` | 59 files, 714 tests passed |
+| `pnpm test:integration` (local Supabase) | 21 files, 236 tests passed |
+| `pnpm build` | pass |
+
+Local `/e2e-validate` (Chromium; WebKit for `/join` and the keepsake picker): every scenario in
+scope passed except two defects, both fixed in `24cb403` and passed on retest. One integration
+test (`free-event`) failed once in the first pass with a local gateway "invalid response"; it
+passes alone and passed in the final run. Browser results are not real-device evidence.
+
+### Manual test checklist
+
+Run on the local dev server (local Supabase) or a preview deploy, not production.
+
+**Join code**
+1. Activate an event (Free is fine). Event page: a six-character code like `K7Q-M4X` with Copy.
+   The Create → Share step and Settings → Links show the same code.
+2. On a phone, open `/join`, type the code in lower case with a space instead of the dash. You
+   land on the capture page, and the five-photo rule is unchanged.
+3. Type a wrong code: one calm "That code didn't work." message, your input kept, nothing about
+   any event shown.
+4. Settings → Links → Rotate: the page shows the new link and code at once, with no reload. The
+   old code now fails; the new one works. Revoke: the code disappears and no code works.
+5. Download each signage format, including table numbers: a join line under the QR, the QR still
+   scans with the phone camera, and the line is readable at poster distance.
+6. A draft's signage preview shows `•••-•••`, and its downloads are refused.
+7. Close capture for good: a phone that already joined can return to its photos; a new phone
+   gets the closed page.
+
+**Occasions and looks**
+8. Create an event: Details has occasion chips. Skip them, and the event uses FiveFrames
+   Original, looking exactly like before.
+9. Set Wedding. Look shows Classic, Garden, Filipiniana, Romance and Modern first (Classic
+   marked Recommended), with keepsake and signage previews on each card. "See all looks" shows
+   the rest, grouped by occasion.
+10. Pick Retro, change the occasion to Debut, save and reload: Retro is still selected and pinned
+   first.
+11. Pick a look that suggests a colour: "Use this color" sets the accent.
+12. On a Free event, only each occasion's default is offered, with no locked cards. Keepsakes
+   and signage follow the default.
+13. Open the guest page: keepsakes use the event's look; the guest still picks only a style.
+14. **Visual review:** go through every look on a keepsake and a printed table card. Approve or
+   reject draft A, and note Romance's dark signage field and the placeholder art.
+
+**Keepsake labels (real phones)**
+15. Guest page: each photo row has a "Keepsake" button; the photo viewer has "Make a keepsake".
+   Neither shares or saves anything directly.
+16. In the picker, "This photo" and "Your five" are two cards with thumbnails. Before five
+   photos, Your five is a preview with Share and Save off and one factual line. After capture
+   closes, there's no preview.
+17. Real iPhone Safari and Android Chrome: Share opens the native share sheet with the image.
+   "Save image" saves a JPEG.
+18. Inside Messenger or Instagram's in-app browser: no Share button, and the line reads "This
+   browser can't send straight to other apps. Save the image, then share it from your Photos."
+   No "open in another browser" advice.
 
 ## Slice 27 — Operator support access (2026-10-11): `complete`
 

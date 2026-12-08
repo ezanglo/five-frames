@@ -376,6 +376,17 @@ approval** (design-direction.md → "Launch looks: design pass"). Existing event
 before (golden-hash test), so pilot events need no recheck. Keepsake (GAL-*) and signage (HOST-12)
 cases rerun once in one non-Original look.
 
+### Local e2e on `feat/pilot-feedback` (2026-12-09) — application-level only
+
+`/e2e-validate` ran against a local dev server on local Supabase (Chromium; WebKit for `/join`
+and the keepsake picker). Every scenario for criteria 99–109 and KEEP-L1 passed except two
+defects, both fixed in `24cb403` and passed on retest: the Links page didn't refresh after
+Rotate/Revoke, and a look picked under another occasion was hidden behind "See all looks". This
+narrows the human work to what needs real devices, real people or a deployment: native share
+sheets, real in-app browsers, `/join` on an old phone, printed-code readability, whether a
+client can spoof the IP header on Vercel (JOIN-03), and the visual approval of the looks
+(LOOK-02). The cases below stay NOT RUN until done on a deployed build.
+
 ## Test target
 
 One Vercel deployment of the final intended release code. Every case runs against it.
@@ -1246,12 +1257,15 @@ Open gallery links on a phone that is **not** signed in as host A.
   3. Turn the capture link off. Type the code.
   4. On a test event, let the automatic close pass (or set it in the past in a local database).
      Type the code on the phone that joined, then on a phone that never joined.
-- **PASS when:** the old code gets the calm message and the new one works. The sign shows the new
-  code. Nothing works with the link off. After the final close, only the phone that joined gets
+- **PASS when:** right after Rotate or turning the link off, the Links page shows the new link
+  and code (or none) without a reload. The old code gets the calm message and the new one works.
+  The sign shows the new code. Nothing works with the link off. After the final close, only the phone that joined gets
   back to its own photos, and the other gets the calm message.
 - **Result:** NOT RUN
 - **Evidence / notes:** Local integration tests cover rotation (host and support), revocation,
-  concurrent rotations and the closed-for-good cookie rule.
+  concurrent rotations and the closed-for-good cookie rule. Local `/e2e-validate` (2026-12-09,
+  Chromium, local Supabase) found the Links page kept the dead link and code until reload; fixed
+  in `24cb403` and passed on retest, with a unit guard. Not deployment evidence.
 
 #### JOIN-03 · Wrong codes and the pause (criterion 109)
 - **Where:** deployed build, one network.
