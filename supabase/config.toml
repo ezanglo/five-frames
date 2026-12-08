@@ -124,6 +124,12 @@ file_size_limit = "50MiB"
 # allowed_mime_types = ["image/png", "image/jpeg"]
 # objects_path = "./images"
 
+# Local stand-in for the private Cloudflare R2 bucket (D26), reached through the S3 protocol
+# below by `pnpm test:integration` and local end-to-end runs (.env.test.example). Local only:
+# the deployed app uses R2, never Supabase Storage.
+[storage.buckets.fiveframes-local]
+public = false
+
 # Allow connections via S3 compatible clients
 [storage.s3_protocol]
 enabled = true

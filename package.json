@@ -16,7 +16,8 @@
     "ops:retire-share-cards": "tsx scripts/retire-share-cards.ts",
     "ops:backfill-display-dimensions": "tsx --conditions=react-server scripts/backfill-display-dimensions.ts",
     "ops:copy-media-to-r2": "tsx --conditions=react-server scripts/copy-media-to-r2.ts",
-    "e2e:provision-identities": "tsx --conditions=react-server scripts/e2e-provision-identities.ts"
+    "e2e:provision-identities": "tsx --conditions=react-server scripts/e2e-provision-identities.ts",
+    "test:integration": "vitest run --config vitest.integration.config.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1149.0",

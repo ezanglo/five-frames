@@ -270,6 +270,10 @@ pnpm typecheck
 pnpm lint
 ```
 
+Integration suites run with `pnpm test:integration` against the local Supabase in Docker
+(`supabase start`, settings in `.env.test.local`, architecture §11). `pnpm test` is unit-only.
+Never run integration tests, migrations or `ops:` scripts against `.env.local`: it is production.
+
 Frame-mechanism changes additionally require integration tests against a real Postgres covering
 concurrency, duplicate reserves sharing one key, retries, and reservation expiry. The same applies
 to changes touching event-join capacity (D13) or event activation (D16) — both use the identical

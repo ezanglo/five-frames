@@ -1952,6 +1952,23 @@ feature adds, and what closes each one:
 
 Weighted toward the invariants, not toward coverage percentage.
 
+**Local test database (2026-12-09).** `.env.local` points at production, so tests never read it.
+- `pnpm test` runs unit tests only (`vitest.config.ts` excludes `*.integration.test.ts` and loads
+  no env file).
+- `pnpm test:integration` (`vitest.integration.config.ts`) runs the integration suites against the
+  local Supabase from `supabase start` (Docker), with settings only from `.env.test.local` (copy
+  `.env.test.example`). `test/integration-guard.ts` refuses to start unless the Supabase URL and
+  any storage endpoint are loopback addresses, and refuses any setting or legacy service key that
+  names the production project. Suites get a 60 s test timeout.
+- Local storage: the local Supabase's S3-compatible endpoint stands in for R2. `lib/storage/r2.ts`
+  takes an optional `R2_ENDPOINT` (and `R2_REGION`) for this only; deployed environments leave it
+  unset. The bucket `fiveframes-local` is declared in `supabase/config.toml`.
+- `supabase/roles.sql` (local only, run before migrations) restores the default grants the
+  production project was created with. Newer local stacks grant the API roles nothing, which
+  would make even the service role fail where production works.
+- Migrations: `supabase migration up --local` or `supabase db reset --local`. Never `--linked`
+  without the user's approval: the linked project is production.
+
 - **Integration tests against a real Postgres** (Supabase local or a dev branch) for the frame
   mechanism: concurrent reserve storms, duplicate reserve requests sharing one `reserve_key`,
   retry-after-failure, abandoned reservation expiry, moderation-does-not-restore-a-frame. These
@@ -2030,8 +2047,8 @@ Weighted toward the invariants, not toward coverage percentage.
 - **Preview:** Vercel preview deployments against a Supabase development project. Real managed
   infrastructure rather than local replicas, so behavior matches production — with PayMongo
   test-mode keys and a test-mode webhook endpoint.
-- **Local:** `next dev` against the development Supabase project. Supabase local is used where
-  deterministic integration tests need it.
+- **Local:** there is no separate dev project yet (progress.md). `.env.local` is production, so
+  integration tests and local end-to-end runs use the local Supabase in Docker (§11).
 - Schema changes are migrations in `supabase/migrations/`, applied forward. No ad-hoc dashboard edits.
 
 **Function region:** functions run in Singapore (`sin1`), next to Supabase in `ap-southeast-1`,

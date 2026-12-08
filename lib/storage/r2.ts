@@ -37,13 +37,17 @@ let bucketName: string | null = null;
 
 function config(): { s3: S3Client; bucket: string } {
   if (!client || !bucketName) {
-    const { R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET } = process.env;
+    const { R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET, R2_ENDPOINT, R2_REGION } = process.env;
     if (!R2_ACCOUNT_ID || !R2_ACCESS_KEY_ID || !R2_SECRET_ACCESS_KEY || !R2_BUCKET) {
       throw new Error("R2 storage is not configured (R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET)");
     }
     client = new S3Client({
-      region: "auto",
-      endpoint: `https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com`,
+      // R2_ENDPOINT is for local development and tests only: an S3-compatible stand-in such as
+      // the local Supabase's storage (`supabase start`), which needs path-style addressing and its
+      // own region. Deployed environments leave it unset and talk to Cloudflare R2.
+      region: R2_ENDPOINT ? (R2_REGION ?? "local") : "auto",
+      endpoint: R2_ENDPOINT ?? `https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com`,
+      forcePathStyle: Boolean(R2_ENDPOINT),
       credentials: { accessKeyId: R2_ACCESS_KEY_ID, secretAccessKey: R2_SECRET_ACCESS_KEY },
       // Newer SDKs add CRC32 checksums to every request by default. A presigned PUT would then
       // demand a checksum header the browser can't produce, so checksums are sent only when an
