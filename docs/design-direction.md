@@ -132,34 +132,46 @@ the view for approving the looks draft. Signage SVGs load lazily.
 changing the registry or component, and the page follows. The designer's PDF and boards stay the
 historical anchor. This page shows what is built today.
 
-## Occasion keepsakes and signage (proposed 2026-12-09, D33)
+## Occasion keepsakes and signage (approved 2026-12-09, D33, not built)
 
-Each occasion gets its own five Single-photo styles, five Full Set styles and a design for each
-signage format. The look dresses them. Other keeps today's designs. The proposal and its rules
-are in [D33](./decisions.md). This section holds the design brief.
+**The occasion decides the designs, and the look comes after and dresses them.** Each occasion
+has its own five Single-photo styles, five Full Set styles and a design of each signage format.
+Print and Signature are in every occasion. Other keeps today's designs. The rules are in
+[D33](./decisions.md) and product.md §10.2 and §11.3. This section holds the design brief.
 
-**What has to differ.** A style must differ in *layout*: photo shape and position, crop, how text
-sits, framing objects. A recolour doesn't count; that's the look's job. Each occasion's five
-must also differ clearly from each other at thumbnail size in the picker.
+**One job each.**
+- The occasion's designs own layout: photo shape and position, crop, the framing object, and
+  where the text sits.
+- The look owns finish: face, palette, texture, ornament and theme-image treatment.
+- A layout that needs a colour uses the look's palette roles or the accent, never its own hex.
+- Style names are objects (Invitation, Ticket, Sticker). They never reuse a look's name
+  (Postcard, Film and Retro are taken).
 
-**Working ideas per occasion** (a starting point for the design pass, not decisions):
+**What has to differ.** The four new styles of each family differ in layout from each other and
+from Print and Signature, clearly enough to tell apart at the picker's thumbnail size. A recolour
+doesn't count.
 
-| Occasion | Single-photo (5) | Full Set (Signature + 4) |
+**Phase 1 working ideas** (a starting point for the design pass, not decisions):
+
+| Occasion | Single-photo: Print + 4 | Full Set: Signature + 4 |
 |---|---|---|
-| Wedding | Arch window · Monogram card · Vellum band · Invitation · Deckled print | Album spread · Gallery wall · Ribbon column · Arch row |
-| Debut | Portrait (tall, name led) · Magazine cover · Grand-entrance ticket · Rose frame · Spotlight card | Cover story · Rose window · Cotillion strip · Spotlight |
-| Birthday | Polaroid · Banner · Die-cut sticker · Comic burst · Candle card | Photobooth strip · Sticker sheet · Party grid · Balloon cluster |
-| Christening & dedication | Soft arch · Keepsake card · Cloud · Lace frame · Print | Arch row · Album · Soft grid · Hanging mobile |
-| Party | Flyer · Booth · Neon tag · Ticket stub · Polaroid | Strip · Flyer wall · Contact sheet · Mosaic |
-| Corporate | Event badge · Press photo · Slide · Print · Name card | Report grid · Slide deck · Team wall · Timeline |
-| Reunion & trips | Postcard · Snapshot · Scrapbook · Travel stamp · Polaroid | Scrapbook page · Contact sheet · Film strip · Postcard stack |
-| Other | Today's five | Today's five |
+| Wedding | Arch window · Monogram card · Invitation · Vellum band | Album spread · Gallery wall · Ribbon column · Arch row |
+| Debut | Magazine cover · Grand-entrance ticket · Rose frame · Portrait card (tall, name led) | Cover story · Rose window · Cotillion strip · Spotlight stage |
+| Birthday | Instant print · Banner · Die-cut sticker · Candle card | Photobooth strip · Sticker sheet · Party grid · Balloon cluster |
+
+**Later:**
+- Christening & dedication: soft arch, keepsake card, cloud, lace.
+- Party: flyer, ticket stub, neon tag, mosaic.
+- Corporate: event badge, press photo, slide, team wall.
+- Reunion & trips: scrapbook, travel stamp, snapshot, contact sheet.
+
+These avoid look names: "Instant print", not "Polaroid".
 
 **Signage per occasion.** One design per format: QR, table card, poster, digital and table
 number. Each takes the occasion's form, for example:
-- a tented place card with an arch for a wedding;
-- a party flyer poster for a birthday;
-- a lobby screen for a corporate digital sign.
+- Wedding: a tented place card under an arch, and an invitation-style poster.
+- Debut: a marquee or entrance-ticket poster, and a table card like a programme.
+- Birthday: a party-flyer poster, and a table card topped with a banner.
 
 What never changes:
 - the QR plate (never themed);
@@ -178,14 +190,15 @@ What never changes:
 - Full Set slots use `coverCrop` and commit order. A style may change slot shapes, never order.
 - Copy never ties the five styles to the five-photo allowance, and never merges the families.
 
-**Process when building.** Follow `/design-app`:
+**Process when building.** Follow `/design-app`, one occasion at a time:
 1. Research the occasion's real printed objects.
-2. Make three directions per occasion.
-3. Choose one with the user on `/design-system`.
+2. Make three directions.
+3. The user picks one on `/design-system`. It gains an occasion selector: occasion × look ×
+   style, and occasion × look × format.
 4. Build.
 
-Phase 1 is Wedding, Debut and Birthday. The design system page gains an occasion selector, so
-every occasion × look × style and every occasion × look × format can be reviewed there.
+Review each occasion in its five recommended looks plus FiveFrames Original. Tests cover every
+other combination.
 
 ## Implementation principles
 
