@@ -132,6 +132,61 @@ the view for approving the looks draft. Signage SVGs load lazily.
 changing the registry or component, and the page follows. The designer's PDF and boards stay the
 historical anchor. This page shows what is built today.
 
+## Occasion keepsakes and signage (proposed 2026-12-09, D33)
+
+Each occasion gets its own five Single-photo styles, five Full Set styles and a design for each
+signage format. The look dresses them. Other keeps today's designs. The proposal and its rules
+are in [D33](./decisions.md). This section holds the design brief.
+
+**What has to differ.** A style must differ in *layout*: photo shape and position, crop, how text
+sits, framing objects. A recolour doesn't count; that's the look's job. Each occasion's five
+must also differ clearly from each other at thumbnail size in the picker.
+
+**Working ideas per occasion** (a starting point for the design pass, not decisions):
+
+| Occasion | Single-photo (5) | Full Set (Signature + 4) |
+|---|---|---|
+| Wedding | Arch window · Monogram card · Vellum band · Invitation · Deckled print | Album spread · Gallery wall · Ribbon column · Arch row |
+| Debut | Portrait (tall, name led) · Magazine cover · Grand-entrance ticket · Rose frame · Spotlight card | Cover story · Rose window · Cotillion strip · Spotlight |
+| Birthday | Polaroid · Banner · Die-cut sticker · Comic burst · Candle card | Photobooth strip · Sticker sheet · Party grid · Balloon cluster |
+| Christening & dedication | Soft arch · Keepsake card · Cloud · Lace frame · Print | Arch row · Album · Soft grid · Hanging mobile |
+| Party | Flyer · Booth · Neon tag · Ticket stub · Polaroid | Strip · Flyer wall · Contact sheet · Mosaic |
+| Corporate | Event badge · Press photo · Slide · Print · Name card | Report grid · Slide deck · Team wall · Timeline |
+| Reunion & trips | Postcard · Snapshot · Scrapbook · Travel stamp · Polaroid | Scrapbook page · Contact sheet · Film strip · Postcard stack |
+| Other | Today's five | Today's five |
+
+**Signage per occasion.** One design per format: QR, table card, poster, digital and table
+number. Each takes the occasion's form, for example:
+- a tented place card with an arch for a wedding;
+- a party flyer poster for a birthday;
+- a lobby screen for a corporate digital sign.
+
+What never changes:
+- the QR plate (never themed);
+- the quiet zone;
+- the join line;
+- the brand lockup;
+- every mark goes through `signage-layout.ts`.
+
+**Constraints the designs must respect:**
+- Satori limits (CLAUDE.md gotchas): pixel sizes for absolutely placed boxes, `clamp`/`ellipsis`
+  helpers, pre-blurred shadows. The DOM preview and the export must match.
+- Every style takes every name length (the long-name fixture), with and without a theme image,
+  hashtag and message.
+- No style adds data: no guest name, links, counts or location (a "travel stamp" carries the date
+  and hashtag, never a place).
+- Full Set slots use `coverCrop` and commit order. A style may change slot shapes, never order.
+- Copy never ties the five styles to the five-photo allowance, and never merges the families.
+
+**Process when building.** Follow `/design-app`:
+1. Research the occasion's real printed objects.
+2. Make three directions per occasion.
+3. Choose one with the user on `/design-system`.
+4. Build.
+
+Phase 1 is Wedding, Debut and Birthday. The design system page gains an occasion selector, so
+every occasion × look × style and every occasion × look × format can be reviewed there.
+
 ## Implementation principles
 
 - **One shell per audience.** Guest screens: 271px photo header (night gradient) → white sheet
@@ -420,9 +475,13 @@ and QR decoding. A later internal builder edits these same files (D31).
 - **Samples** *(amended)*: licensed real photography of Filipino events replaces the illustrated
   samples in host previews, in both families' sample orders.
 
-#### Launch looks: design pass *(draft, 2026-12-09, awaiting human visual verification)*
+#### Launch looks: design pass *(2026-12-09; approved on screen by the user, print check open)*
 
-> **Status: DRAFT, awaiting visual approval.** Built autonomously on `feat/pilot-feedback`,
+> **On-screen approval (2026-12-09).** The user reviewed the 17 looks on `/design-system` and
+> approved them. Still open: the printed-sign check (release-validation.md LOOK-02), the
+> placeholder Garden and Filipiniana ornaments, and Romance's dark signage field.
+>
+> **Status before that: DRAFT, awaiting visual approval.** Built autonomously on `feat/pilot-feedback`,
 > following `/design-app` by hand. Nothing here is approved until a human has looked at the
 > rendered looks (contact sheets: run `LOOK_SHEET_DIR=<dir> pnpm vitest run
 > lib/looks/looks-render.test.ts`). The step "show 3–4 looks to pilot hosts" (D31) has not happened.

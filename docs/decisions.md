@@ -1464,3 +1464,77 @@ Wrong codes are limited per network, and every failure gets one generic answer.
 - Free shows the code (product.md §15.3.1).
 - The concurrency rule applies: code minting under rotation needs an integration test against a
   real Postgres, not production.
+
+## D33 — Occasion keepsakes and signage: each occasion gets its own designs
+
+**Status:** Proposed (2026-12-09). Requested by the user after reviewing the looks on
+`/design-system`: "these are looking basic and we want more diversity". The user chose per
+occasion over per look or a shared pool, both keepsake families, and signage too. Amends D19/D20
+(one closed registry of five Single-photo and five Full Set styles shared by every event) and D31
+("every style is available in every look"). Not built. Needs the product.md amendments below
+first.
+
+**Decision:**
+- Each occasion has its own designs:
+  - five Single-photo keepsake styles;
+  - five Full Set keepsake styles;
+  - one design of each signage format.
+- **Other** keeps today's ten styles and today's signage, unchanged. FiveFrames Original on Other
+  stays byte-identical (criterion 101), so pilot events, which are all Other, look exactly as
+  before.
+- The guest still picks only the style. The picker shows the event occasion's five of each
+  family.
+- The look still dresses whatever the occasion lays out: face, palette, texture, ornament and
+  theme-image treatment. Every look must work with every occasion's designs.
+- **Signature**, the Full Set built on the FiveFrames symbol, is one of the five Full Set styles
+  in every occasion, as the brand anchor.
+- Free gets the preselected style of each family, now per occasion (product.md §15.3.1), and the
+  signage formats its plan already has. Only the design changes, not what Free gets.
+- **Phased launch.** Wedding, Debut and Birthday first: the pilot market's occasions. Until an
+  occasion's designs ship, it renders Other's designs. Christening, Party, Corporate and Reunion
+  follow.
+
+**Reasoning:**
+- The user's review: looks change the dressing, but every event still lays photos out the same
+  ten ways. Diversity has to come from the layouts themselves.
+- Per occasion (~70 new keepsake designs plus 35 signage designs) is far less work than per look
+  (~160), and fits how hosts think: a wedding keepsake and a birthday keepsake should differ in
+  kind, while two wedding looks differ in style.
+- Keepsakes are rendered on demand and never stored (D20), so an occasion change simply changes
+  the next render. There's nothing to migrate.
+
+**Rules that still hold:**
+- **Keepsake inputs stay closed** (architecture §7b): name, date, hashtag, accent, look, theme
+  image, photos, and the guest message only where a Single style shows one. A style picks
+  layout, never new data. No guest name, links, counts or location.
+- **Full Set rules are unchanged:** exactly five captures, in commit order, with the
+  deterministic `coverCrop` crops, and never partial.
+- **Signage:** every new sign is placed by `signage-layout.ts`. The QR plate is never themed, the
+  quiet zone is untouched, and every look × occasion × format must decode in the real-decoder
+  tests.
+- Style ids become `occasion.style` (for example `wedding.arch`). Today's ids keep their names
+  under Other, so existing keepsake URLs keep working.
+
+**Product amendments needed** (product.md; to apply only with the user's approval):
+- §10 terminology: a look is still not a keepsake style. Replace "every style is available in
+  every look" with "the event's occasion decides its five styles of each family; every look
+  dresses them".
+- §10.1: the Look page previews the occasion's five Single-photo and five Full Set styles.
+- §10.2: "exactly five" stays, but per occasion. The styles accepted on the Event Theme &
+  Keepsakes board become Other's set.
+- §10.2.1 and §10.2.2: each occasion's set is curated by FiveFrames. Signature is in every
+  occasion.
+- §11.3: each signage format has a design per occasion, under the same QR rules.
+- §15.3.1: Free's one style per family is that occasion's preselected style.
+- New acceptance criteria (110 onwards):
+  - The picker shows the event occasion's styles.
+  - Other is unchanged.
+  - Every look dresses every occasion's styles and signs.
+  - A change of occasion changes the next keepsake and sign.
+  - Signage scannability holds for every occasion.
+
+**Alternatives rejected:**
+- **Unique per look:** the most variety, but ~160 designs to draw, test and keep consistent.
+- **A shared pool, five picked per look:** feasible, but the user preferred designs tied to the
+  occasion.
+

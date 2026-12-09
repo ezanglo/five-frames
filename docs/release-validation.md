@@ -1328,7 +1328,7 @@ Open gallery links on a phone that is **not** signed in as host A.
   theme image, and print the poster and table card.
 - **PASS when:** a designer approves each look as finished with no theme image, violet and no
   hashtag. Text is legible, ornaments never touch a photo, and the printed QRs scan.
-- **Result:** NOT RUN (draft looks; Garden and Filipiniana ornaments are placeholders)
+- **Result:** PARTIAL. On screen, the user reviewed all 17 looks on the local `/design-system` page and approved them (2026-12-09). Printing and scanning the poster and table card are still to do, and the Garden and Filipiniana ornaments are still placeholders.
 - **Evidence / notes:** Automated: contrast with every accent, every look × style renders,
   every look × format keeps the plate, quiet zone and safe area, and decodes (`lib/looks/*.test.ts`).
 

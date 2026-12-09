@@ -82,6 +82,15 @@ Last updated: 2026-12-09 (**Pilot feedback built on `feat/pilot-feedback`: join 
   3. "All looks side by side" with a style or format chip shows that item across all 17 looks;
   4. "Signage guides" outlines the safe area, plate, code and ornament band.
 
+- **Looks: approved on screen by the user (2026-12-09)** on `/design-system`. The printed-sign
+  check (LOOK-02) and the placeholder Garden and Filipiniana ornaments remain.
+- **Occasion keepsakes and signage (D33): `proposed, awaiting approval`.** Each occasion gets its
+  own five Single-photo styles, five Full Set styles (Signature in every one) and a design for
+  each signage format, dressed by the look. Other keeps today's designs, so pilot events don't
+  change. Phase 1 is Wedding, Debut and Birthday. Needs product.md amendments (listed in D33),
+  then a design pass, then the build. Brief: [design-direction.md → Occasion keepsakes and
+  signage](./design-direction.md).
+
 This file is current project state for a fresh implementation session, not a session log.
 History and reasoning live in [docs/decisions.md](./decisions.md) (consequential decisions) and
 git history (everything else). Update this file by rewriting it to match current reality, not by
