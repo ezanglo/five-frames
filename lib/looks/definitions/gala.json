@@ -5,10 +5,12 @@
   "description": "A high-contrast serif in capitals, art-deco corners in champagne gold, a deep evening field.",
   "occasions": [
     "debut",
-    "corporate"
+    "corporate",
+    "christmas"
   ],
   "defaultFor": [
-    "debut"
+    "debut",
+    "christmas"
   ],
   "typography": {
     "display": "playfair-700",

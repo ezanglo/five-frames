@@ -5,7 +5,8 @@
   "description": "A round, friendly display face and confetti scattered at the edges, in your color.",
   "occasions": [
     "birthday",
-    "party"
+    "party",
+    "christmas"
   ],
   "defaultFor": [
     "birthday"

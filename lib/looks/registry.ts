@@ -65,6 +65,8 @@ export const OCCASION_LOOKS: Record<OccasionKey, readonly string[]> = {
   party: ["bold-pop", "confetti", "glam", "original"],
   corporate: ["boardroom", "modern", "mono", "gala"],
   reunion: ["postcard", "film", "retro"],
+  // Christmas (D34 c): gold-on-night first, then the warm classics until its own designs ship.
+  christmas: ["gala", "classic", "glam", "confetti", "filipiniana"],
   other: ["original", "mono", "film"],
 };
 

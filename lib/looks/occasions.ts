@@ -14,6 +14,7 @@ export const OCCASION_KEYS = [
   "party",
   "corporate",
   "reunion",
+  "christmas",
   "other",
 ] as const;
 
@@ -29,6 +30,7 @@ export const OCCASION_LABELS: Record<OccasionKey, string> = {
   party: "Party",
   corporate: "Corporate",
   reunion: "Reunion & trips",
+  christmas: "Christmas",
   other: "Other",
 };
 
