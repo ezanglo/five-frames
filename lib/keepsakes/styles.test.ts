@@ -66,12 +66,16 @@ const LOOK_NAMES = new Set(
   [...LOOK_DEFINITIONS.map((l) => l.label), ...Object.values(PLANNED_LOOKS).flat()].map((n) => n.toLowerCase()),
 );
 
+/** The occasions whose styles are three collections plus Print and Signature (D34). */
+const COLLECTION_OCCASIONS: readonly string[] = ["wedding", "birthday", "christmas", "corporate"];
+
 describe("occasion keepsake styles (D33)", () => {
   it("every occasion has five per family (Wedding: its collections), Print and Signature first", () => {
     for (const occasion of OCCASION_KEYS) {
       const { single, fullSet } = OCCASION_STYLES[occasion];
-      expect(single, occasion).toHaveLength(occasion === "wedding" ? 13 : 5);
-      expect(fullSet, occasion).toHaveLength(occasion === "wedding" ? 7 : 5);
+      const collections = COLLECTION_OCCASIONS.includes(occasion);
+      expect(single, occasion).toHaveLength(collections ? 13 : 5);
+      expect(fullSet, occasion).toHaveLength(collections ? 7 : 5);
       expect(single[0].id).toBe("print");
       expect(fullSet[0].id).toBe("signature");
       expect(single.every((s) => s.family === "single")).toBe(true);
@@ -82,10 +86,7 @@ describe("occasion keepsake styles (D33)", () => {
   it("Other keeps the original ten, and the original ids stay Other's", () => {
     expect(OCCASION_STYLES.other.single).toBe(SINGLE_STYLES);
     expect(OCCASION_STYLES.other.fullSet).toBe(FULL_SET_STYLES);
-    // Christmas borrows Other's styles until its own exist (D34).
-    expect(OCCASION_STYLES.christmas.single).toBe(SINGLE_STYLES);
-    expect(OCCASION_STYLES.christmas.fullSet).toBe(FULL_SET_STYLES);
-    for (const occasion of OCCASION_KEYS.filter((o) => o !== "other" && o !== "christmas")) {
+    for (const occasion of OCCASION_KEYS.filter((o) => o !== "other")) {
       for (const s of [...OCCASION_STYLES[occasion].single.slice(1), ...OCCASION_STYLES[occasion].fullSet.slice(1)]) {
         expect(s.id.startsWith(`${occasion}.`), s.id).toBe(true);
       }
@@ -95,8 +96,8 @@ describe("occasion keepsake styles (D33)", () => {
   it("ids are unique across every occasion and family (Print and Signature listed once)", () => {
     const ids = [...ALL_SINGLE_STYLES, ...ALL_FULL_SET_STYLES].map((s) => s.id);
     expect(new Set(ids).size).toBe(ids.length);
-    // Other's ten, four per family for six occasions, and Wedding's 12 + 6 collection styles.
-    expect(ids).toHaveLength(10 + 8 * 6 + 18);
+    // Other's ten, four per family for the D33 occasions, and 12 + 6 for each collection occasion.
+    expect(ids).toHaveLength(10 + 8 * (OCCASION_KEYS.length - 1 - COLLECTION_OCCASIONS.length) + 18 * COLLECTION_OCCASIONS.length);
   });
 
   it("names are objects: never a look's name, never a frame, and distinct within an occasion", () => {
