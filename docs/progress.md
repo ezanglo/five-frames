@@ -1,6 +1,6 @@
 # FiveFrames — Progress
 
-Last updated: 2026-12-09 (**D34 built, awaiting visual review: Wedding keeps three premium collections; Birthday, Christmas and Corporate get three collections and three host-picked sign designs each (Phase 6); fixed copy awaits product sign-off.** **D33 occasion keepsakes and signage built (`eb8369f`), awaiting human visual verification.** **Pilot feedback built on `feat/pilot-feedback`: join code, occasions and looks, keepsake labels. Awaiting the user's review, visual approval and real-device checks.** **D29 keepsake changes, D30 support downloads, the Photos tab viewer and the Terms/Privacy pages are `complete`: tests and the user's local check passed.** Not deployed; production already has the D30 migration (applied by mistake, see below), and the legal pages await a lawyer's review. **Slice 27, operator support access, is `complete`: migration on dev, all tests and the human checklist passed.** Slice 26, "Download all" as ZIP files, is `complete`. Slice 25, media storage on Cloudflare R2, is `complete`. Slice 24, table-number cards, is `complete`. Slice 23, time sections, is `complete`. Slice 22, the operator capacity override, is `complete`. Slice 21, the Free first event, is `complete`. Slice 20 is complete and deploys with 21. Sales-led payment (D23) and Slice 19 still await a new RC and human verification.)
+Last updated: 2026-12-09 (**D34 built, awaiting visual review: Wedding keeps three premium collections; Birthday, Christmas and Corporate get three collections and three host-picked sign designs each (Phase 6); fixed copy approved 2026-12-10; on `main` at `669de4c`.** **D33 occasion keepsakes and signage built (`eb8369f`), awaiting human visual verification.** **Pilot feedback built on `feat/pilot-feedback`: join code, occasions and looks, keepsake labels. Awaiting the user's review, visual approval and real-device checks.** **D29 keepsake changes, D30 support downloads, the Photos tab viewer and the Terms/Privacy pages are `complete`: tests and the user's local check passed.** Not deployed; production already has the D30 migration (applied by mistake, see below), and the legal pages await a lawyer's review. **Slice 27, operator support access, is `complete`: migration on dev, all tests and the human checklist passed.** Slice 26, "Download all" as ZIP files, is `complete`. Slice 25, media storage on Cloudflare R2, is `complete`. Slice 24, table-number cards, is `complete`. Slice 23, time sections, is `complete`. Slice 22, the operator capacity override, is `complete`. Slice 21, the Free first event, is `complete`. Slice 20 is complete and deploys with 21. Sales-led payment (D23) and Slice 19 still await a new RC and human verification.)
 
 - **Plans (D24), Slices 20–24 (roadmap.md).** Slice 20, the plan model, is `complete`. See
   [Slice 20](#slice-20--plan-model-2026-10-11-complete). It must deploy together with Slice 21,
@@ -169,7 +169,7 @@ Corporate's D33 styles and signs are replaced **provisionally**.
   - Balloon letters are foil glyphs in Fredoka, not drawn letterforms.
   - Signs keep the product's field-and-scan-side system, with the prototypes' ornament on it. They are not the prototypes' full-page paper layouts.
 
-**Fixed copy needing product sign-off.** These words are printed on keepsakes regardless of the
+**Fixed copy, approved by the user 2026-12-10.** These words are printed on keepsakes regardless of the
 event. None of them is engagement or progress copy, and none mentions the five photos.
 - Christmas: "Maligayang Pasko" (Parol & capiz, Classic evergreen), "Greetings from" and
   "To the {family} family," (Classic evergreen), "Noche Buena" (Noche Buena).
@@ -179,9 +179,10 @@ event. None of them is engagement or progress copy, and none mentions the five p
   grid), "KEYNOTE", "YEAR IN REVIEW" and "FIG. 1" (Annual report).
 
 **Pending.**
-- The user's visual review on `/design-system?occasion=birthday|christmas|corporate` and on
-  Look → Signage.
-- Product sign-off on the fixed copy above.
+- ~~The user's visual review on `/design-system?occasion=birthday|christmas|corporate`~~ approved
+  2026-12-10 after the sign refinements (`b5cc7c2`, `b42ac0f`, `0d10ead`); merged and pushed to
+  `main` at `669de4c`.
+- ~~Product sign-off on the fixed copy above~~ approved 2026-12-10.
 - ~~The production migration~~ applied 2026-12-10 (see above).
 - Illustrated art would lift the parol, holly and pâtisserie motifs, which are geometric and
   drawn in code.
