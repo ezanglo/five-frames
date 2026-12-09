@@ -353,7 +353,7 @@ function leaf(cx: number, cy: number, angle: number, len: number, wid: number): 
   return `M${n(cx)} ${n(cy)}Q${n(mx - sa * wid)} ${n(my + ca * wid)} ${n(tx)} ${n(ty)}Q${n(mx + sa * wid)} ${n(my - ca * wid)} ${n(cx)} ${n(cy)}Z`;
 }
 
-/** A wax seal: an uneven pooled disc, its pressed ring and a small gold star. */
+/** A wax seal: an uneven pooled disc, its pressed ring and two linked gold wedding rings. */
 const waxSeal: Motif = (b) => {
   const cx = b.x + b.width / 2;
   const cy = b.y + b.height / 2;
@@ -369,9 +369,29 @@ const waxSeal: Motif = (b) => {
     `<circle cx="${n(cx)}" cy="${n(cy)}" r="${n(r * 0.64)}" fill="#651823"/>` +
     `<circle cx="${n(cx)}" cy="${n(cy)}" r="${n(r * 0.58)}" fill="none" stroke="#9E3C49" stroke-width="${n(r * 0.05)}"/>` +
     `<path d="M${n(cx - r * 0.55)} ${n(cy - r * 0.45)}A${n(r * 0.72)} ${n(r * 0.72)} 0 0 1 ${n(cx + r * 0.2)} ${n(cy - r * 0.7)}" fill="none" stroke="#B4535F" stroke-opacity=".7" stroke-width="${n(r * 0.06)}" stroke-linecap="round"/>` +
-    `<path d="${star4(cx, cy, r * 0.32)}" fill="#D8B46A"/>`
+    weddingRings(cx, cy, r * 0.25, "#D8B46A")
   );
 };
+
+/**
+ * Two linked wedding rings, pressed in gold: each ring a stroked circle, the left one redrawn over
+ * the right at the top so they read as interlocked rather than overlapping.
+ */
+function weddingRings(cx: number, cy: number, rr: number, color: string): string {
+  const w = n(rr * 0.24);
+  const lx = cx - rr * 0.55;
+  const rx = cx + rr * 0.55;
+  const y = cy;
+  // The left ring's upper arc, from its rightmost point over the top to its leftmost point.
+  const over = `M${n(lx + rr)} ${n(y)}A${n(rr)} ${n(rr)} 0 0 0 ${n(lx - rr)} ${n(y)}`;
+  return (
+    `<circle cx="${n(lx)}" cy="${n(y)}" r="${n(rr)}" fill="none" stroke="${color}" stroke-width="${w}"/>` +
+    `<circle cx="${n(rx)}" cy="${n(y)}" r="${n(rr)}" fill="none" stroke="${color}" stroke-width="${w}"/>` +
+    // A wax-coloured gap, then the left ring's arc again, so it passes over the right ring there.
+    `<path d="${over}" fill="none" stroke="#651823" stroke-width="${n(rr * 0.42)}"/>` +
+    `<path d="${over}" fill="none" stroke="${color}" stroke-width="${w}"/>`
+  );
+}
 
 /** A tied ribbon bow. */
 const bow: Motif = (b) => {
