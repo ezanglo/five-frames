@@ -3,6 +3,7 @@ import { LOOK_DEFINITIONS } from "@/lib/looks/registry";
 import { OCCASION_LABELS } from "@/lib/looks/occasions";
 import { SIGNAGE_FORMAT_SPECS, signageFormatSpec, type SignageFormat } from "@/lib/media/signage-formats";
 import { ChoiceLink, Section, SubHeading } from "./shared";
+import { Zoomable } from "./zoomable";
 
 function signageSrc(view: DesignView, lookId: string, format: SignageFormat): string {
   const query = new URLSearchParams({ occasion: view.occasion });
@@ -17,18 +18,34 @@ function Sign({ src, format, title, caption }: { src: string; format: SignageFor
   const spec = signageFormatSpec(format);
   return (
     <figure className="flex min-w-0 flex-col gap-2">
-      <div className="rounded-lg bg-surface-stage p-3">
-        {/* eslint-disable-next-line @next/next/no-img-element -- SVG from the signage renderer, dev and preview only */}
-        <img
-          src={src}
-          alt={`${title} signage`}
-          width={spec.width}
-          height={spec.height}
-          loading="lazy"
-          className="h-auto w-full rounded-sm bg-surface shadow-print"
-          style={{ aspectRatio: `${spec.width} / ${spec.height}` }}
-        />
-      </div>
+      <Zoomable
+        label={title}
+        caption={caption}
+        large={
+          // eslint-disable-next-line @next/next/no-img-element -- SVG from the signage renderer, dev and preview only
+          <img
+            src={src}
+            alt={`${title} signage, large`}
+            width={spec.width}
+            height={spec.height}
+            className="h-auto max-h-full w-auto max-w-full rounded-sm bg-surface shadow-print"
+            style={{ aspectRatio: `${spec.width} / ${spec.height}` }}
+          />
+        }
+      >
+        <div className="rounded-lg bg-surface-stage p-3">
+          {/* eslint-disable-next-line @next/next/no-img-element -- SVG from the signage renderer, dev and preview only */}
+          <img
+            src={src}
+            alt={`${title} signage`}
+            width={spec.width}
+            height={spec.height}
+            loading="lazy"
+            className="h-auto w-full rounded-sm bg-surface shadow-print"
+            style={{ aspectRatio: `${spec.width} / ${spec.height}` }}
+          />
+        </div>
+      </Zoomable>
       <figcaption className="flex flex-col">
         <span className="text-label font-semibold">{title}</span>
         <span className="text-caption text-ink-muted">{caption}</span>

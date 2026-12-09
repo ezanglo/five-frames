@@ -9,6 +9,7 @@ import {
   DESIGN_THEME_IMAGE,
   KEEPSAKE_STYLES,
 } from "@/lib/design-system/catalog";
+import { Zoomable } from "./zoomable";
 import {
   buildFullSetKeepsakeInput,
   buildKeepsakeContext,
@@ -48,9 +49,15 @@ function Cell({ cell, accent, image }: { cell: KeepsakeCell; accent: AccentKey |
 
   return (
     <figure className="flex min-w-0 flex-col gap-2">
-      <div className="overflow-hidden rounded-lg bg-surface-stage p-3">
-        <KeepsakePreview {...props} canvasClassName="rounded-sm shadow-print" />
-      </div>
+      <Zoomable
+        label={style.label}
+        caption={`${look.label} · ${style.family === "single" ? "Single photo" : "Full Set"}`}
+        large={<KeepsakePreview {...props} fit="contain" className="h-full w-full" canvasClassName="rounded-sm shadow-print" />}
+      >
+        <div className="overflow-hidden rounded-lg bg-surface-stage p-3">
+          <KeepsakePreview {...props} canvasClassName="rounded-sm shadow-print" />
+        </div>
+      </Zoomable>
       <figcaption className="flex flex-col">
         <span className="text-label font-semibold">{style.label}</span>
         <span className="text-caption text-ink-muted">
