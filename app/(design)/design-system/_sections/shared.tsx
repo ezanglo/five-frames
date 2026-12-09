@@ -15,7 +15,7 @@ export function Section({
   const index = DESIGN_SECTIONS.findIndex((s) => s.id === id);
   const section = DESIGN_SECTIONS[index];
   return (
-    <section id={id} className="flex scroll-mt-40 flex-col gap-6">
+    <section id={id} className="flex scroll-mt-20 lg:scroll-mt-8 flex-col gap-6">
       <div className="flex flex-col gap-1.5 border-b border-line pb-4">
         <h2 className="font-heading text-title font-semibold lg:text-title-desktop">
           {index + 1}. {section.title}
@@ -54,11 +54,13 @@ export function ChoiceLink({
   active,
   children,
   scroll = false,
+  size = "md",
 }: {
   href: string;
   active: boolean;
   children: ReactNode;
   scroll?: boolean;
+  size?: "sm" | "md";
 }) {
   return (
     <Link
@@ -66,7 +68,8 @@ export function ChoiceLink({
       scroll={scroll}
       aria-current={active ? "true" : undefined}
       className={cn(
-        "ff-focus inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border px-3 text-label font-semibold whitespace-nowrap transition-colors",
+        "ff-focus inline-flex shrink-0 items-center gap-1.5 rounded-full border font-semibold whitespace-nowrap transition-colors",
+        size === "sm" ? "h-8 px-2.5 text-caption" : "h-9 px-3 text-label",
         active ? "border-ink bg-ink text-ink-inverse" : "border-line bg-surface text-ink-muted hover:text-ink",
       )}
     >
