@@ -134,8 +134,8 @@ design-direction.md → "Wedding collections".
 **Pending:**
 - the user's visual review on `/design-system?occasion=wedding` and Look → Signage;
 - Phase 6 (below): the user's visual review of Birthday, Christmas and Corporate;
-- the production migrations: join_code and occasions_and_looks are still unapplied, and D34 adds
-  two more.
+- ~~the production migrations~~ applied 2026-12-10 by the user (`supabase db push`); `supabase
+  migration list --linked` shows `20261209000000` through `20261210010000` applied remotely.
 
 **Would help:** real wedding sample photos for `/design-system` (the current set is mostly party
 shots), an illustrator's floral set for Romantic botanical, and a designer's pass on the wax seal
@@ -182,7 +182,7 @@ event. None of them is engagement or progress copy, and none mentions the five p
 - The user's visual review on `/design-system?occasion=birthday|christmas|corporate` and on
   Look → Signage.
 - Product sign-off on the fixed copy above.
-- The production migration.
+- ~~The production migration~~ applied 2026-12-10 (see above).
 - Illustrated art would lift the parol, holly and pâtisserie motifs, which are geometric and
   drawn in code.
 
