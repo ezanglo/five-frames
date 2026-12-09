@@ -1,6 +1,6 @@
 # FiveFrames — Progress
 
-Last updated: 2026-12-09 (**D34 accepted, not built: Wedding keeps three premium collections, the host picks a Wedding sign design, and Christmas becomes an occasion.** **D33 occasion keepsakes and signage built (`eb8369f`), awaiting human visual verification.** **Pilot feedback built on `feat/pilot-feedback`: join code, occasions and looks, keepsake labels. Awaiting the user's review, visual approval and real-device checks.** **D29 keepsake changes, D30 support downloads, the Photos tab viewer and the Terms/Privacy pages are `complete`: tests and the user's local check passed.** Not deployed; production already has the D30 migration (applied by mistake, see below), and the legal pages await a lawyer's review. **Slice 27, operator support access, is `complete`: migration on dev, all tests and the human checklist passed.** Slice 26, "Download all" as ZIP files, is `complete`. Slice 25, media storage on Cloudflare R2, is `complete`. Slice 24, table-number cards, is `complete`. Slice 23, time sections, is `complete`. Slice 22, the operator capacity override, is `complete`. Slice 21, the Free first event, is `complete`. Slice 20 is complete and deploys with 21. Sales-led payment (D23) and Slice 19 still await a new RC and human verification.)
+Last updated: 2026-12-09 (**D34 built, awaiting visual review: Wedding keeps three premium collections, the host picks a Wedding sign design, and Christmas becomes an occasion (its own designs, and Birthday and Corporate, pending).** **D33 occasion keepsakes and signage built (`eb8369f`), awaiting human visual verification.** **Pilot feedback built on `feat/pilot-feedback`: join code, occasions and looks, keepsake labels. Awaiting the user's review, visual approval and real-device checks.** **D29 keepsake changes, D30 support downloads, the Photos tab viewer and the Terms/Privacy pages are `complete`: tests and the user's local check passed.** Not deployed; production already has the D30 migration (applied by mistake, see below), and the legal pages await a lawyer's review. **Slice 27, operator support access, is `complete`: migration on dev, all tests and the human checklist passed.** Slice 26, "Download all" as ZIP files, is `complete`. Slice 25, media storage on Cloudflare R2, is `complete`. Slice 24, table-number cards, is `complete`. Slice 23, time sections, is `complete`. Slice 22, the operator capacity override, is `complete`. Slice 21, the Free first event, is `complete`. Slice 20 is complete and deploys with 21. Sales-led payment (D23) and Slice 19 still await a new RC and human verification.)
 
 - **Plans (D24), Slices 20–24 (roadmap.md).** Slice 20, the plan model, is `complete`. See
   [Slice 20](#slice-20--plan-model-2026-10-11-complete). It must deploy together with Slice 21,
@@ -100,26 +100,42 @@ History and reasoning live in [docs/decisions.md](./decisions.md) (consequential
 git history (everything else). Update this file by rewriting it to match current reality, not by
 appending narrative.
 
-## Wedding collections, sign design and Christmas (D34, 2026-12-09): `planned, not built`
+## Wedding collections, sign design and Christmas (D34, 2026-12-09): `built, awaiting human visual verification`
 
-Decided by the user after reviewing three premium Wedding prototypes: "keep all wedding ones,
-host picks the sign, add christmas". Docs are locked (decisions.md D34, product.md criteria
-115–122, design-direction.md → "Wedding collections"). Build waits for "build".
+The user's decision after reviewing three premium Wedding prototypes: "keep all wedding ones, host
+picks the sign, add christmas". Docs: decisions.md D34, product.md criteria 115–122, and
+design-direction.md → "Wedding collections".
 
-**Build scope:**
-- **Wedding collections.** Invitation suite, Romantic botanical and Wedding editorial replace
-  D33's Wedding styles: Print + 12 Single-photo, Signature + 6 Full Set. The picker groups them by
-  collection. The D33 Wedding ids are retired (refused as not found). Free stays Print +
-  Signature. This needs the two new OFL fonts (Pinyon Script, a static Playfair Display Italic).
-- **Sign design.** Three Wedding sign designs. The host picks one on the signage screen. It needs
-  a migration (events column, closed keys, check constraint), the support allowlist and labels,
-  and a server-side Free gate.
-- **Christmas.** A migration extending `events_occasion_check`, the occasion key and label, a
-  default look and recommended looks. It uses Other's designs until its own ship.
+**Built on `feat/pilot-feedback` (not pushed, not deployed):**
+- **Christmas.** The occasion key and label, a migration
+  (`20261209020000_christmas_occasion.sql`) extending `events_occasion_check`, Gala as its
+  default look, and recommended looks. It uses Other's keepsake styles and the original signs
+  until its own designs ship.
+- **Wedding collections.** Invitation suite, Romantic botanical and Wedding editorial, in
+  `lib/keepsakes/occasions/wedding-*.tsx`. Each has four Single-photo and two Full Set styles,
+  shown after Print and Signature. The guest picker and `/design-system` group them by
+  collection. The D33 Wedding ids are retired and refused. Free gets Print and Signature only.
+  Colours come from the look and accent: gold is the palette's `detail`, and the seal is the
+  accent. The botanical foliage is a fixed sage set (decoration). Two new OFL fonts are bundled
+  (Pinyon Script, and a static Playfair Display Italic), declared per style through
+  `faces` so the export loads them.
+- **Sign design.** A migration (`20261209030000_sign_design.sql`) adds `events.sign_design`
+  (closed keys, check constraint, null = the occasion's default) and adds it to the
+  `support_update_event` allowlist. `lib/support/labels.ts` gets the field's label. A Select on
+  Look → Signage saves with the Look form. Wedding offers Invitation (deckle field, double rule),
+  Botanical (arch field, leaf garland) and Editorial (bevelled field, crop corners). A Free
+  event, an unknown value, or a design its occasion doesn't offer is served the default, both
+  where the value is saved and where the bytes are made (`resolveSignDesign`, gated on
+  `allLooks`). `/design-system` has a "Sign design" filter.
+- **Tests.** The style registry, collections and retired ids; every design × format against the
+  plate, the quiet zone, the safe area and a real QR decoder; and an integration save → reload →
+  render test (`lib/dal/sign-design.integration.test.ts`). The migrations are applied to local
+  Docker only.
 
-**Pending the user:**
-- the Christmas direction, from three prototypes being made now;
-- whether the new Birthday and Corporate prototype directions replace their D33 sets;
+**Pending:**
+- the user's visual review on `/design-system?occasion=wedding` and Look → Signage;
+- the Christmas, Birthday and Corporate designs (phase 6: provisional collections ported from the
+  prototypes);
 - the production migrations: join_code and occasions_and_looks are still unapplied, and D34 adds
   two more.
 
