@@ -1533,3 +1533,87 @@ style is available in every look").
   occasion.
 - **Five new styles per occasion, with no shared anchors:** more variety, but 25% more design
   work, and Free would need its own styles per occasion.
+
+## D34 — Wedding collections, a host-picked sign design, and Christmas as an occasion
+
+**Status:** Accepted (2026-12-09). Not built. Product: product.md §10, §10.1, §10.2, §10.2.1,
+§10.2.2, §11.3, §15.3.1, §18, criterion 99 amended, criteria 115–122. Extends D33. Designs: design-direction.md → "Wedding
+collections (D34)".
+
+**Context.** The user rejected D33's Wedding styles as generic ("it doesn't strike like it's for
+a wedding"). Three premium prototype directions were made (Invitation suite, Romantic botanical,
+Wedding editorial), and the user decided: "keep all wedding ones, host picks the sign, add
+christmas" (2026-12-09). Wedding is expected to be the most-used occasion and Christmas the next,
+especially in the Philippines.
+
+**Decision:**
+
+**a) Wedding keeps all three directions, as collections.**
+- Wedding's styles are the two anchors (Print and Signature, D33) plus three **collections**:
+  **Invitation suite**, **Romantic botanical** and **Wedding editorial**. Each collection has 4
+  Single-photo and 2 Full Set styles, so Wedding offers 13 Single-photo and 7 Full Set styles.
+- Wedding is the stated exception to D33's "five per family". Every other occasion keeps exactly
+  five per family.
+- The guest picker shows the anchor first, then each collection's styles grouped under the
+  collection's name, in the event's look. A collection is a grouping in the picker only: not a
+  host setting, not a filter on the event. The guest still picks only the style.
+- Free still gets only the anchors (Print and Signature), as in D33.
+- These replace D33's Wedding styles. The D33 Wedding ids (`wedding.arch`, `wedding.placecard`,
+  `wedding.invitation`, `wedding.vellum`, `wedding.album`, `wedding.gallery`, `wedding.ribbon`,
+  `wedding.archrow`) are **retired** and leave the registry. New ids must not reuse them.
+  - Keepsakes are never persisted (D20), so nothing stored refers to them. Only a keepsake URL or
+    a picker left open across the release could.
+  - A retired id is refused like any id the gate doesn't know: the keepsake routes answer it as
+    not found (`isStyleAllowed` returns false for an id that isn't in the registry, and
+    `lib/dal/keepsakes.ts` returns `not_found`). There is no silent fallback to another style.
+  - The guest picker opens on the preselected style each time (its choice is in-memory state), so
+    reopening it after the release simply shows the new styles.
+
+**b) The host picks the sign design where an occasion has more than one.**
+- Wedding has three sign designs, one per collection: **Invitation**, **Botanical** and
+  **Editorial**. The default is **Invitation**. Every other occasion keeps its one D33 sign design
+  and shows no choice.
+- It is a per-event host setting on the signage screen, stored on the server: a future migration
+  adds an `events` column with a closed key set and a check constraint. An unset or unknown value
+  reads as the occasion's default. It is a design choice, not part of the theme image or accent.
+- Support access may change it, like the occasion and look, so it joins `support_update_event`'s
+  allowlist and `lib/support/labels.ts`.
+- It changes only the sign's form and ornament. The QR plate, quiet zone, join line and lockup
+  rules (product.md §11.3) are unchanged, and every mark is placed by `signage-layout.ts` and
+  checked by the signage tests, including real-decoder QR tests for every design × look × format.
+- The look still dresses the sign. A sign-design choice made under Wedding has no effect if the
+  occasion changes; the new occasion's design (or its default) applies.
+- Free gets only the default sign design. The gate is where the bytes are served, beside
+  `isSignageFormatAllowed`, never a UI-only hide.
+
+**c) Christmas becomes an occasion.**
+- Key `christmas`, label "Christmas", listed after Reunion & trips and before Other.
+- It needs a forward migration extending `events_occasion_check`, its own D33-style keepsake
+  styles (Print and Signature plus four of each family) and sign design, a default look and
+  recommended looks.
+- Context: in the Philippines the season runs from September to January. Family Noche Buena,
+  company Christmas parties and reunions are common, and the parol is the defining motif.
+- Its direction is being prototyped (three directions) and is the user's pending choice. Until
+  its designs ship, Christmas uses Other's designs, like any occasion whose designs haven't
+  shipped (D33).
+- Christmas is not a capture or plan change. An occasion still never changes the capture flow,
+  plan, price or frame count.
+
+**Pending, not part of D34.** Birthday and Corporate are getting new premium prototype
+directions that may later replace their D33 styles. That is a separate decision.
+
+**Reasoning:**
+- Wedding is the core occasion. Three distinct premium directions give its guests a real choice
+  between kinds of keepsake, and the user wanted to keep all of them.
+- Grouping by collection keeps a 13-style picker readable. A host-chosen collection would add a
+  setting and hide designs the guest might prefer, so the grouping stays presentational.
+- A sign is printed once and placed at the venue, so it has to match the host's stationery. That
+  is the host's decision, not the guest's.
+
+**Alternatives rejected:**
+- **Pick the best of the three and keep five per family:** a shorter picker, but it loses designs
+  the user wants.
+- **The host picks one Wedding collection for keepsakes too:** consistent with the sign, but it
+  adds a host setting and narrows guest choice.
+- **Christmas as a look on Party or Reunion:** a look can't change layout (D33), and Christmas
+  needs its own objects (parol, gift tag, Noche Buena table).

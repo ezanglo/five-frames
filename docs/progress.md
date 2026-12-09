@@ -1,6 +1,6 @@
 # FiveFrames — Progress
 
-Last updated: 2026-12-09 (**D33 occasion keepsakes and signage built (`eb8369f`), awaiting human visual verification.** **Pilot feedback built on `feat/pilot-feedback`: join code, occasions and looks, keepsake labels. Awaiting the user's review, visual approval and real-device checks.** **D29 keepsake changes, D30 support downloads, the Photos tab viewer and the Terms/Privacy pages are `complete`: tests and the user's local check passed.** Not deployed; production already has the D30 migration (applied by mistake, see below), and the legal pages await a lawyer's review. **Slice 27, operator support access, is `complete`: migration on dev, all tests and the human checklist passed.** Slice 26, "Download all" as ZIP files, is `complete`. Slice 25, media storage on Cloudflare R2, is `complete`. Slice 24, table-number cards, is `complete`. Slice 23, time sections, is `complete`. Slice 22, the operator capacity override, is `complete`. Slice 21, the Free first event, is `complete`. Slice 20 is complete and deploys with 21. Sales-led payment (D23) and Slice 19 still await a new RC and human verification.)
+Last updated: 2026-12-09 (**D34 accepted, not built: Wedding keeps three premium collections, the host picks a Wedding sign design, and Christmas becomes an occasion.** **D33 occasion keepsakes and signage built (`eb8369f`), awaiting human visual verification.** **Pilot feedback built on `feat/pilot-feedback`: join code, occasions and looks, keepsake labels. Awaiting the user's review, visual approval and real-device checks.** **D29 keepsake changes, D30 support downloads, the Photos tab viewer and the Terms/Privacy pages are `complete`: tests and the user's local check passed.** Not deployed; production already has the D30 migration (applied by mistake, see below), and the legal pages await a lawyer's review. **Slice 27, operator support access, is `complete`: migration on dev, all tests and the human checklist passed.** Slice 26, "Download all" as ZIP files, is `complete`. Slice 25, media storage on Cloudflare R2, is `complete`. Slice 24, table-number cards, is `complete`. Slice 23, time sections, is `complete`. Slice 22, the operator capacity override, is `complete`. Slice 21, the Free first event, is `complete`. Slice 20 is complete and deploys with 21. Sales-led payment (D23) and Slice 19 still await a new RC and human verification.)
 
 - **Plans (D24), Slices 20–24 (roadmap.md).** Slice 20, the plan model, is `complete`. See
   [Slice 20](#slice-20--plan-model-2026-10-11-complete). It must deploy together with Slice 21,
@@ -99,6 +99,33 @@ This file is current project state for a fresh implementation session, not a ses
 History and reasoning live in [docs/decisions.md](./decisions.md) (consequential decisions) and
 git history (everything else). Update this file by rewriting it to match current reality, not by
 appending narrative.
+
+## Wedding collections, sign design and Christmas (D34, 2026-12-09): `planned, not built`
+
+Decided by the user after reviewing three premium Wedding prototypes: "keep all wedding ones,
+host picks the sign, add christmas". Docs are locked (decisions.md D34, product.md criteria
+115–122, design-direction.md → "Wedding collections"). Build waits for "build".
+
+**Build scope:**
+- **Wedding collections.** Invitation suite, Romantic botanical and Wedding editorial replace
+  D33's Wedding styles: Print + 12 Single-photo, Signature + 6 Full Set. The picker groups them by
+  collection. The D33 Wedding ids are retired (refused as not found). Free stays Print +
+  Signature. This needs the two new OFL fonts (Pinyon Script, a static Playfair Display Italic).
+- **Sign design.** Three Wedding sign designs. The host picks one on the signage screen. It needs
+  a migration (events column, closed keys, check constraint), the support allowlist and labels,
+  and a server-side Free gate.
+- **Christmas.** A migration extending `events_occasion_check`, the occasion key and label, a
+  default look and recommended looks. It uses Other's designs until its own ship.
+
+**Pending the user:**
+- the Christmas direction, from three prototypes being made now;
+- whether the new Birthday and Corporate prototype directions replace their D33 sets;
+- the production migrations: join_code and occasions_and_looks are still unapplied, and D34 adds
+  two more.
+
+**Would help:** real wedding sample photos for `/design-system` (the current set is mostly party
+shots), an illustrator's floral set for Romantic botanical, and a designer's pass on the wax seal
+and envelope liner.
 
 ## Occasion keepsakes and signage (D33, 2026-12-09): `built, awaiting human visual verification`
 

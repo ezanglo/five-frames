@@ -1398,6 +1398,26 @@ Open gallery links on a phone that is **not** signed in as host A.
   art (progress.md) is acceptable for this pass.
 - **Result:** NOT RUN
 
+#### OCC-06 · Wedding collections in the guest picker (criteria 115–117) — HUMAN-ONLY real phone
+- **Where:** a Wedding event on a paid plan and a Free Wedding event; a real iPhone and a real Android phone.
+- **Steps:** as a guest, keep a photo and open Share. Scroll the Single-photo styles. Keep five and open the Full Set styles.
+- **PASS when:** Print (or Signature) comes first, then Invitation suite, Romantic botanical and
+  Wedding editorial, each under its name. Every thumbnail is legible and tappable, and the grouped
+  list scrolls smoothly. The Free event shows no collection styles.
+- **Result:** NOT RUN
+- **Evidence / notes:** Automated coverage to add with the build: the gate for each plan, and a
+  refused retired id. Real-phone picker feel is HUMAN-ONLY.
+
+#### OCC-07 · Wedding sign designs print and scan (criteria 118–121) — HUMAN-ONLY print check
+- **Where:** a Wedding event's signage screen on a local dev build; a home printer; a real phone.
+- **Steps:** choose Invitation, Botanical and Editorial in turn. Save, reload, and print the
+  table card and poster in each. Scan each from 30 cm and 1 m.
+- **PASS when:** the choice survives the reload. Each print shows its design. Every QR scans to
+  the capture link, and nothing touches the plate or its quiet zone. The join line and lockup are present.
+- **Result:** NOT RUN
+- **Evidence / notes:** Automated coverage to add with the build: real-decoder tests for every
+  sign design × look × format, and the Free gate. Physical print and scanning are HUMAN-ONLY.
+
 ### F. Operator / manual payment
 
 Automated (provider-side) refund execution is **out of scope**. Refunds are executed outside the

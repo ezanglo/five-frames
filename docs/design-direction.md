@@ -1038,7 +1038,7 @@ For each occasion, three directions were considered and one was chosen (**bold**
 
 | Occasion | Finalists | Chosen: what it means |
 |---|---|---|
-| Wedding | **Stationery suite** · Chapel windows · Garden party | **Stationery suite:** the photo as a piece of the wedding's paper goods: arch window, place card, invitation, vellum wrap. Full Sets as album spread, gallery wall, ribbon column, arch windows. Signs: arched field, centred, arched QR border. |
+| Wedding *(superseded by D34, see "Wedding collections" below)* | **Stationery suite** · Chapel windows · Garden party | **Stationery suite:** the photo as a piece of the wedding's paper goods: arch window, place card, invitation, vellum wrap. Full Sets as album spread, gallery wall, ribbon column, arch windows. Signs: arched field, centred, arched QR border. |
 | Debut | **Grand entrance** · Rose ball · Eighteen roses | **Grand entrance:** the debutante's night as an event programme: magazine cover, entrance ticket, programme, sash. Full Sets: cover story, cotillion line, rose window, grand stage. Signs: ticket field with notched corners, centred, ticket border. |
 | Birthday | **Party table** · Arcade · Bakery box | **Party table:** things on a party table: instant print, bunting, die-cut sticker, gift tag. Full Sets: booth pair, sticker sheet, balloon bunch, party board. Signs: pennant-cut field, left-aligned, bunting over the QR card. |
 | Christening & dedication | **Keepsake box** · Chapel · Nursery | **Keepsake box:** soft, scalloped paper things kept in a box: soft arch, scalloped card, cloud, lace doily. Full Sets: keepsake box, garland, scallop sheet, chapel window. Signs: scalloped field, centred, scalloped border. |
@@ -1065,6 +1065,47 @@ by `signage-layout.ts`. These never change:
 `signage-occasions.test.ts` checks every occasion × look × format against the plate, quiet zone
 and safe area, and decodes every QR with the real decoder. The URL-less preview decodes to
 nothing.
+
+### Wedding collections *(2026-12-09, D34; prototyped, not built)*
+
+The user rejected the D33 Wedding set as generic and kept all three premium prototype directions
+as **collections** ([D34](./decisions.md), product.md §10.2, §11.3). Wedding's picker shows Print
+/ Signature first, then each collection under its name. Each collection also gives Wedding one
+sign design, which the host picks (Invitation is the default).
+
+| Collection | Single-photo styles | Full Set styles | Sign |
+|---|---|---|---|
+| **Invitation suite**: the keepsake as the couple's own stationery | **Invitation**: deckle card, gold double rule, "A & M" monogram roundel, date in words. **Envelope**: the photo tucked into an open envelope with a patterned liner, monogram stamp and postmark. **Sealed**: deep green ground, silk ribbon, wax seal with a gold monogram. **Letterpress**: torn cotton sheet, debossed plate mark, pencil inscription, roman-numeral date. | **Flat-lay**: the suite laid out (invitation, RSVP, arched card, envelope, seal) with the five photos as its cards. **Gatefold**: gate panels with a liner, seal at the top. | **Invitation**: deckle card frame and wax seal above the QR card. |
+| **Romantic botanical**: florals and greenery around the photos | **Wreath**: a round photo inside a dense foliage-and-rose wreath. **Arch garland**: a vine climbing an arched photo. **Pressed flowers**: a herbarium page with a taped print and specimen label. **Watercolour corners**: climbing stems in the side bands. | **Wreath of five**: the five photos as the wreath's blooms. **Garland grid**: a grid under a garland. | **Botanical**: a garland around the QR card. |
+| **Wedding editorial**: bridal magazine and album | **Cover**: a full-bleed photo with a masthead over a scrim. **Feature**: a text column beside a full-height photo. **Black tie**: a dark ground and a gold-ruled photo. **Album page**: a gilt page edge and generous white space. | **Album spread**: two pages with a gutter. **Magazine**: a magazine layout. | **Editorial**: a cover-style sign. |
+
+**Names.** Script couple names with a hero ampersand ("Ana & Marco") and a two-initial monogram
+("A & M") apply only when the event name reads as two names joined by "&" or "and". Any other
+name falls back to the whole name in the script face, with no monogram.
+
+**Type.** The collections need two fonts the app doesn't bundle yet: **Pinyon Script** and
+**Playfair Display Italic**, both SIL OFL 1.1 from google/fonts. Bundle a static instance of the
+italic: Satori can't parse variable fonts. Satori also doesn't render text inside nested SVG, so
+seal monograms are text laid over the drawn seal. Gold text uses `backgroundClip: text`.
+
+**Photo corners** follow the default radius rule ("The five keepsake styles" → Photo corners).
+Full-bleed photos may stay square.
+
+**Art still needed.** Everything in the prototypes is drawn in code. B's florals are prototype
+quality, and an illustrator's floral set (as SVG assets) would lift that collection the most.
+The wax seal and envelope liner need a designer's refinement. Real wedding sample photos would
+make review much easier: the current sample set is mostly party shots.
+
+**Prototypes** (scratchpad, not in the repo, may be cleared):
+`/private/tmp/claude-501/s/757669071890/scratchpad/wedding-proto/out/` (`overview.png`, and
+`A/`, `B/`, `C/` each with seven images and a contact sheet).
+
+### Christmas, Birthday, Corporate *(directions being prototyped)*
+
+Three premium directions each are being prototyped at the Wedding collections' standard.
+Christmas is a new occasion (D34); its direction is the user's pending choice, and until it ships
+Christmas uses Other's designs. Whether new Birthday and Corporate directions replace their D33
+sets is a separate, pending decision.
 
 ## Accessibility baseline
 

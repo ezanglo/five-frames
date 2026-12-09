@@ -1466,6 +1466,19 @@ input is the closed signage input plus `tableNumber: 1..100`.
 
 ---
 
+### Wedding collections and Christmas (D34) — planned
+
+- **Collections.** Wedding's entries in `OCCASION_STYLES` carry a `collection` key
+  (`invitation`, `botanical`, `editorial`). The registry stays one flat, closed list per family,
+  so the gate (`isStyleAllowed`) and the keepsake routes are unchanged. Grouping is presentation:
+  the picker groups by `collection` and renders the anchor first. Collections never reach the
+  render inputs. The D33 Wedding ids leave the registry, so a request naming one gets the
+  routes' existing `not_found`.
+- **Christmas.** `christmas` joins `OCCASION_KEYS` (`lib/looks/occasions.ts`) and, by forward
+  migration, `events_occasion_check`. It needs a default look and recommended looks in the looks
+  registry. Its styles and sign design follow D33's per-occasion files. Until they ship it
+  resolves to Other's designs.
+
 ### Occasion signs (D33) — built 2026-12-09
 
 `lib/media/signage-occasions.ts` gives each occasion except Other a sign design:
@@ -1482,6 +1495,23 @@ These never change: the plate, the quiet zone, the brackets, the scan copy, the 
 lockup. `signage-occasions.test.ts` checks the shape and frame against the plate, quiet zone, safe
 area and every text for each occasion × look × format, and decodes each QR. The URL-less preview
 decodes to nothing. Other passes no occasion, so its SVG is unchanged.
+
+### Sign design (D34) — planned
+
+- **Storage.** A new `events.sign_design` column (text, closed key set, check constraint, null
+  meaning the occasion's default), added by forward migration. It is read through the event
+  presentation, never directly by the renderer, like `effectiveLook`. An unknown key or another
+  occasion's key resolves to the occasion's default.
+- **Designs.** `lib/media/signage-occasions.ts` grows from one design per occasion to a list per
+  occasion, with Wedding's `invitation` (default), `botanical` and `editorial`. Each design is
+  still a `fieldShape`, an alignment, a `qrFrame` and its ornaments, all placed by
+  `layoutSignage`, so `signage.test.ts` and the real-decoder tests cover every design × look ×
+  format.
+- **Gate.** The signage DAL (`lib/dal/signage.ts`) resolves the design beside
+  `isSignageFormatAllowed`: a Free event always renders the default.
+- **Writes.** The host sets it from the signage screen through an owner DAL function. Support
+  access may set it too, so it joins `support_update_event`'s allowlist and
+  `lib/support/labels.ts` (§5b).
 
 ## 7d. Revealed-gallery layouts
 
