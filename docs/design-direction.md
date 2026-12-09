@@ -1107,6 +1107,26 @@ Christmas is a new occasion (D34); its direction is the user's pending choice, a
 Christmas uses Other's designs. Whether new Birthday and Corporate directions replace their D33
 sets is a separate, pending decision.
 
+### Collection signs: restraint *(2026-12-10, after review)*
+
+Review feedback: the Corporate signs "look like a casino" and the Birthday grounds were muddy. The
+rules the collection signs now follow:
+
+- **A design's own ground is flat.** A design with its own `night` colour paints it flat, with no
+  accent glow. Over a theme image it uses the neutral scrim (the look's night) instead, so the
+  photo keeps its true colours.
+- **The hashtag takes the design's ink** (gold, blush, copper or white), never the host's accent,
+  on every design with its own ground.
+- **Corporate is mostly typography.**
+  - **Gala:** a straight card, one fine gold hairline and a single-rule QR border. The Art Deco
+    fans, stepped corners and chevrons are gone.
+  - **Conference:** the lanyard slot, plus sparse, faint ruler ticks. The red block is gone.
+  - **Annual report:** a barely rounded field on deep teal, one thin copper rule and a single
+    straight rule in the column. The bar-chart edge and icon are gone.
+- **Birthday Pâtisserie** is a cocoa ground with blush and gold, and slim blush bows outlined in
+  gold. The maroon ground is gone.
+- **Balloon** stays cobalt, now flat.
+
 ### Looks retired (D35) *(2026-12-09, planned)*
 
 Collections carry their own palette, type and ornament, so looks go (decisions.md D35). The host's

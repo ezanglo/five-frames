@@ -118,7 +118,16 @@ export type SignageLayout = {
   width: number;
   height: number;
   /** The identity field, or null (QR format). */
-  field: (Rect & { scrim: readonly [number, number, number]; night: string }) | null;
+  field:
+    | (Rect & {
+        scrim: readonly [number, number, number];
+        night: string;
+        /** The scrim's colour over a theme image, when it isn't `night` (a design's own ground, D34). */
+        tint?: string;
+        /** The design paints its own flat ground: no accent glow, with or without an image. */
+        ownGround?: true;
+      })
+    | null;
   /** The look's ornament, confined to a `band`-wide frame inside the field's edges (D31). */
   ornament: { id: OrnamentId; box: Rect; band: number } | null;
   /** Where the theme image is drawn: the whole field, or nowhere. */
@@ -462,7 +471,9 @@ function fieldMeta(
   const dateStyle: TextStyle = { font: "body600", size: rule.size };
   const hashtag = content.hashtag ? `#${content.hashtag}` : null;
   const date = content.dateLabel;
-  const onDark = content.accent.onDark;
+  // On a design's own ground the hashtag takes the design's ink, never the host's accent (D34).
+  const design = signDesignFor(content.occasion, content.signDesign);
+  const onDark = design?.night !== undefined ? (design.ink ?? WHITE) : content.accent.onDark;
 
   if (!date && !hashtag) return { texts: [], nameBaseline: rule.singleBaseline };
 
@@ -541,13 +552,26 @@ function fieldNight(content: SignageContent): string {
   return signDesignFor(content.occasion, content.signDesign)?.night ?? content.look?.palette.night ?? NIGHT;
 }
 
+/** The neutral a theme image is darkened with: the look's night, else the original's. */
+function neutralNight(content: SignageContent): string {
+  return content.look?.palette.night ?? NIGHT;
+}
+
 function field(width: number, height: number, content: SignageContent, scrim: readonly [number, number, number], band: number, edge: BoundaryEdge) {
   const rect = { x: 0, y: 0, width, height };
+  // A design with its own ground (D34) shows it flat, without the accent glow, and darkens a theme
+  // image with a neutral scrim, so the photo keeps its true colours.
+  const own = signDesignFor(content.occasion, content.signDesign)?.night !== undefined;
   return {
     shape: occasionShape(content, rect, edge),
-    field: { ...rect, scrim: washed(scrim, content), night: fieldNight(content) },
+    field: {
+      ...rect,
+      scrim: washed(scrim, content),
+      night: fieldNight(content),
+      ...(own ? { tint: neutralNight(content), ownGround: true as const } : {}),
+    },
     image: content.hasImage ? rect : null,
-    glow: content.hasImage ? null : { color: content.accent.base },
+    glow: content.hasImage || own ? null : { color: content.accent.base },
     ornament: fieldOrnament(content, rect, band),
   };
 }

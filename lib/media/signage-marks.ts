@@ -296,14 +296,14 @@ function tickStrip(c: MarkContext, color: string): SignMark {
   const top = c.field.y + c.band * 0.25;
   const right = x + w - (c.edge === "right" ? c.depth : 0) - c.band * 0.5;
   const left = x + c.band * 0.5;
-  const step = Math.max(4, c.band * 0.3);
+  const step = Math.max(8, c.band * 0.7);
   let d = "";
   let k = 0;
-  for (let px = left; px <= right; px += step, k++) d += `M${n(px)} ${n(top)}v${n(c.band * (k % 5 === 0 ? 0.55 : 0.28))}`;
+  for (let px = left; px <= right; px += step, k++) d += `M${n(px)} ${n(top)}v${n(c.band * (k % 5 === 0 ? 0.42 : 0.2))}`;
   return {
     on: "field",
-    bounds: [box(left - 1, top - 1, right - left + 2, c.band * 0.55 + 2)],
-    svg: `<path d="${d}" stroke="${color}" stroke-width="${n(Math.max(1, c.band * 0.05))}"/>`,
+    bounds: [box(left - 1, top - 1, right - left + 2, c.band * 0.42 + 2)],
+    svg: `<path d="${d}" stroke="${color}" stroke-opacity=".55" stroke-width="${n(Math.max(0.8, c.band * 0.03))}"/>`,
   };
 }
 
@@ -403,9 +403,9 @@ const bow: Motif = (b) => {
   const tail = (dir: number) =>
     `M${n(cx)} ${n(cy)}L${n(cx + dir * s * 0.12)} ${n(cy + s * 0.56)}L${n(cx + dir * s * 0.2)} ${n(cy + s * 0.5)}L${n(cx + dir * s * 0.27)} ${n(cy + s * 0.6)}L${n(cx + dir * s * 0.08)} ${n(cy)}Z`;
   return (
-    `<path d="${tail(-1)}${tail(1)}" fill="#E7A9BA" stroke="#B9788A" stroke-width="${n(s * 0.012)}"/>` +
-    `<path d="${loop(-1)}${loop(1)}" fill="#F2C6D2" stroke="#B9788A" stroke-width="${n(s * 0.014)}"/>` +
-    `<ellipse cx="${n(cx)}" cy="${n(cy)}" rx="${n(s * 0.07)}" ry="${n(s * 0.085)}" fill="#E7A9BA" stroke="#B9788A" stroke-width="${n(s * 0.014)}"/>`
+    `<path d="${tail(-1)}${tail(1)}" fill="#E9B8C4"/>` +
+    `<path d="${loop(-1)}${loop(1)}" fill="#F2C9D0" stroke="#C9A45C" stroke-width="${n(s * 0.012)}"/>` +
+    `<ellipse cx="${n(cx)}" cy="${n(cy)}" rx="${n(s * 0.06)}" ry="${n(s * 0.075)}" fill="#C9A45C"/>`
   );
 };
 
@@ -516,64 +516,6 @@ const tapers: Motif = (b) => {
   return taperAt(b.x + s * 0.4, base, b.height * 0.5, s * 0.11, null) + taperAt(b.x + s * 0.7, base, b.height * 0.36, s * 0.11, null);
 };
 
-/** An art-deco fan from the corner: alternating wedges and arcs. */
-function fan(color: string): Motif {
-  return (b) => {
-    const s = b.width;
-    const ox = b.x + s;
-    const oy = b.y;
-    const R = s * 0.96;
-    const parts: string[] = [];
-    const wedges = 7;
-    for (let i = 0; i < wedges; i++) {
-      if (i % 2) continue;
-      const a0 = Math.PI / 2 + (i * Math.PI) / 2 / wedges;
-      const a1 = Math.PI / 2 + ((i + 1) * Math.PI) / 2 / wedges;
-      parts.push(`M${n(ox)} ${n(oy)}L${n(ox + R * Math.cos(a0))} ${n(oy + R * Math.sin(a0))}A${n(R)} ${n(R)} 0 0 1 ${n(ox + R * Math.cos(a1))} ${n(oy + R * Math.sin(a1))}Z`);
-    }
-    const arc = (r: number) => `M${n(ox)} ${n(oy + r)}A${n(r)} ${n(r)} 0 0 1 ${n(ox - r)} ${n(oy)}`;
-    return (
-      `<path d="${parts.join("")}" fill="${color}" fill-opacity=".85"/>` +
-      `<path d="${arc(R * 1.0)}${arc(R * 0.62)}${arc(R * 0.3)}" fill="none" stroke="${color}" stroke-width="${n(Math.max(1, s * 0.014))}"/>`
-    );
-  };
-}
-
-/** A vermilion block with white ruler ticks: the conference badge's colour field. */
-const block: Motif = (b) => {
-  const s = b.width;
-  const x0 = b.x + s * 0.3;
-  const y0 = b.y;
-  const w = s * 0.7;
-  const h = s * 0.42;
-  let ticks = "";
-  for (let k = 0; k < 8; k++) ticks += `M${n(x0 + w * 0.1 + k * w * 0.11)} ${n(y0 + h * 0.62)}v${n(h * (k % 4 === 0 ? 0.28 : 0.16))}`;
-  return (
-    `<rect x="${n(x0)}" y="${n(y0)}" width="${n(w)}" height="${n(h)}" fill="#E0482B"/>` +
-    `<rect x="${n(x0 + w * 0.1)}" y="${n(y0 + h * 0.2)}" width="${n(w * 0.34)}" height="${n(h * 0.14)}" fill="#FFFFFF"/>` +
-    `<path d="${ticks}" stroke="#FFFFFF" stroke-width="${n(Math.max(1, s * 0.012))}"/>` +
-    `<rect x="${n(b.x + s * 0.3)}" y="${n(y0 + h + s * 0.06)}" width="${n(s * 0.18)}" height="${n(s * 0.18)}" fill="#F4F1E8"/>`
-  );
-};
-
-/** Ascending bars and a trend line with points: the annual report's chart. */
-function chart(bar: string, line: string): Motif {
-  return (b) => {
-    const s = b.width;
-    const base = b.y + s * 0.86;
-    const heights = [0.3, 0.42, 0.38, 0.58, 0.72];
-    const bw = s * 0.12;
-    const bars = heights.map((h, i) => `<rect x="${n(b.x + s * 0.1 + i * s * 0.17)}" y="${n(base - h * s)}" width="${n(bw)}" height="${n(h * s)}" fill="${bar}" fill-opacity="${0.35 + i * 0.13}"/>`);
-    const pts = heights.map((h, i) => [b.x + s * 0.1 + i * s * 0.17 + bw / 2, base - h * s - s * 0.1]);
-    return (
-      bars.join("") +
-      `<path d="M${n(b.x + s * 0.04)} ${n(base)}H${n(b.x + s * 0.98)}" stroke="${line}" stroke-width="${n(Math.max(1, s * 0.008))}"/>` +
-      `<path d="M${pts.map(([x, y]) => `${n(x)} ${n(y)}`).join("L")}" fill="none" stroke="${line}" stroke-width="${n(Math.max(1, s * 0.016))}"/>` +
-      pts.map(([x, y]) => `<circle cx="${n(x)}" cy="${n(y)}" r="${n(s * 0.022)}" fill="${line}"/>`).join("")
-    );
-  };
-}
-
 // ------------------------------------------------------------------------------------ scan columns
 
 type Column = (b: Rect) => string;
@@ -587,6 +529,16 @@ function doubleRuleColumn(color: string, ornament: "diamond" | "star"): Column {
     const line = (dx: number) => `M${n(cx + dx)} ${n(b.y)}V${n(mid - gap)}M${n(cx + dx)} ${n(mid + gap)}V${n(b.y + b.height)}`;
     const mark = ornament === "diamond" ? `M${n(cx)} ${n(mid - r)}L${n(cx + r)} ${n(mid)}L${n(cx)} ${n(mid + r)}L${n(cx - r)} ${n(mid)}Z` : star4(cx, mid, r * 1.3);
     return `<path d="${line(-4)}${line(4)}" stroke="${color}" stroke-width="1.5" fill="none"/><path d="${mark}" fill="${color}"/>`;
+  };
+}
+
+/** Fine parallel rules and nothing else: the restrained column of the corporate designs. */
+function plainRuleColumn(color: string, rules: number): Column {
+  return (b) => {
+    const cx = b.x + b.width / 2;
+    const offsets = rules === 1 ? [0] : [-3.5, 3.5];
+    const d = offsets.map((dx) => `M${n(cx + dx)} ${n(b.y)}V${n(b.y + b.height)}`).join("");
+    return `<path d="${d}" stroke="${color}" stroke-width="1" fill="none"/>`;
   };
 }
 
@@ -662,35 +614,13 @@ const taperColumn: Column = (b) => {
   return taperAt(cx, b.y + b.height - w, b.height * 0.55, w, "#B98A3A");
 };
 
-const decoColumn: Column = (b) => {
-  const cx = b.x + b.width / 2;
-  let chevrons = "";
-  for (let i = 0; i < 6; i++) {
-    const y = b.y + b.height * 0.36 + i * 18;
-    chevrons += `M${n(cx - 18)} ${n(y)}L${n(cx)} ${n(y + 10)}L${n(cx + 18)} ${n(y)}`;
-  }
-  return (
-    `<path d="M${n(cx - 8)} ${n(b.y)}V${n(b.y + b.height)}M${n(cx + 8)} ${n(b.y)}V${n(b.y + b.height)}" stroke="#A88440" stroke-width="1.5"/>` +
-    `<path d="${chevrons}" stroke="#A88440" stroke-width="2" fill="none"/>` +
-    `<path d="M${n(cx)} ${n(b.y + b.height * 0.2)}l14 14l-14 14l-14 -14Z" fill="#A88440"/>`
-  );
-};
-
 const rulerColumn: Column = (b) => {
-  const x0 = b.x + b.width * 0.3;
+  // A precise ruler: one fine spine, a short tick every 24 and a longer one every 120.
+  const x0 = b.x + b.width * 0.42;
   let d = `M${n(x0)} ${n(b.y)}V${n(b.y + b.height)}`;
   let k = 0;
-  for (let y = b.y; y <= b.y + b.height; y += 12, k++) d += `M${n(x0)} ${n(y)}h${k % 5 === 0 ? 34 : 16}`;
-  return `<path d="${d}" stroke="#111111" stroke-width="1.6"/><rect x="${n(x0 + 46)}" y="${n(b.y)}" width="26" height="26" fill="#E0482B"/>`;
-};
-
-const axisColumn: Column = (b) => {
-  const x0 = b.x + b.width * 0.35;
-  let d = `M${n(x0)} ${n(b.y)}V${n(b.y + b.height)}`;
-  for (let y = b.y; y <= b.y + b.height; y += 60) d += `M${n(x0 - 8)} ${n(y)}h8`;
-  const pts: string[] = [];
-  for (let i = 0; i <= 8; i++) pts.push(`${n(x0 + 18 + Math.sin(i * 0.7) * 22 + i * 5)} ${n(b.y + b.height - (i * b.height) / 8)}`);
-  return `<path d="${d}" stroke="#10282B" stroke-width="1.4"/><path d="M${pts.join("L")}" fill="none" stroke="#B9744A" stroke-width="2"/>`;
+  for (let y = b.y; y <= b.y + b.height; y += 24, k++) d += `M${n(x0)} ${n(y)}h${k % 5 === 0 ? 22 : 10}`;
+  return `<path d="${d}" stroke="#2A2B30" stroke-width="1"/>`;
 };
 
 // ------------------------------------------------------------------------------------ designs
@@ -725,7 +655,7 @@ const DESIGNS: Record<SignMarkStyle, DesignMarks> = {
   },
   patisserie: {
     edge: (c) => [pearlStrip(c, "#F4E3E8", "#FFFFFF")],
-    corner: { motif: bow, size: 0.22 },
+    corner: { motif: bow, size: 0.15 },
     column: drageeColumn,
   },
   balloon: {
@@ -754,19 +684,18 @@ const DESIGNS: Record<SignMarkStyle, DesignMarks> = {
     column: taperColumn,
   },
   gala: {
-    edge: (c) => [edgeRules(c, [0.35, 0.6], Math.max(1, c.band * 0.04), GOLD, 1, true)],
-    corner: { motif: fan(GOLD), size: 0.24 },
-    column: decoColumn,
+    // A black-tie card: one fine gold hairline, nothing else.
+    edge: (c) => [edgeRules(c, [0.5], Math.max(0.8, c.band * 0.03), GOLD)],
+    column: plainRuleColumn("#B08A3E", 2),
   },
   conference: {
     edge: (c) => [tickStrip(c, "#F4F1E8")],
-    corner: { motif: block, size: 0.24 },
     column: rulerColumn,
   },
   report: {
-    edge: (c) => [edgeRules(c, [0.45, 0.6], Math.max(0.8, c.band * 0.025), "#DB9668", 0.8)],
-    corner: { motif: chart("#DB9668", "#E9F1EF"), size: 0.24 },
-    column: axisColumn,
+    // A printed annual report: one thin copper rule, generous space.
+    edge: (c) => [edgeRules(c, [0.5], Math.max(0.8, c.band * 0.025), "#DB9668", 0.85)],
+    column: plainRuleColumn("#B9744A", 1),
   },
 };
 

@@ -17,10 +17,10 @@ import type { SignMarkStyle } from "./signage-marks";
 
 export type FieldShapeKind =
   | "arch" | "ticket" | "pennant" | "scallop" | "slant" | "inset" | "perforated" | "bevel"
-  | "wave" | "notch" | "rounded" | "card" | "fold" | "stepped" | "punched" | "chart";
+  | "wave" | "notch" | "rounded" | "card" | "fold" | "straight" | "punched" | "soft";
 export type QrFrameKind =
   | "arch" | "ticket" | "bunting" | "scallop" | "slashes" | "rule" | "perforated" | "double" | "garland" | "corners"
-  | "pearls" | "lights" | "holly" | "dashes" | "deco" | "ticks" | "axis";
+  | "pearls" | "lights" | "holly" | "dashes" | "hairline" | "ticks" | "axis";
 
 export type OccasionSignDesign = {
   field: FieldShapeKind;
@@ -32,6 +32,11 @@ export type OccasionSignDesign = {
    * and every accent's `onDark` hashtag at WCAG AA (`signage-occasions.test.ts`).
    */
   night?: string;
+  /**
+   * The tint of the hashtag on the design's own ground (with `night`): its metallic or neutral, so
+   * the host's accent never lands on a ground it wasn't chosen for. A design constant, never host text.
+   */
+  ink?: string;
   /** The design's drawn ornament (`signage-marks.ts`); it replaces the look's edge ornament. */
   marks?: SignMarkStyle;
 };
@@ -70,19 +75,19 @@ export const OCCASION_SIGN_OPTIONS: Partial<Record<OccasionKey, readonly SignDes
     { key: "editorial", label: "Editorial", design: { field: "bevel", align: "start", qrFrame: "corners", marks: "editorial" } },
   ],
   birthday: [
-    { key: "patisserie", label: "Pâtisserie", design: { field: "wave", align: "middle", qrFrame: "pearls", night: "#5E1730", marks: "patisserie" } },
-    { key: "balloon", label: "Balloon", design: { field: "pennant", align: "start", qrFrame: "bunting", night: "#16286B", marks: "balloon" } },
-    { key: "milestone", label: "Milestone", design: { field: "inset", align: "start", qrFrame: "rule", night: "#0E0D0C", marks: "milestone" } },
+    { key: "patisserie", label: "Pâtisserie", design: { field: "wave", align: "middle", qrFrame: "pearls", night: "#3B2621", ink: "#F2C9D0", marks: "patisserie" } },
+    { key: "balloon", label: "Balloon", design: { field: "pennant", align: "start", qrFrame: "bunting", night: "#1C2F7C", ink: "#F1DFA8", marks: "balloon" } },
+    { key: "milestone", label: "Milestone", design: { field: "inset", align: "start", qrFrame: "rule", night: "#0E0D0C", ink: "#D9BE84", marks: "milestone" } },
   ],
   christmas: [
-    { key: "parol", label: "Parol", design: { field: "notch", align: "middle", qrFrame: "lights", night: "#121C3A", marks: "parol" } },
-    { key: "evergreen", label: "Evergreen", design: { field: "rounded", align: "middle", qrFrame: "holly", night: "#173A2A", marks: "evergreen" } },
-    { key: "nochebuena", label: "Noche Buena", design: { field: "fold", align: "start", qrFrame: "dashes", night: "#4E1119", marks: "nochebuena" } },
+    { key: "parol", label: "Parol", design: { field: "notch", align: "middle", qrFrame: "lights", night: "#121C3A", ink: "#F3CF6A", marks: "parol" } },
+    { key: "evergreen", label: "Evergreen", design: { field: "rounded", align: "middle", qrFrame: "holly", night: "#173A2A", ink: "#D9BE84", marks: "evergreen" } },
+    { key: "nochebuena", label: "Noche Buena", design: { field: "fold", align: "start", qrFrame: "dashes", night: "#4E1119", ink: "#E9C98B", marks: "nochebuena" } },
   ],
   corporate: [
-    { key: "gala", label: "Gala", design: { field: "stepped", align: "middle", qrFrame: "deco", night: "#0D0D0F", marks: "gala" } },
-    { key: "conference", label: "Conference", design: { field: "punched", align: "start", qrFrame: "ticks", night: "#111111", marks: "conference" } },
-    { key: "report", label: "Annual report", design: { field: "chart", align: "start", qrFrame: "axis", night: "#10282B", marks: "report" } },
+    { key: "gala", label: "Gala", design: { field: "straight", align: "middle", qrFrame: "hairline", night: "#0E0E10", ink: "#D9BE84", marks: "gala" } },
+    { key: "conference", label: "Conference", design: { field: "punched", align: "start", qrFrame: "ticks", night: "#141518", ink: "#FFFFFF", marks: "conference" } },
+    { key: "report", label: "Annual report", design: { field: "soft", align: "start", qrFrame: "axis", night: "#0F2B2E", ink: "#E2A27A", marks: "report" } },
   ],
 };
 
@@ -176,6 +181,11 @@ function roundRadius(field: Rect): number {
   return shapeDepth(field) * 2.5;
 }
 
+/** The soft field's corner radius: barely rounded, for a printed report's clean edge. */
+function softRadius(field: Rect): number {
+  return shapeDepth(field) * 0.45;
+}
+
 /** The invitation card's corner radius: a clean card with soft, tighter corners than `rounded`. */
 function cardRadius(field: Rect): number {
   return shapeDepth(field);
@@ -186,10 +196,6 @@ function foldCut(field: Rect): number {
   return shapeDepth(field) * 3;
 }
 
-/** One step of the art-deco stepped corner. */
-function stepSize(field: Rect): number {
-  return shapeDepth(field) * 1.2;
-}
 
 /** The conference badge's lanyard slot, punched near the top's centre. */
 function punchSlot(field: Rect): Rect {
@@ -199,8 +205,6 @@ function punchSlot(field: Rect): Rect {
   return { x: field.x + (field.width - width) / 2, y: field.y + d * 0.8, width, height };
 }
 
-/** The annual report's bar-chart edge: each bar's depth as a fraction of the shape depth. */
-const CHART_BARS = [0.55, 0.3, 0.8, 0.45, 1, 0.65, 0.35, 0.9, 0.5, 0.75];
 
 function perfRadius(field: Rect): number {
   return Math.max(5, shapeDepth(field) * 0.55);
@@ -334,18 +338,9 @@ export function fieldShape(kind: FieldShapeKind, field: Rect, edge: BoundaryEdge
       const c = foldCut(field);
       return { kind, depth: c, d: `M${f(x)} ${f(y)}H${f(x + w)}V${f(y + h - c)}L${f(x + w - c)} ${f(y + h)}H${f(x)}Z` };
     }
-    case "stepped": {
-      const k = stepSize(field);
-      return {
-        kind,
-        depth: 2 * k,
-        d:
-          `M${f(x + 2 * k)} ${f(y)}H${f(x + w - 2 * k)}V${f(y + k)}H${f(x + w - k)}V${f(y + 2 * k)}H${f(x + w)}` +
-          `V${f(y + h - 2 * k)}H${f(x + w - k)}V${f(y + h - k)}H${f(x + w - 2 * k)}V${f(y + h)}` +
-          `H${f(x + 2 * k)}V${f(y + h - k)}H${f(x + k)}V${f(y + h - 2 * k)}H${f(x)}` +
-          `V${f(y + 2 * k)}H${f(x + k)}V${f(y + k)}H${f(x + 2 * k)}Z`,
-      };
-    }
+    case "straight":
+      // A plain card: no cut, so the field keeps its full rectangle.
+      return { kind, depth: 0, d: `M${f(x)} ${f(y)}H${f(x + w)}V${f(y + h)}H${f(x)}Z` };
     case "punched": {
       const slot = punchSlot(field);
       const sr = slot.height / 2;
@@ -357,23 +352,13 @@ export function fieldShape(kind: FieldShapeKind, field: Rect, edge: BoundaryEdge
           `M${f(slot.x + sr)} ${f(slot.y)}H${f(slot.x + slot.width - sr)}A${f(sr)} ${f(sr)} 0 0 1 ${f(slot.x + slot.width - sr)} ${f(slot.y + slot.height)}H${f(slot.x + sr)}A${f(sr)} ${f(sr)} 0 0 1 ${f(slot.x + sr)} ${f(slot.y)}Z`,
       };
     }
-    case "chart": {
-      // The boundary edge as a bar chart: bars of the fixed heights, `d` at the deepest.
-      const length = edge === "bottom" ? w : h;
-      const n = Math.max(6, Math.round(length / (d * 2.4)));
-      const step = length / n;
-      const depthAt = (i: number) => d * CHART_BARS[i % CHART_BARS.length];
-      let path: string;
-      if (edge === "bottom") {
-        path = `M${f(x)} ${f(y)}H${f(x + w)}`;
-        for (let i = n - 1; i >= 0; i--) path += `V${f(y + h - d + depthAt(i))}H${f(x + i * step)}`;
-        path += "Z";
-      } else {
-        path = `M${f(x)} ${f(y)}`;
-        for (let i = 0; i < n; i++) path += `H${f(x + w - d + depthAt(i))}V${f(y + (i + 1) * step)}`;
-        path += `H${f(x)}Z`;
-      }
-      return { kind, depth: d, d: path };
+    case "soft": {
+      const r = softRadius(field);
+      return {
+        kind,
+        depth: r,
+        d: `M${f(x + r)} ${f(y)}H${f(x + w - r)}A${f(r)} ${f(r)} 0 0 1 ${f(x + w)} ${f(y + r)}V${f(y + h - r)}A${f(r)} ${f(r)} 0 0 1 ${f(x + w - r)} ${f(y + h)}H${f(x + r)}A${f(r)} ${f(r)} 0 0 1 ${f(x)} ${f(y + h - r)}V${f(y + r)}A${f(r)} ${f(r)} 0 0 1 ${f(x + r)} ${f(y)}Z`,
+      };
     }
     case "perforated": {
       // A stamp: the rectangle, with round bites drawn out of every edge (evenodd holes).
@@ -444,7 +429,6 @@ export function shapeContains(kind: FieldShapeKind, field: Rect, edge: BoundaryE
     }
     case "wave":
     case "notch":
-    case "chart":
       return edge === "bottom" ? inRect(x, y, w, h - d) : inRect(x, y, w - d, h);
     case "rounded": {
       if (!inRect(x, y, w, h)) return false;
@@ -475,18 +459,19 @@ export function shapeContains(kind: FieldShapeKind, field: Rect, edge: BoundaryE
       const c = foldCut(field);
       return cornerPoints.every(([px, py]) => px - (x + w - c) + (py - (y + h - c)) <= c + 1e-6);
     }
-    case "stepped": {
+    case "straight":
+      return inRect(x, y, w, h);
+    case "soft": {
       if (!inRect(x, y, w, h)) return false;
-      const k = stepSize(field);
-      // The removed stairs at each corner, as two rectangles attached to it.
-      const cut: Rect[] = [
-        { x, y, width: k, height: 2 * k }, { x: x + k, y, width: k, height: k },
-        { x: x + w - k, y, width: k, height: 2 * k }, { x: x + w - 2 * k, y, width: k, height: k },
-        { x, y: y + h - 2 * k, width: k, height: 2 * k }, { x: x + k, y: y + h - k, width: k, height: k },
-        { x: x + w - k, y: y + h - 2 * k, width: k, height: 2 * k }, { x: x + w - 2 * k, y: y + h - k, width: k, height: k },
-      ];
-      const overlaps = (a: Rect, b: Rect) => a.x < b.x + b.width - 1e-6 && b.x < a.x + a.width - 1e-6 && a.y < b.y + b.height - 1e-6 && b.y < a.y + a.height - 1e-6;
-      return cut.every((c) => !overlaps(c, rect));
+      const r = softRadius(field);
+      const centres: [number, number][] = [[x + r, y + r], [x + w - r, y + r], [x + r, y + h - r], [x + w - r, y + h - r]];
+      return cornerPoints.every(([px, py]) =>
+        centres.every(([cx, cy]) => {
+          const outX = cx < x + w / 2 ? px < cx : px > cx;
+          const outY = cy < y + h / 2 ? py < cy : py > cy;
+          return !(outX && outY) || Math.hypot(px - cx, py - cy) <= r + 1e-6;
+        }),
+      );
     }
     case "punched": {
       if (!inRect(x, y, w, h)) return false;
@@ -778,32 +763,9 @@ export function qrFrame(kind: QrFrameKind, width: number, bottom: number): QrFra
       }
       return { kind, stroke: 1, strokeD: box(25), fillD: parts.join(""), bounds: [...sides(inset, t), ...sides(25, 1)] };
     }
-    case "deco": {
-      // Art-deco double rule with stepped squares in each corner.
-      const s = 5;
-      const sq = (x0: number, y0: number) => `M${f(x0)} ${f(y0)}h${s}v${s}h${-s}Z`;
-      const parts: string[] = [];
-      const corner = (cx: number, cy: number, dx: number, dy: number) => {
-        const at = (ox: number, oy: number) => sq(dx > 0 ? cx + ox : cx - ox - s, dy > 0 ? cy + oy : cy - oy - s);
-        parts.push(at(3, 3), at(3 + s + 2, 3), at(3, 3 + s + 2));
-      };
-      corner(22, 22, 1, 1);
-      corner(width - 22, 22, -1, 1);
-      corner(22, bottom - 22, 1, -1);
-      corner(width - 22, bottom - 22, -1, -1);
-      const k = 3 + 2 * s + 2 + 1;
-      return {
-        kind,
-        stroke: 1.5,
-        strokeD: box(14) + box(22),
-        fillD: parts.join(""),
-        bounds: [
-          ...sides(14, 1), ...sides(22, 1),
-          r(22, 22, 22 + k, 22 + k), r(width - 22 - k, 22, width - 22, 22 + k),
-          r(22, bottom - 22 - k, 22 + k, bottom - 22), r(width - 22 - k, bottom - 22 - k, width - 22, bottom - 22),
-        ],
-      };
-    }
+    case "hairline":
+      // One fine rule, set in from the card's edge: a black-tie card's restraint.
+      return { kind, stroke: 1, strokeD: box(18), fillD: "", bounds: sides(18, 1) };
     case "ticks": {
       // A ruler's ticks along the top and the foot, hanging from a rule.
       const y0 = 14;

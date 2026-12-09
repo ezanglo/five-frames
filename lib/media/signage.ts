@@ -158,7 +158,7 @@ export async function renderEventSignageSvg(
 }
 
 function layoutWithoutImage(layout: SignageLayout, accent: AccentRoles): SignageLayout {
-  return { ...layout, image: null, glow: { color: accent.base } };
+  return { ...layout, image: null, glow: layout.field?.ownGround ? null : { color: accent.base } };
 }
 
 // ------------------------------------------------------------------------------------ QR
@@ -250,9 +250,10 @@ function fieldMarkup(layout: SignageLayout, image: string | null): string {
   if (!f) return "";
   if (image && layout.image) {
     const [a, b, c] = f.scrim;
+    const tint = f.tint ?? f.night;
     return (
       `<defs><clipPath id="ff-field"><rect x="${n(f.x)}" y="${n(f.y)}" width="${n(f.width)}" height="${n(f.height)}"/></clipPath>` +
-      `<linearGradient id="ff-scrim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${f.night}" stop-opacity="${a}"/><stop offset=".5" stop-color="${f.night}" stop-opacity="${b}"/><stop offset="1" stop-color="${f.night}" stop-opacity="${c}"/></linearGradient></defs>` +
+      `<linearGradient id="ff-scrim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${tint}" stop-opacity="${a}"/><stop offset=".5" stop-color="${tint}" stop-opacity="${b}"/><stop offset="1" stop-color="${tint}" stop-opacity="${c}"/></linearGradient></defs>` +
       `<g clip-path="url(#ff-field)"><image href="${image}" x="${n(f.x)}" y="${n(f.y)}" width="${n(f.width)}" height="${n(f.height)}" preserveAspectRatio="xMidYMid slice"/>` +
       rect(f, "url(#ff-scrim)") +
       `</g>`
