@@ -64,6 +64,7 @@ Don't duplicate the handoff here — open it. This file records only what an imp
 | Keepsakes: registry (`styles.ts`), geometry and slot rects (`geometry.ts`), `coverCrop`, closed inputs (`context.ts`), the ten templates for both render targets (`templates/`), the export pipeline (`render.tsx`); guest picker and DOM preview in `components/ff/keepsakes/` | `lib/keepsakes/`, `components/ff/keepsakes/` |
 | Signage: format registry, geometry (every rule below), outlined text, the renderer | `lib/media/signage-formats.ts`, `signage-layout.ts`, `signage-fonts.ts`, `signage.ts` |
 | Marketing motion: print primitive, hero prints, reveal, parallax hook, motion prefs, print/ease tokens | `components/ff/marketing/{photo-print,hero-prints,reveal}.tsx`, `hooks/use-print-parallax.ts`, `lib/motion.ts`, `app/globals.css` |
+| Design system page (dev and preview only): every token, component, accent, look, keepsake style and signage format, read from the code | `app/(design)/design-system/`, `lib/design-system/` |
 | Marketing rail (auth + demo desktop left column) and the homepage keepsake showcase | `components/ff/marketing/{marketing-rail,keepsake-showcase}.tsx` |
 
 Components consume semantic utilities (`bg-brand`, `text-ink-muted`, `bg-surface-subtle`,
@@ -71,7 +72,7 @@ Components consume semantic utilities (`bg-brand`, `text-ink-muted`, `bg-surface
 values. There is no `components/ui` layer any more — every surface, including the Operator
 Console, uses `components/ff`.
 
-## Design system page (planned 2026-12-09, `approved, not started`)
+## Design system page (built 2026-12-09, `awaiting human review`)
 
 A page inside the app that shows every design decision as the code actually renders it. It
 reads from the real registries and components and never copies a value, so it can't drift from
@@ -115,6 +116,17 @@ the view for approving the looks draft. Signage SVGs load lazily.
   appears on the page (the sections iterate the registries, and a test checks the counts).
 - Every CSS token in `globals.css` appears in section 1.
 - `designSystemEnabled` is false for production and true for development and preview.
+
+**As built.**
+- Code lives in `app/(design)/design-system/` (the page, one file per section in `_sections/`,
+  and the signage route `signage/[look]/[format]`) and `lib/design-system/` (the gate, the token
+  parser, the catalogue and their tests).
+- The view controls are links, so the page is server-rendered. Only the keepsake grid is a client
+  component, because `KeepsakePreview` measures its box.
+- `@theme inline` tokens are painted with their declared value rather than `var(--name)`,
+  because Tailwind may inline them and not emit the variable.
+- The fonts section checks that every face has its bundled `OFL-<Family>.txt`.
+- Opening it on a preview deploy needs no sign-in.
 
 **Not in scope.** No editing, no export, no new design decisions. Changing a design still means
 changing the registry or component, and the page follows. The designer's PDF and boards stay the

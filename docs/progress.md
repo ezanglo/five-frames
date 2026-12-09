@@ -72,10 +72,15 @@ Last updated: 2026-12-09 (**Pilot feedback built on `feat/pilot-feedback`: join 
   On `feat/pilot-feedback`, not pushed or deployed; two migrations await production approval.
   See [Pilot feedback](#pilot-feedback-2026-12-09-built-awaiting-human-review).
 
-- **Design system page: `approved, not started`.** A page at `/design-system` (dev and preview
-  only, 404 on production) that shows every token, component, accent, look, keepsake style and
-  signage format from the real code, for reviewing the design and approving the looks draft.
-  Spec: [design-direction.md → Design system page](./design-direction.md). Waits for "build".
+- **Design system page: `built, awaiting human review`.** `/design-system` (local dev and preview
+  deploys; 404 on production) shows every token, component, accent, look, keepsake style and
+  signage format from the real code. It's the place to approve the looks draft: use "All looks
+  side by side". Spec and as-built notes: [design-direction.md → Design system page](./design-direction.md).
+  To check: run `pnpm dev` with the local env, open `/design-system`, and confirm:
+  1. the nine sections render;
+  2. the look and accent chips change the keepsakes and signage;
+  3. "All looks side by side" with a style or format chip shows that item across all 17 looks;
+  4. "Signage guides" outlines the safe area, plate, code and ornament band.
 
 This file is current project state for a fresh implementation session, not a session log.
 History and reasoning live in [docs/decisions.md](./decisions.md) (consequential decisions) and
