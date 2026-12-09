@@ -1,5 +1,24 @@
 import { CENTER_FOCUS, type CropFocus } from "./crop";
 import type { FullSetStyleId, KeepsakeStyleId, SingleStyleId } from "./styles";
+import { BIRTHDAY_GEOMETRY } from "./occasions/birthday";
+import { CHRISTENING_GEOMETRY } from "./occasions/christening";
+import { CORPORATE_GEOMETRY } from "./occasions/corporate";
+import { DEBUT_GEOMETRY } from "./occasions/debut";
+import { PARTY_GEOMETRY } from "./occasions/party";
+import { REUNION_GEOMETRY } from "./occasions/reunion";
+import type { OccasionGeometry } from "./occasions/types";
+import { WEDDING_GEOMETRY } from "./occasions/wedding";
+
+/** Each occasion's own geometry (D33), merged into the tables below beside Other's. */
+const OCCASION_GEOMETRY: readonly OccasionGeometry[] = [
+  WEDDING_GEOMETRY,
+  DEBUT_GEOMETRY,
+  BIRTHDAY_GEOMETRY,
+  CHRISTENING_GEOMETRY,
+  PARTY_GEOMETRY,
+  CORPORATE_GEOMETRY,
+  REUNION_GEOMETRY,
+];
 
 /**
  * Keepsake geometry, straight from the approved board (docs/design-direction.md → "The five
@@ -32,7 +51,7 @@ export type FiveSlots = readonly [SlotRect, SlotRect, SlotRect, SlotRect, SlotRe
  * Prints rotates its outer print wrappers in the template; the rectangles here are the unrotated
  * photo windows, so the in-bounds / non-overlapping rule applies as written.
  */
-export const FULL_SET_SLOTS: Record<FullSetStyleId, FiveSlots> = {
+export const FULL_SET_SLOTS = {
   signature: [
     { x: 72, y: 72, width: 672, height: 448 },
     { x: 768, y: 72, width: 360, height: 760 },
@@ -68,7 +87,8 @@ export const FULL_SET_SLOTS: Record<FullSetStyleId, FiveSlots> = {
     { x: 652, y: 754, width: 404, height: 404 },
     { x: 128, y: 1260, width: 404, height: 404 },
   ],
-};
+  ...Object.assign({}, ...OCCASION_GEOMETRY.map((g) => g.slots)),
+} as Record<FullSetStyleId, FiveSlots>;
 
 /** Prints: each print wrapper's rotation about its own centre (template composition only). */
 export const PRINTS_ROTATION = [-3, 2.4, 1.8, -2.2, -1.4] as const;
@@ -82,13 +102,14 @@ type WindowBoxes = { portrait: Box; landscape: Box };
  * the style's box. Portrait photos use the portrait box; landscape and square use the landscape
  * box (Journal lays a square out like a portrait, with the side column).
  */
-const SINGLE_WINDOW_BOXES: Record<SingleStyleId, WindowBoxes> = {
+const SINGLE_WINDOW_BOXES = {
   print: { portrait: { width: 952, height: 860 }, landscape: { width: 952, height: 880 } },
   booth: { portrait: { width: 904, height: 800 }, landscape: { width: 904, height: 780 } },
   poster: { portrait: { width: 936, height: 740 }, landscape: { width: 936, height: 700 } },
   journal: { portrait: { width: 640, height: 820 }, landscape: { width: 936, height: 620 } },
   album: { portrait: { width: 860, height: 800 }, landscape: { width: 860, height: 700 } },
-};
+  ...Object.assign({}, ...OCCASION_GEOMETRY.map((g) => g.windows)),
+} as Record<SingleStyleId, WindowBoxes>;
 
 /** Whether a style lays this photo out as portrait (Journal treats a square as portrait). */
 export function isPortraitLayout(style: SingleStyleId, photoW: number, photoH: number): boolean {
@@ -115,7 +136,7 @@ export function singlePhotoWindow(style: SingleStyleId, photoW: number, photoH: 
  * rectangle: a field, a plate, a texture, a seal, a ground or a band. Styles absent here don't
  * use the image at all.
  */
-export const THEME_IMAGE_BOXES: Partial<Record<KeepsakeStyleId, Box & { focus: CropFocus }>> = {
+export const THEME_IMAGE_BOXES = {
   poster: { width: 1080, height: 560, focus: { x: 0.5, y: 0.35 } },
   journal: { width: 112, height: 112, focus: { x: 0.5, y: 0.35 } },
   album: { width: 1080, height: 1350, focus: CENTER_FOCUS },
@@ -123,7 +144,8 @@ export const THEME_IMAGE_BOXES: Partial<Record<KeepsakeStyleId, Box & { focus: C
   strip: { width: 1200, height: 1800, focus: { x: 0.5, y: 0.35 } },
   spotlight: { width: 1200, height: 264, focus: { x: 0.5, y: 0.45 } },
   prints: { width: 1200, height: 1800, focus: CENTER_FOCUS },
-};
+  ...Object.assign({}, ...OCCASION_GEOMETRY.map((g) => g.themeBoxes)),
+} as Partial<Record<KeepsakeStyleId, Box & { focus: CropFocus }>>;
 
 // ------------------------------------------------------------------------------ text sizing
 

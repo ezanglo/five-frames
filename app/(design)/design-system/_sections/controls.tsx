@@ -1,5 +1,6 @@
 import { ACCENTS } from "@/lib/theme/accents";
 import { LOOK_DEFINITIONS } from "@/lib/looks/registry";
+import { OCCASIONS } from "@/lib/looks/occasions";
 import { accentForLook, viewHref, type DesignView } from "@/lib/design-system/catalog";
 import { ChoiceLink } from "./shared";
 
@@ -13,6 +14,13 @@ export function Controls({ view }: { view: DesignView }) {
   return (
     <div className="sticky top-0 z-20 border-b border-line bg-surface/95 backdrop-blur">
       <div className="mx-auto flex max-w-[1400px] flex-col gap-2 px-5 py-3 lg:px-10">
+        <Row label="Occasion">
+          {OCCASIONS.map((o) => (
+            <ChoiceLink key={o.key} href={viewHref(view, { occasion: o.key }, "keepsakes")} active={o.key === view.occasion}>
+              {o.label}
+            </ChoiceLink>
+          ))}
+        </Row>
         <Row label="Look">
           {LOOK_DEFINITIONS.map((look) => (
             <ChoiceLink key={look.id} href={here({ look })} active={view.mode === "one" && look.id === view.look.id}>
@@ -49,7 +57,7 @@ export function Controls({ view }: { view: DesignView }) {
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="flex items-center gap-2">
-      <span className="w-14 shrink-0 text-micro font-bold tracking-[0.06em] text-ink-muted uppercase">{label}</span>
+      <span className="w-20 shrink-0 text-micro font-bold tracking-[0.06em] text-ink-muted uppercase">{label}</span>
       <div className="flex min-w-0 flex-1 gap-1.5 overflow-x-auto pb-1">{children}</div>
     </div>
   );

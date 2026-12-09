@@ -53,3 +53,91 @@ describe("keepsake style registry", () => {
     }
   });
 });
+
+// ------------------------------------------------------------------------- D33: occasion designs
+
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { OCCASION_KEYS } from "@/lib/looks/occasions";
+import { LOOK_DEFINITIONS, PLANNED_LOOKS } from "@/lib/looks/registry";
+import { ALL_FULL_SET_STYLES, ALL_SINGLE_STYLES, OCCASION_STYLES, isStyleAllowed, stylesForPlan } from "./styles";
+
+const LOOK_NAMES = new Set(
+  [...LOOK_DEFINITIONS.map((l) => l.label), ...Object.values(PLANNED_LOOKS).flat()].map((n) => n.toLowerCase()),
+);
+
+describe("occasion keepsake styles (D33)", () => {
+  it("every occasion has five per family, Print and Signature first", () => {
+    for (const occasion of OCCASION_KEYS) {
+      const { single, fullSet } = OCCASION_STYLES[occasion];
+      expect(single, occasion).toHaveLength(5);
+      expect(fullSet, occasion).toHaveLength(5);
+      expect(single[0].id).toBe("print");
+      expect(fullSet[0].id).toBe("signature");
+      expect(single.every((s) => s.family === "single")).toBe(true);
+      expect(fullSet.every((s) => s.family === "fullSet")).toBe(true);
+    }
+  });
+
+  it("Other keeps the original ten, and the original ids stay Other's", () => {
+    expect(OCCASION_STYLES.other.single).toBe(SINGLE_STYLES);
+    expect(OCCASION_STYLES.other.fullSet).toBe(FULL_SET_STYLES);
+    for (const occasion of OCCASION_KEYS.filter((o) => o !== "other")) {
+      for (const s of [...OCCASION_STYLES[occasion].single.slice(1), ...OCCASION_STYLES[occasion].fullSet.slice(1)]) {
+        expect(s.id.startsWith(`${occasion}.`), s.id).toBe(true);
+      }
+    }
+  });
+
+  it("ids are unique across every occasion and family (Print and Signature listed once)", () => {
+    const ids = [...ALL_SINGLE_STYLES, ...ALL_FULL_SET_STYLES].map((s) => s.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(ids).toHaveLength(10 + 7 * 8);
+  });
+
+  it("names are objects: never a look's name, never a frame, and distinct within an occasion", () => {
+    for (const occasion of OCCASION_KEYS) {
+      const { single, fullSet } = OCCASION_STYLES[occasion];
+      const labels = [...single, ...fullSet].map((s) => s.label);
+      expect(new Set(labels).size, occasion).toBe(10);
+      for (const s of [...single, ...fullSet]) {
+        expect(LOOK_NAMES.has(s.label.toLowerCase()), `${s.label} is a look name`).toBe(false);
+        expect(`${s.label} ${s.line}`).not.toMatch(/\bframes?\b/i);
+      }
+    }
+  });
+
+  it("copy never ties the styles to the five photos or merges the families", () => {
+    for (const s of [...ALL_SINGLE_STYLES, ...ALL_FULL_SET_STYLES]) {
+      expect(s.line).not.toMatch(/\b(ten|10)\b|styles?/i);
+    }
+  });
+
+  it("a Free event gets only Print and Signature in every occasion; paid gets the occasion's five", () => {
+    const free = { printSignage: false, allKeepsakeStyles: false, tableNumberCards: false, allLooks: false };
+    const paid = { printSignage: true, allKeepsakeStyles: true, tableNumberCards: true, allLooks: true };
+    for (const occasion of OCCASION_KEYS) {
+      expect(stylesForPlan("single", free, occasion).map((s) => s.id)).toEqual(["print"]);
+      expect(stylesForPlan("fullSet", free, occasion).map((s) => s.id)).toEqual(["signature"]);
+      expect(stylesForPlan("single", paid, occasion)).toEqual(OCCASION_STYLES[occasion].single);
+      expect(stylesForPlan("fullSet", paid, occasion)).toEqual(OCCASION_STYLES[occasion].fullSet);
+    }
+  });
+
+  it("refuses a style from another occasion, even on a paid plan (route gate)", () => {
+    const paid = { printSignage: true, allKeepsakeStyles: true, tableNumberCards: true, allLooks: true };
+    for (const occasion of OCCASION_KEYS) {
+      const own = new Set([...OCCASION_STYLES[occasion].single, ...OCCASION_STYLES[occasion].fullSet].map((s) => s.id));
+      for (const s of [...ALL_SINGLE_STYLES, ...ALL_FULL_SET_STYLES]) {
+        expect(isStyleAllowed(s.id, paid, occasion), `${s.id} for ${occasion}`).toBe(own.has(s.id));
+      }
+    }
+    expect(isStyleAllowed("wedding.arch", paid, "debut")).toBe(false);
+    expect(isStyleAllowed("booth", paid, "wedding")).toBe(false);
+  });
+
+  it("the guest picker lists the event occasion's styles (via the context's occasion)", () => {
+    const picker = readFileSync(path.resolve(import.meta.dirname, "../../components/ff/keepsakes/keepsake-picker.tsx"), "utf8");
+    expect(picker).toContain("stylesForPlan(family, features, context.theme.occasion)");
+  });
+});

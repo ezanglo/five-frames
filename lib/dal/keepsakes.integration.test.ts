@@ -7,7 +7,7 @@ import { createGuestSession } from "@/lib/dal/guest-sessions";
 import { commitCapture, moderateCapture, reserveCapture } from "@/lib/dal/captures";
 import { generateLinkToken } from "@/lib/auth/link-tokens";
 import { makeSingleKeepsake } from "@/lib/dal/keepsakes";
-import { PRESELECTED_SINGLE_STYLE, SINGLE_STYLES } from "@/lib/keepsakes/styles";
+import { OCCASION_STYLES, PRESELECTED_SINGLE_STYLE, SINGLE_STYLES } from "@/lib/keepsakes/styles";
 import type { CaptureRow, EventRow } from "@/lib/db/types";
 
 /**
@@ -176,6 +176,29 @@ describe("Single-photo keepsakes (real Postgres + Storage)", () => {
       expect(outcome.kind).toBe(id === PRESELECTED_SINGLE_STYLE ? "ok" : "not_found");
     }
   }, 60_000);
+
+  it("D33: a wedding event makes its own styles and refuses another occasion's and Other's (paid plan)", async () => {
+    const event = await openEvent({ occasion: "wedding" });
+    const session = await guest(event.id);
+    const capture = await commit(event.id, session);
+    for (const { id } of OCCASION_STYLES.wedding.single) {
+      const outcome = await makeSingleKeepsake(event.event_token!, session, capture.id, id);
+      expect(outcome.kind, id).toBe("ok");
+      if (outcome.kind === "ok") expect(outcome.filename.endsWith(`-${id.replace(".", "-")}.jpg`), outcome.filename).toBe(true);
+    }
+    for (const id of ["debut.cover", "party.flyer", "booth", "wedding.album", "wedding.nope"]) {
+      expect((await makeSingleKeepsake(event.event_token!, session, capture.id, id)).kind, id).toBe("not_found");
+    }
+  }, 120_000);
+
+  it("D33: a Free wedding event makes only Print", async () => {
+    const event = await openEvent({ occasion: "wedding", plan: "free" });
+    const session = await guest(event.id);
+    const capture = await commit(event.id, session);
+    for (const { id } of OCCASION_STYLES.wedding.single) {
+      expect((await makeSingleKeepsake(event.event_token!, session, capture.id, id)).kind, id).toBe(id === "print" ? "ok" : "not_found");
+    }
+  }, 120_000);
 
   it("refuses hidden and deleted captures, and allows again after unhide", async () => {
     const event = await openEvent();

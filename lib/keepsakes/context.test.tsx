@@ -68,7 +68,8 @@ describe("keepsake context (closed render input)", () => {
   it("has exactly the allowed keys", () => {
     expect(Object.keys(context).sort()).toEqual(["event", "theme"]);
     expect(Object.keys(context.event).sort()).toEqual(["date", "hashtag", "name"]);
-    expect(Object.keys(context.theme).sort()).toEqual(["accent", "image", "look"]);
+    expect(Object.keys(context.theme).sort()).toEqual(["accent", "image", "look", "occasion"]);
+    expect(context.theme.occasion).toBe("other");
     // The look is a registry definition (D31), not event data: Original for a look-less row.
     expect(context.theme.look.id).toBe("original");
     expect(Object.keys(context.theme.image!)).toEqual(["src"]);

@@ -15,5 +15,6 @@ export function keepsakeFilename(eventName: string, style: KeepsakeStyleId): str
     .replace(/^-+|-+$/g, "")
     .slice(0, 40)
     .replace(/-+$/g, "");
-  return `fiveframes-${slug || "event"}-${style}.jpg`;
+  // An occasion style's id (`wedding.arch`) becomes `wedding-arch`: one extension per file name.
+  return `fiveframes-${slug || "event"}-${style.replace(/\./g, "-")}.jpg`;
 }

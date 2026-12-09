@@ -43,7 +43,7 @@ export function DetailsStepForm({
             value={occasion}
             onChange={setOccasion}
             legend="What’s the occasion? (optional)"
-            hint="We’ll show the looks that suit it first. You can change it later."
+            hint="Sets the keepsake and sign designs for your kind of event. You can change it later."
           />
           <InfoCard
             icon={<Camera />}

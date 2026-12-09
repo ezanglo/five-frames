@@ -379,9 +379,14 @@ function KeepsakesPanel({
   const idBase = useId();
   const [family, setFamily] = useState<KeepsakeFamily>("single");
   const [orientation, setOrientation] = useState<"portrait" | "landscape">("portrait");
-  const [singleStyle, setSingleStyle] = useState<SingleStyleId>(PRESELECTED_SINGLE_STYLE);
-  const [fullSetStyle, setFullSetStyle] = useState<FullSetStyleId>(PRESELECTED_FULL_SET_STYLE);
-  const styles = stylesForPlan(family, features);
+  const [pickedSingle, setSingleStyle] = useState<SingleStyleId>(PRESELECTED_SINGLE_STYLE);
+  const [pickedFullSet, setFullSetStyle] = useState<FullSetStyleId>(PRESELECTED_FULL_SET_STYLE);
+  // The occasion decides the styles (D33). A pick from another occasion falls back to Print or
+  // Signature at once, so the preview switches as soon as the host changes the occasion.
+  const occasion = context.theme.occasion;
+  const singleStyle = stylesForPlan("single", features, occasion).some((s) => s.id === pickedSingle) ? pickedSingle : PRESELECTED_SINGLE_STYLE;
+  const fullSetStyle = stylesForPlan("fullSet", features, occasion).some((s) => s.id === pickedFullSet) ? pickedFullSet : PRESELECTED_FULL_SET_STYLE;
+  const styles = stylesForPlan(family, features, occasion);
   const selected: KeepsakeStyleId = family === "single" ? singleStyle : fullSetStyle;
   const select = (id: KeepsakeStyleId) =>
     family === "single" ? setSingleStyle(id as SingleStyleId) : setFullSetStyle(id as FullSetStyleId);

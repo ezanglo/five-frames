@@ -21,6 +21,7 @@ import { escapeXml } from "./svg";
 import { formatJoinCode, JOIN_CODE_PLACEHOLDER } from "@/lib/join-code/code";
 import { ornamentElements } from "@/lib/looks/ornaments";
 import type { LookDefinition } from "@/lib/looks/schema";
+import type { OccasionKey } from "@/lib/looks/occasions";
 
 export { SIGNAGE_FORMATS, isSignageFormat, type SignageFormat } from "./signage-formats";
 
@@ -86,6 +87,8 @@ export type SignageInput = {
   tableNumber?: number;
   /** The event's look (D31), already gated by plan (`effectiveLook`). Absent = Original. */
   look?: LookDefinition;
+  /** The event's occasion (D33): the sign's form. Absent or Other = the original signs. */
+  occasion?: OccasionKey;
 };
 
 export type SignageRenderOptions = {
@@ -117,6 +120,7 @@ export async function renderEventSignage(
       code,
       tableNumber: input.tableNumber,
       ...(input.look && input.look.id !== "original" ? { look: input.look } : {}),
+      ...(input.occasion && input.occasion !== "other" ? { occasion: input.occasion } : {}),
       join:
         input.qr.kind === "live" && input.qr.joinCode
           ? { address: input.joinAddress, code: formatJoinCode(input.qr.joinCode), placeholder: false }
@@ -260,6 +264,29 @@ function fieldMarkup(layout: SignageLayout, image: string | null): string {
   );
 }
 
+/**
+ * The field and its ornament, clipped to the occasion's outline (D33). Without an occasion shape
+ * the markup is exactly the original's.
+ */
+function shapedField(layout: SignageLayout, markup: string): string[] {
+  if (!markup) return [];
+  if (!layout.shape) return [markup];
+  return [
+    `<defs><clipPath id="ff-shape"><path d="${layout.shape.d}" clip-rule="evenodd"/></clipPath></defs>`,
+    `<g clip-path="url(#ff-shape)">${markup}</g>`,
+  ];
+}
+
+/** The QR card's occasion border (D33), in its outer margin only. */
+function frameMarkup(layout: SignageLayout): string[] {
+  const frame = layout.frame;
+  if (!frame) return [];
+  return [
+    ...(frame.strokeD ? [`<path d="${frame.strokeD}" fill="none" stroke="${frame.color}" stroke-width="${frame.stroke}" stroke-linejoin="round" stroke-linecap="round"/>`] : []),
+    ...(frame.fillD ? [`<path d="${frame.fillD}" fill="${frame.color}"/>`] : []),
+  ];
+}
+
 function bracketsMarkup(layout: SignageLayout): string {
   const { corners, arm, stroke, color } = layout.brackets;
   return corners
@@ -283,8 +310,8 @@ function writeSvg(layout: SignageLayout, eventName: string, image: string | null
     `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img">`,
     `<title>${escapeXml(title)}</title>`,
     rect({ x: 0, y: 0, width, height }, WHITE),
-    fieldMarkup(layout, image),
-    ...(ornament ? [ornament] : []),
+    ...shapedField(layout, fieldMarkup(layout, image) + ornament),
+    ...frameMarkup(layout),
     `<g transform="translate(${n(lockup.x)} ${n(lockup.y)}) scale(${n(scale * 1e6) / 1e6})">${lockupMarkup(tone)}</g>`,
     ...layout.texts
       .filter((t) => t.role !== "previewLabel" && t.role !== "previewNote")

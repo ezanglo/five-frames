@@ -1,7 +1,8 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { FULL_SET_STYLES, SINGLE_STYLES } from "@/lib/keepsakes/styles";
+import { ALL_FULL_SET_STYLES, ALL_SINGLE_STYLES, OCCASION_STYLES } from "@/lib/keepsakes/styles";
+import { OCCASIONS } from "@/lib/looks/occasions";
 import { LOOK_FONT_KEYS } from "@/lib/looks/fonts";
 import { LOOK_DEFINITIONS } from "@/lib/looks/registry";
 import { SIGNAGE_FORMATS } from "@/lib/media/signage-formats";
@@ -57,7 +58,7 @@ describe("catalog", () => {
 
   it("enumerates every look, keepsake style, signage format, accent and look font", () => {
     expect(catalog.looks.map((l) => l.id)).toEqual(LOOK_DEFINITIONS.map((l) => l.id));
-    expect(catalog.keepsakeStyles.map((s) => s.id)).toEqual([...SINGLE_STYLES, ...FULL_SET_STYLES].map((s) => s.id));
+    expect(catalog.keepsakeStyles.map((s) => s.id)).toEqual([...ALL_SINGLE_STYLES, ...ALL_FULL_SET_STYLES].map((s) => s.id));
     expect(catalog.signageFormats.map((f) => f.id)).toEqual([...SIGNAGE_FORMATS]);
     expect(catalog.accents.map((a) => a.key)).toEqual(ACCENTS.map((a) => a.key));
     expect(catalog.fonts.map((f) => f.key)).toEqual(LOOK_FONT_KEYS);
@@ -84,6 +85,26 @@ describe("catalog", () => {
       mode: "all",
       format: "poster",
     });
+  });
+
+  it("reaches every occasion's ten styles and five formats from the URL (D33)", () => {
+    expect(catalog.occasions.map((o) => o.key)).toEqual(OCCASIONS.map((o) => o.key));
+    for (const { key } of OCCASIONS) {
+      const { single, fullSet } = OCCASION_STYLES[key];
+      expect(single).toHaveLength(5);
+      expect(fullSet).toHaveLength(5);
+      for (const style of [...single, ...fullSet]) {
+        const view = readDesignView({ occasion: key, style: `${style.family}:${style.id}` });
+        expect(view.occasion).toBe(key);
+        expect(view.style).toMatchObject({ family: style.family, id: style.id });
+      }
+      for (const format of SIGNAGE_FORMATS) expect(readDesignView({ occasion: key, format }).format).toBe(format);
+    }
+    // A style from another occasion falls back to the occasion's first; an unknown occasion to Other.
+    expect(readDesignView({ occasion: "wedding", style: "single:debut.cover" }).style.id).toBe("print");
+    expect(readDesignView({ occasion: "nope" }).occasion).toBe("other");
+    const wedding = readDesignView({ occasion: "wedding", style: "single:wedding.arch" });
+    expect(viewHref(wedding, { occasion: "debut" }, "x")).toContain("style=single%3Aprint");
   });
 
   it("uses sample assets that exist and match their stated size", async () => {

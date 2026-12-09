@@ -7,7 +7,7 @@ import { canEditEventTheme } from "@/lib/events/lifecycle";
 import { TABLE_NUMBER_PREVIEW, isSignageFormatAllowed, parseTableCount } from "@/lib/media/signage-formats";
 import { renderTableNumberZip } from "@/lib/media/table-numbers";
 import { eventPlanFeatures } from "@/lib/plans/registry";
-import { isOccasionKey } from "@/lib/looks/occasions";
+import { isOccasionKey, occasionOf } from "@/lib/looks/occasions";
 import { effectiveLook, isLookId } from "@/lib/looks/registry";
 import {
   PREVIEW_QR,
@@ -156,6 +156,8 @@ function presentation(event: EventRow, overrides: SignagePreviewOverrides, origi
     joinAddress: joinPageAddress(origin),
     // Resolved and plan-gated here, where the bytes are made (D31, criterion 104).
     look: effectiveLook({ occasion, look, plan: event.plan }),
+    // The occasion sets the sign's form (D33); an unknown stored value reads as Other.
+    occasion: occasionOf(occasion),
   };
 }
 

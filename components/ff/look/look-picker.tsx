@@ -21,7 +21,7 @@ import { previewSrc, type SignageLook } from "./signage-preview";
 
 /**
  * Occasion and look (product.md §10.1 "Occasion and look"; design-direction.md → "Occasions and
- * looks"). The occasion chips only reorder the looks. The occasion's looks come first as cards,
+ * looks"). The occasion sets the keepsake and sign designs (D33) and orders the looks: the occasion's looks come first as cards,
  * its default marked "Recommended"; "See all looks" opens the rest, grouped by occasion. Free
  * lists only each occasion's default, with no locked or teaser cards (criterion 104; the server
  * refuses the rest anyway). Until the host picks a card, the event follows its occasion's
@@ -213,12 +213,12 @@ export function LookPicker({
       <OccasionChips
         value={occasion}
         onChange={onOccasionChange}
-        hint="Shows the looks that suit your event first. It changes nothing else."
+        hint="Sets the keepsake and sign designs for your kind of event."
       />
       <fieldset className="flex flex-col gap-3">
         <legend className="mb-1 text-label font-semibold text-ink">Look</legend>
         <p className="-mt-1 text-caption font-medium text-ink-muted">
-          Dresses your keepsakes and signage. Guests still choose the keepsake style.
+          Sets the style: type, colour and finish.
         </p>
         <input type="hidden" name="look" value={look ?? ""} />
         <div className="flex flex-col gap-2">{first.map(card)}</div>

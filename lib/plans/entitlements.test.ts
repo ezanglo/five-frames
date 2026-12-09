@@ -52,19 +52,19 @@ describe("plan entitlements", () => {
   });
 
   it("gives a Free event only each family's preselected keepsake style (criterion 84)", () => {
-    expect(stylesForPlan("single", free).map((s) => s.id)).toEqual([PRESELECTED_SINGLE_STYLE]);
-    expect(stylesForPlan("fullSet", free).map((s) => s.id)).toEqual([PRESELECTED_FULL_SET_STYLE]);
+    expect(stylesForPlan("single", free, "other").map((s) => s.id)).toEqual([PRESELECTED_SINGLE_STYLE]);
+    expect(stylesForPlan("fullSet", free, "other").map((s) => s.id)).toEqual([PRESELECTED_FULL_SET_STYLE]);
     for (const style of [...SINGLE_STYLES, ...FULL_SET_STYLES]) {
       const preselected = style.id === PRESELECTED_SINGLE_STYLE || style.id === PRESELECTED_FULL_SET_STYLE;
-      expect(isStyleAllowed(style.id, free)).toBe(preselected);
+      expect(isStyleAllowed(style.id, free, "other")).toBe(preselected);
     }
   });
 
   it("gives paid events all five styles in each family, never one list of ten", () => {
-    expect(stylesForPlan("single", paid)).toEqual(SINGLE_STYLES);
-    expect(stylesForPlan("fullSet", paid)).toEqual(FULL_SET_STYLES);
+    expect(stylesForPlan("single", paid, "other")).toEqual(SINGLE_STYLES);
+    expect(stylesForPlan("fullSet", paid, "other")).toEqual(FULL_SET_STYLES);
     for (const style of [...SINGLE_STYLES, ...FULL_SET_STYLES]) {
-      expect(isStyleAllowed(style.id, paid)).toBe(true);
+      expect(isStyleAllowed(style.id, paid, "other")).toBe(true);
     }
   });
 });

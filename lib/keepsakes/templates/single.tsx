@@ -6,6 +6,7 @@ import { accentFaceType, displayName, lookLayers, nameType } from "./look";
 import { Img, ON_TINT, WHITE, withAlpha } from "./parts";
 import { bodyFont, clamp, ellipsis, type KeepsakeTarget } from "./target";
 import type { OrnamentTone } from "@/lib/looks/ornaments";
+import { OCCASION_SINGLE_TEMPLATES } from "../occasions/templates";
 
 /**
  * The five Single-photo keepsake styles (docs/design-direction.md → "The five keepsake styles",
@@ -41,6 +42,11 @@ export function SingleKeepsake({ input, target }: Props) {
       return <Journal input={input} target={target} />;
     case "album":
       return <Album input={input} target={target} />;
+    default: {
+      // An occasion's own style (D33).
+      const Occasion = OCCASION_SINGLE_TEMPLATES[input.style];
+      return Occasion ? <Occasion input={input} target={target} /> : null;
+    }
   }
 }
 

@@ -1,4 +1,5 @@
-import { KEEPSAKE_STYLES, viewHref, type DesignView } from "@/lib/design-system/catalog";
+import { KEEPSAKE_STYLES, occasionStyleEntries, viewHref, type DesignView } from "@/lib/design-system/catalog";
+import { OCCASION_LABELS } from "@/lib/looks/occasions";
 import { LOOK_DEFINITIONS } from "@/lib/looks/registry";
 import { KeepsakeGrid, type KeepsakeCell } from "./keepsake-grid";
 import { ChoiceLink, Section, SubHeading } from "./shared";
@@ -7,8 +8,9 @@ export function KeepsakesSection({ view }: { view: DesignView }) {
   const styleKey = (s: (typeof KEEPSAKE_STYLES)[number]) => `${s.family}:${s.id}`;
   const cells: KeepsakeCell[] =
     view.mode === "one"
-      ? KEEPSAKE_STYLES.map((s) => ({ lookId: view.look.id, style: styleKey(s) }))
-      : LOOK_DEFINITIONS.map((l) => ({ lookId: l.id, style: styleKey(view.style) }));
+      ? occasionStyleEntries(view.occasion).map((s) => ({ lookId: view.look.id, style: styleKey(s), occasion: view.occasion }))
+      : LOOK_DEFINITIONS.map((l) => ({ lookId: l.id, style: styleKey(view.style), occasion: view.occasion }));
+  const occasion = OCCASION_LABELS[view.occasion];
 
   return (
     <Section
@@ -16,19 +18,24 @@ export function KeepsakesSection({ view }: { view: DesignView }) {
       intro={
         <p>
           The DOM previews of the export templates in <code className="font-mono text-label">lib/keepsakes/templates/</code>,
-          with sample photos. The exported JPEG is drawn from the same component; after a template change, check
-          that the export matches. Guests pick only the style. The look, accent, hashtag and theme image come from
-          the host.
+          with sample photos. The occasion decides which styles exist (D33; each occasion’s own designs live in{" "}
+          <code className="font-mono text-label">lib/keepsakes/occasions/</code>); the look dresses them. The exported
+          JPEG is drawn from the same component; after a template change, check that the export matches. Guests pick
+          only the style. The look, accent, hashtag and theme image come from the host.
         </p>
       }
     >
       {view.mode === "one" ? (
-        <SubHeading>{view.look.label}: all ten styles</SubHeading>
+        <SubHeading>
+          {occasion} in {view.look.label}: five Single-photo styles, then five Full Set styles
+        </SubHeading>
       ) : (
         <div className="flex flex-col gap-3">
-          <SubHeading>{view.style.label} in every look</SubHeading>
+          <SubHeading>
+            {occasion} · {view.style.label} in every look
+          </SubHeading>
           <div className="flex flex-wrap gap-1.5">
-            {KEEPSAKE_STYLES.map((s) => (
+            {occasionStyleEntries(view.occasion).map((s) => (
               <ChoiceLink key={styleKey(s)} href={viewHref(view, { style: s }, "keepsakes")} active={styleKey(s) === styleKey(view.style)}>
                 {s.label}
                 <span className="text-[11px] opacity-70">{s.family === "single" ? "Single" : "Full Set"}</span>

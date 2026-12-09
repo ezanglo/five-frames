@@ -12,6 +12,7 @@ import {
 } from "../geometry";
 import { Lockup, ON_LIGHT, oneColour, Wordmark } from "./brand";
 import type { OrnamentTone } from "@/lib/looks/ornaments";
+import { OCCASION_FULL_SET_TEMPLATES } from "../occasions/templates";
 import { displayName, lookLayers, nameType } from "./look";
 import { Img, ShadowedBox, SLOT_FILL, WHITE, withAlpha, type ShadowSpec } from "./parts";
 import { bodyFont, clamp, ellipsis, type KeepsakeTarget } from "./target";
@@ -51,7 +52,7 @@ export type FullSetShadowSprites = Partial<Record<keyof typeof FULL_SET_SHADOWS,
 
 type Props = { input: FullSetKeepsakeInput; target: KeepsakeTarget; shadows?: FullSetShadowSprites };
 
-const NAME_STEPS: Record<FullSetKeepsakeInput["style"], NameSteps> = {
+const NAME_STEPS: Record<string, NameSteps> = {
   signature: [80, 66, 56, 48],
   strip: [104, 88, 74, 60],
   grid: [72, 60, 50, 42],
@@ -71,6 +72,11 @@ export function FullSetKeepsake({ input, target, shadows }: Props) {
       return <Spotlight input={input} target={target} />;
     case "prints":
       return <Prints input={input} target={target} shadows={shadows} />;
+    default: {
+      // An occasion's own style (D33).
+      const Occasion = OCCASION_FULL_SET_TEMPLATES[input.style];
+      return Occasion ? <Occasion input={input} target={target} /> : null;
+    }
   }
 }
 

@@ -1,3 +1,4 @@
+import { occasionOf, type OccasionKey } from "@/lib/looks/occasions";
 import { effectiveLook } from "@/lib/looks/registry";
 import type { LookDefinition } from "@/lib/looks/schema";
 import type { PlanId } from "@/lib/plans/registry";
@@ -36,9 +37,10 @@ export type KeepsakeContext = {
   event: { name: string; date: KeepsakeDate | null; hashtag: string | null };
   /**
    * `look` is a registry definition (D31): closed tokens from bundled files, never host input. It
-   * dresses the composition; it never reaches a photo.
+   * dresses the composition; it never reaches a photo. `occasion` (D33) decides which styles
+   * the picker lists; it is a registry key, never host text.
    */
-  theme: { accent: AccentRoles; image: KeepsakeImageRef | null; look: LookDefinition };
+  theme: { accent: AccentRoles; image: KeepsakeImageRef | null; look: LookDefinition; occasion: OccasionKey };
 };
 
 /** The one guest photo of a Single-photo keepsake, with its true (upright) dimensions. */
@@ -126,6 +128,7 @@ export function buildKeepsakeContext(
       accent: deriveAccentRoles(event.accent_color),
       image: themeImage ? { src: themeImage.src } : null,
       look: effectiveLook({ occasion: event.occasion, look: event.look, plan: event.plan }),
+      occasion: occasionOf(event.occasion),
     },
   };
 }

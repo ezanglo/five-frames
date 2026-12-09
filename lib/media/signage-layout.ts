@@ -4,6 +4,8 @@ import type { LookDefinition, OrnamentId } from "@/lib/looks/schema";
 import { lockupWidth } from "@/lib/brand/logo";
 import type { SignageFormat } from "./signage-formats";
 import type { TextMeasurer, TextStyle } from "./signage-fonts";
+import type { OccasionKey } from "@/lib/looks/occasions";
+import { fieldShape, qrFrame, signDesignFor, type BoundaryEdge, type FieldShape, type QrFrame } from "./signage-occasions";
 
 /**
  * Signage geometry (docs/design-direction.md → "Signage"; board section 09). Pure: it turns the
@@ -71,6 +73,12 @@ export type SignageContent = {
    * the theme image. It never reaches the white scan side, the plate or the fixed copy.
    */
   look?: LookDefinition;
+  /**
+   * The event's occasion (D33): it sets the sign's form — the field's outline, the name and
+   * lockup alignment, the QR card's border (`signage-occasions.ts`). Absent or Other = the
+   * original signs.
+   */
+  occasion?: OccasionKey;
 };
 
 export type TextRole =
@@ -132,6 +140,10 @@ export type SignageLayout = {
   texts: PlacedText[];
   /** Where content (everything but the field, image and band) must stay: trim/overscan safety. */
   safe: Rect;
+  /** The occasion's field outline (D33): clips the field, image, glow and ornament. */
+  shape: (FieldShape & { edge: BoundaryEdge }) | null;
+  /** The occasion's QR-card border (D33), only in the card's outer margin. */
+  frame: (QrFrame & { color: string }) | null;
 };
 
 export type LayoutTools = { measure: TextMeasurer };
@@ -513,14 +525,44 @@ function fieldOrnament(content: SignageContent, box: Rect, band: number): Signag
   return id === "none" ? null : { id, box, band };
 }
 
-function field(width: number, height: number, content: SignageContent, scrim: readonly [number, number, number], band: number) {
+function field(width: number, height: number, content: SignageContent, scrim: readonly [number, number, number], band: number, edge: BoundaryEdge) {
   const rect = { x: 0, y: 0, width, height };
   return {
+    shape: occasionShape(content, rect, edge),
     field: { ...rect, scrim: washed(scrim, content), night: content.look?.palette.night ?? NIGHT },
     image: content.hasImage ? rect : null,
     glow: content.hasImage ? null : { color: content.accent.base },
     ornament: fieldOrnament(content, rect, band),
   };
+}
+
+function occasionShape(content: SignageContent, rect: Rect, edge: BoundaryEdge): SignageLayout["shape"] {
+  const design = signDesignFor(content.occasion);
+  return design ? { ...fieldShape(design.field, rect, edge), edge } : null;
+}
+
+/** Whether the occasion centres the field's name, meta and lockup. */
+function centred(content: SignageContent): boolean {
+  return signDesignFor(content.occasion)?.align === "middle";
+}
+
+/**
+ * Re-anchors start-aligned field lines on the field's centre: each name line on its own, and the
+ * date and hashtag of one meta line as a group.
+ */
+function centreLines(texts: PlacedText[], cx: number): PlacedText[] {
+  const groups = new Map<number, PlacedText[]>();
+  for (const t of texts) {
+    const key = t.role === "name" ? t.baseline + 0.5 : t.baseline;
+    groups.set(key, [...(groups.get(key) ?? []), t]);
+  }
+  return texts.map((t) => {
+    const group = groups.get(t.role === "name" ? t.baseline + 0.5 : t.baseline)!;
+    const left = Math.min(...group.map((g) => g.box.x));
+    const right = Math.max(...group.map((g) => g.box.x + g.box.width));
+    const dx = cx - (left + right) / 2;
+    return { ...t, x: t.x + dx, box: { ...t.box, x: t.box.x + dx } };
+  });
 }
 
 // ------------------------------------------------------------------------------------ formats
@@ -582,6 +624,11 @@ function qrFormat(content: SignageContent, tools: LayoutTools): SignageLayout {
     texts,
     // Above the band, 32 in from the other edges.
     safe: { x: 32, y: 32, width: width - 64, height: 704 - 32 - 2 },
+    shape: null,
+    frame: (() => {
+      const design = signDesignFor(content.occasion);
+      return design ? { ...qrFrame(design.qrFrame, width, 704), color: content.accent.base } : null;
+    })(),
   };
 }
 
@@ -591,6 +638,7 @@ function tableCard(content: SignageContent, tools: LayoutTools): SignageLayout {
   const fieldWidth = 280;
   const scanCentre = fieldWidth + (width - fieldWidth) / 2;
   const lockup = { x: 28, y: 30, width: lockupWidth(16), height: 16, tone: "onDark" as const };
+  if (centred(content)) lockup.x = (fieldWidth - lockup.width) / 2;
   const { plate, code } = placePlate(scanCentre - plateSlot(212) / 2, 50, 212, content.code);
   // 11 units out with a 4-unit stroke keeps the design's ≥ 9-unit clear gap to the plate.
   const brackets = placeBrackets(plate, 11, 22, 4, content.accent.base);
@@ -605,8 +653,8 @@ function tableCard(content: SignageContent, tools: LayoutTools): SignageLayout {
     stacked: [430, 456],
     nameGap: 22,
   });
-  const texts = [...meta.texts];
-  texts.push(
+  const fieldTexts = [
+    ...meta.texts,
     ...fieldName(
       tools,
       content.name,
@@ -614,6 +662,9 @@ function tableCard(content: SignageContent, tools: LayoutTools): SignageLayout {
       meta.nameBaseline,
       lockup.y + lockup.height + 24,
     ),
+  ];
+  const texts = centred(content) ? centreLines(fieldTexts, fieldWidth / 2) : fieldTexts;
+  texts.push(
     ...scanCopy(tools, scanCentre, plate.y + plate.height + 50, { font: "body700", size: 20 }, { font: "body500", size: 14 }, 24),
     ...joinLine(tools, content.join, scanCentre, plate.y + plate.height + 100, [13, 12, 11], width - fieldWidth - 60),
   );
@@ -623,7 +674,8 @@ function tableCard(content: SignageContent, tools: LayoutTools): SignageLayout {
     format: "table-card",
     width,
     height,
-    ...field(fieldWidth, height, content, [0.15, 0.45, 0.9], 16),
+    ...field(fieldWidth, height, content, [0.15, 0.45, 0.9], 16, "right"),
+    frame: null,
     lockup,
     plate,
     code,
@@ -640,6 +692,7 @@ function poster(content: SignageContent, tools: LayoutTools): SignageLayout {
   const height = 1800;
   const fieldHeight = 780;
   const lockup = { x: 80, y: 76, width: lockupWidth(40), height: 40, tone: "onDark" as const };
+  if (centred(content)) lockup.x = (width - lockup.width) / 2;
   const { plate, code } = placePlate((width - plateSlot(500)) / 2, 856, 500, content.code);
   const brackets = placeBrackets(plate, 20, 60, 9, content.accent.base);
 
@@ -653,7 +706,7 @@ function poster(content: SignageContent, tools: LayoutTools): SignageLayout {
     stacked: [650, 696],
     nameGap: 64,
   });
-  const texts = [
+  const posterField = [
     ...meta.texts,
     ...fieldName(
       tools,
@@ -662,6 +715,9 @@ function poster(content: SignageContent, tools: LayoutTools): SignageLayout {
       meta.nameBaseline,
       lockup.y + lockup.height + 40,
     ),
+  ];
+  const texts = [
+    ...(centred(content) ? centreLines(posterField, width / 2) : posterField),
     ...scanCopy(
       tools,
       width / 2,
@@ -678,7 +734,8 @@ function poster(content: SignageContent, tools: LayoutTools): SignageLayout {
     format: "poster",
     width,
     height,
-    ...field(width, fieldHeight, content, [0.25, 0.4, 0.92], 40),
+    ...field(width, fieldHeight, content, [0.25, 0.4, 0.92], 40, "bottom"),
+    frame: null,
     lockup,
     plate,
     code,
@@ -698,6 +755,7 @@ function digital(content: SignageContent, tools: LayoutTools): SignageLayout {
   // and the instruction all stay inside the 5% title-safe inset.
   const scanCentre = 1464;
   const lockup = { x: 96, y: 84, width: lockupWidth(40), height: 40, tone: "onDark" as const };
+  if (centred(content)) lockup.x = (fieldWidth - lockup.width) / 2;
   const { plate, code } = placePlate(scanCentre - plateSlot(520) / 2, 120, 520, content.code);
   const brackets = placeBrackets(plate, 18, 54, 8, content.accent.base);
 
@@ -711,7 +769,7 @@ function digital(content: SignageContent, tools: LayoutTools): SignageLayout {
     stacked: [884, 938],
     nameGap: 70,
   });
-  const texts = [
+  const digitalField = [
     ...meta.texts,
     ...fieldName(
       tools,
@@ -720,6 +778,9 @@ function digital(content: SignageContent, tools: LayoutTools): SignageLayout {
       meta.nameBaseline,
       lockup.y + lockup.height + 40,
     ),
+  ];
+  const texts = [
+    ...(centred(content) ? centreLines(digitalField, fieldWidth / 2) : digitalField),
     ...scanCopy(
       tools,
       scanCentre,
@@ -736,7 +797,8 @@ function digital(content: SignageContent, tools: LayoutTools): SignageLayout {
     format: "digital",
     width,
     height,
-    ...field(fieldWidth, height, content, [0.2, 0.4, 0.9], 48),
+    ...field(fieldWidth, height, content, [0.2, 0.4, 0.9], 48, "right"),
+    frame: null,
     lockup,
     plate,
     code,
@@ -766,6 +828,7 @@ function tableNumberCard(content: SignageContent, tools: LayoutTools): SignageLa
     throw new Error("table-number signage needs a table number from 1 to 100");
   }
   const lockup = { x: 28, y: 28, width: lockupWidth(16), height: 16, tone: "onDark" as const };
+  if (centred(content)) lockup.x = cx - lockup.width / 2;
   const { plate, code } = placePlate(cx - plateSlot(144) / 2, 392, 144, content.code);
   const brackets = placeBrackets(plate, 11, 20, 4, content.accent.base);
   const texts: PlacedText[] = [];
@@ -813,6 +876,8 @@ function tableNumberCard(content: SignageContent, tools: LayoutTools): SignageLa
     image: null,
     glow: { color: content.accent.base },
     ornament: fieldOrnament(content, { x: 0, y: 0, width, height: fieldHeight }, 18),
+    shape: occasionShape(content, { x: 0, y: 0, width, height: fieldHeight }, "bottom"),
+    frame: null,
     lockup,
     plate,
     code,

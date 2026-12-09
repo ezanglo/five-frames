@@ -1,10 +1,11 @@
 import { viewHref, type DesignView } from "@/lib/design-system/catalog";
 import { LOOK_DEFINITIONS } from "@/lib/looks/registry";
+import { OCCASION_LABELS } from "@/lib/looks/occasions";
 import { SIGNAGE_FORMAT_SPECS, signageFormatSpec, type SignageFormat } from "@/lib/media/signage-formats";
 import { ChoiceLink, Section, SubHeading } from "./shared";
 
 function signageSrc(view: DesignView, lookId: string, format: SignageFormat): string {
-  const query = new URLSearchParams();
+  const query = new URLSearchParams({ occasion: view.occasion });
   if (view.accent) query.set("accent", view.accent);
   if (!view.image) query.set("image", "0");
   if (view.guides) query.set("guides", "1");
@@ -43,7 +44,8 @@ export function SignageSection({ view }: { view: DesignView }) {
       intro={
         <p>
           The production signage renderer with sample content and the preview QR, which is a placeholder holding
-          no link. The QR plate is never themed. Turn on <b>Signage guides</b> to outline what the tests check: the
+          no link. The occasion sets the sign’s form (D33: the field’s outline, the alignment and the QR card’s
+          border); the look dresses it. The QR plate is never themed. Turn on <b>Signage guides</b> to outline what the tests check: the
           safe area (green), the plate (red) with the code inside it (blue, the gap is the quiet zone), and the
           ornament band (amber).
         </p>
@@ -51,7 +53,9 @@ export function SignageSection({ view }: { view: DesignView }) {
     >
       {view.mode === "one" ? (
         <>
-          <SubHeading>{view.look.label}: every format</SubHeading>
+          <SubHeading>
+            {OCCASION_LABELS[view.occasion]} in {view.look.label}: every format
+          </SubHeading>
           <div className="grid grid-cols-[repeat(auto-fill,minmax(240px,1fr))] gap-5">
             {SIGNAGE_FORMAT_SPECS.map((spec) => (
               <Sign
@@ -67,7 +71,9 @@ export function SignageSection({ view }: { view: DesignView }) {
       ) : (
         <>
           <div className="flex flex-col gap-3">
-            <SubHeading>{signageFormatSpec(view.format).label} in every look</SubHeading>
+            <SubHeading>
+              {OCCASION_LABELS[view.occasion]} · {signageFormatSpec(view.format).label} in every look
+            </SubHeading>
             <div className="flex flex-wrap gap-1.5">
               {SIGNAGE_FORMAT_SPECS.map((spec) => (
                 <ChoiceLink key={spec.id} href={viewHref(view, { format: spec.id }, "signage")} active={spec.id === view.format}>

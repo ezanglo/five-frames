@@ -4,6 +4,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { accentForLook, DESIGN_SAMPLE_EVENT, DESIGN_THEME_IMAGE_FILE } from "@/lib/design-system/catalog";
 import { designSystemEnabled } from "@/lib/design-system/enabled";
 import { isLookId, lookById } from "@/lib/looks/registry";
+import { occasionOf } from "@/lib/looks/occasions";
 import { joinPageAddress, PREVIEW_QR, renderEventSignage } from "@/lib/media/signage";
 import { isSignageFormat, TABLE_NUMBER_PREVIEW } from "@/lib/media/signage-formats";
 import type { SignageLayout } from "@/lib/media/signage-layout";
@@ -65,6 +66,7 @@ export async function GET(
       joinAddress: joinPageAddress(request.nextUrl.origin),
       tableNumber: TABLE_NUMBER_PREVIEW,
       look,
+      occasion: occasionOf(search.get("occasion")),
     },
     { imageMaxEdge: 1200 },
   );

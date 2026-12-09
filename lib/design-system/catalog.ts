@@ -1,6 +1,12 @@
-import { FULL_SET_STYLES, SINGLE_STYLES, type FullSetStyleId, type SingleStyleId } from "@/lib/keepsakes/styles";
+import {
+  ALL_FULL_SET_STYLES,
+  ALL_SINGLE_STYLES,
+  OCCASION_STYLES,
+  type FullSetStyleId,
+  type SingleStyleId,
+} from "@/lib/keepsakes/styles";
 import { LOOK_FONTS, LOOK_FONT_KEYS } from "@/lib/looks/fonts";
-import { OCCASIONS } from "@/lib/looks/occasions";
+import { DEFAULT_OCCASION, isOccasionKey, OCCASIONS, type OccasionKey } from "@/lib/looks/occasions";
 import { LOOK_DEFINITIONS, lookById } from "@/lib/looks/registry";
 import type { LookDefinition } from "@/lib/looks/schema";
 import { SIGNAGE_FORMAT_SPECS, isSignageFormat, type SignageFormat } from "@/lib/media/signage-formats";
@@ -29,15 +35,24 @@ export const DESIGN_SECTIONS = [
 
 export type DesignSectionId = (typeof DESIGN_SECTIONS)[number]["id"];
 
+/** Every keepsake style of every occasion (D33), each once; Print and Signature are shared. */
 export const KEEPSAKE_STYLES = [
-  ...SINGLE_STYLES.map((s) => ({ family: "single" as const, id: s.id as SingleStyleId, label: s.label, line: s.line })),
-  ...FULL_SET_STYLES.map((s) => ({ family: "fullSet" as const, id: s.id as FullSetStyleId, label: s.label, line: s.line })),
+  ...ALL_SINGLE_STYLES.map((s) => ({ family: "single" as const, id: s.id as SingleStyleId, label: s.label, line: s.line })),
+  ...ALL_FULL_SET_STYLES.map((s) => ({ family: "fullSet" as const, id: s.id as FullSetStyleId, label: s.label, line: s.line })),
 ];
 
 export type KeepsakeStyleEntry = (typeof KEEPSAKE_STYLES)[number];
 
+/** One occasion's ten (its five Single-photo, then its five Full Set), as the page lists them. */
+export function occasionStyleEntries(occasion: OccasionKey): KeepsakeStyleEntry[] {
+  const { single, fullSet } = OCCASION_STYLES[occasion];
+  return [...single, ...fullSet].map((m) => KEEPSAKE_STYLES.find((s) => s.family === m.family && s.id === m.id)!);
+}
+
 /** The page's view state, read from the URL. Unknown values fall back, never throw. */
 export type DesignView = {
+  /** The occasion whose designs are shown (D33): its styles and its sign form. */
+  occasion: OccasionKey;
   look: LookDefinition;
   /** null = the look's suggested accent (or violet). */
   accent: AccentKey | null;
@@ -56,9 +71,13 @@ export function readDesignView(params: Record<string, string | string[] | undefi
   };
   const lookId = one("look");
   const accent = one("accent");
-  const style = KEEPSAKE_STYLES.find((s) => `${s.family}:${s.id}` === one("style")) ?? KEEPSAKE_STYLES[0];
+  const occasionParam = one("occasion");
+  const occasion = isOccasionKey(occasionParam) ? occasionParam : DEFAULT_OCCASION;
+  const styles = occasionStyleEntries(occasion);
+  const style = styles.find((s) => `${s.family}:${s.id}` === one("style")) ?? styles[0];
   const format = one("format");
   return {
+    occasion,
     look: lookById(lookId ?? ""),
     accent: isAccentKey(accent) ? accent : null,
     mode: one("mode") === "all" ? "all" : "one",
@@ -71,7 +90,11 @@ export function readDesignView(params: Record<string, string | string[] | undefi
 
 export function viewHref(view: DesignView, change: Partial<DesignView>, hash: string): string {
   const next = { ...view, ...change };
-  const query = new URLSearchParams({ look: next.look.id });
+  const query = new URLSearchParams({ occasion: next.occasion, look: next.look.id });
+  // A style belongs to one occasion; switching occasion falls back to its first.
+  if (!occasionStyleEntries(next.occasion).some((s) => s.family === next.style.family && s.id === next.style.id)) {
+    next.style = occasionStyleEntries(next.occasion)[0];
+  }
   if (next.accent) query.set("accent", next.accent);
   if (next.mode === "all") query.set("mode", "all");
   query.set("style", `${next.style.family}:${next.style.id}`);

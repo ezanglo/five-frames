@@ -16,7 +16,7 @@ import {
 } from "@/lib/dal/keepsakes";
 import { grantOperator } from "@/lib/dal/operators";
 import { FULL_SET_SLOTS } from "@/lib/keepsakes/geometry";
-import { FULL_SET_STYLES, PRESELECTED_FULL_SET_STYLE } from "@/lib/keepsakes/styles";
+import { FULL_SET_STYLES, OCCASION_STYLES, PRESELECTED_FULL_SET_STYLE } from "@/lib/keepsakes/styles";
 import type { CaptureRow, EventRow } from "@/lib/db/types";
 
 /**
@@ -132,6 +132,29 @@ describe("Full Set keepsakes (real Postgres + Storage)", () => {
       if (id === "signature") expect(await signatureOrder(outcome.bytes)).toEqual([0, 1, 2, 3, 4]); // photo 5 → the square
     }
   }, 120_000);
+
+  it("D33: a reunion event's guest and host make its Full Set styles, never another occasion's; Free gets Signature only", async () => {
+    const event = await openEvent({ occasion: "reunion" });
+    const session = await guest(event.id);
+    await commitMany(event.id, session);
+    for (const { id } of OCCASION_STYLES.reunion.fullSet) {
+      const outcome = await makeFullSetKeepsake(event.event_token!, session, id);
+      expect(outcome.kind, id).toBe("ok");
+      if (outcome.kind === "ok") expect(outcome.filename.endsWith(`-${id.replace(".", "-")}.jpg`), outcome.filename).toBe(true);
+    }
+    expect((await makeHostFullSetKeepsake(hostId, event.id, session, "reunion.contactsheet")).kind).toBe("ok");
+    for (const id of ["grid", "wedding.album", "reunion.stamp"]) {
+      expect((await makeFullSetKeepsake(event.event_token!, session, id)).kind, id).toBe("not_found");
+      expect((await makeHostFullSetKeepsake(hostId, event.id, session, id)).kind, id).toBe("not_found");
+    }
+
+    const free = await openEvent({ occasion: "reunion", plan: "free" });
+    const freeSession = await guest(free.id);
+    await commitMany(free.id, freeSession);
+    for (const { id } of OCCASION_STYLES.reunion.fullSet) {
+      expect((await makeFullSetKeepsake(free.event_token!, freeSession, id)).kind, id).toBe(id === "signature" ? "ok" : "not_found");
+    }
+  }, 180_000);
 
   it("orders by committed_at, then slot_index for equal timestamps — never by upload or client order", async () => {
     const event = await openEvent();

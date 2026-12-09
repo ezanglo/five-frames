@@ -1005,6 +1005,65 @@ Behavior is product.md §8.1 ("Join code") and criteria 105–109.
     again." No countdown.
   - Success goes straight to the event's join screen, the same one the QR leads to.
 
+### Occasion keepsakes and signage *(2026-12-09, D33; awaiting human visual verification)*
+
+**Status: awaiting human visual verification.** Each occasion's designs are built and pass the
+render, parity, contrast and signage-layout tests, but nobody has judged them on screen or in print
+yet. Review them on `/design-system?occasion=<key>` (occasion × look × style, occasion × look ×
+format, and "all looks" side by side).
+
+**Rule.** The occasion owns layout: where the photo sits, the object it is printed on, how the
+sign's field is cut. The look owns finish: type, palette, texture and ornament. No template has
+its own colour or font. Every text colour comes from a *ground* in
+`lib/keepsakes/occasions/kit.tsx` (paper, white, tint, night, deep, fill), and
+`occasion-contrast.test.ts` holds every ground at AA in every look with every accent, including a
+dark ground over a white theme image under the 0.92 scrim. Other keeps the original ten styles
+and signs, byte for byte.
+
+**Names.** Each style is named after a physical object: never a look name, never "frame". The
+five in a family differ in silhouette, not only in detail, so they stay apart at thumbnail size:
+window shape, photo count per row, rotation, and where the type block sits. Print and Signature
+stay as each occasion's first (and Free's only) style. Ids are scoped to the occasion
+(`wedding.arch`).
+
+**Research.** Generic web searches only (stationery suites, debut programmes, party flyers, travel
+ephemera, conference badges and the like). They were used for inspiration only. No reference
+image was downloaded, copied or traced, and no brand, identity or artwork was reused. All shapes
+are geometric placeholders drawn from code; the art still needed is listed in `progress.md`.
+Fonts are the bundled OFL faces only.
+
+For each occasion, three directions were considered and one was chosen (**bold**):
+
+| Occasion | Finalists | Chosen: what it means |
+|---|---|---|
+| Wedding | **Stationery suite** · Chapel windows · Garden party | **Stationery suite:** the photo as a piece of the wedding's paper goods: arch window, place card, invitation, vellum wrap. Full Sets as album spread, gallery wall, ribbon column, arch windows. Signs: arched field, centred, arched QR border. |
+| Debut | **Grand entrance** · Rose ball · Eighteen roses | **Grand entrance:** the debutante's night as an event programme: magazine cover, entrance ticket, programme, sash. Full Sets: cover story, cotillion line, rose window, grand stage. Signs: ticket field with notched corners, centred, ticket border. |
+| Birthday | **Party table** · Arcade · Bakery box | **Party table:** things on a party table: instant print, bunting, die-cut sticker, gift tag. Full Sets: booth pair, sticker sheet, balloon bunch, party board. Signs: pennant-cut field, left-aligned, bunting over the QR card. |
+| Christening & dedication | **Keepsake box** · Chapel · Nursery | **Keepsake box:** soft, scalloped paper things kept in a box: soft arch, scalloped card, cloud, lace doily. Full Sets: keepsake box, garland, scallop sheet, chapel window. Signs: scalloped field, centred, scalloped border. |
+| Party | **Gig night** · Neon diner · Club pass | **Gig night:** gig ephemera: flyer, ticket stub, wristband, record sleeve. Full Sets: mosaic, paste-up wall, ticket roll, light box. Signs: slanted field edge, left-aligned, slash marks by the QR card. |
+| Corporate | **Conference kit** · Annual report · Trade show | **Conference kit:** conference materials: lanyard badge, press photo, slide, report cover. Full Sets: team wall, slide deck, agenda, report spread. Signs: inset rounded panel, left-aligned, a plain rule by the QR card. |
+| Reunion & trips | **Travel scrapbook** · Road atlas · Yearbook | **Travel scrapbook:** travel paper: postage stamp, luggage tag, scrapbook page, snapshot. Full Sets: contact sheet, scrapbook spread, stamp sheet, itinerary. Signs: perforated field edge, left-aligned, perforated border. |
+
+Why the others lost:
+- **Chapel windows** (Wedding) and **Chapel** (Christening) repeated each other.
+- **Rose ball** and **Eighteen roses** leaned on one motif that four styles couldn't vary.
+- **Arcade**, **Neon diner** and **Club pass** needed glow effects that Satori can't render without
+  blurred shadows.
+- **Annual report** and **Road atlas** were too close to their chosen siblings to stand alone.
+- **Garden party**, **Bakery box**, **Nursery**, **Trade show** and **Yearbook** were narrower than
+  the occasion. A birthday isn't always a bake sale, and a reunion isn't always a school.
+
+**Signs.** The design changes only the identity field's outline (`fieldShape`), the alignment of
+name, meta and lockup, and a border in the QR card's outer margin (`qrFrame`). All of it is placed
+by `signage-layout.ts`. These never change:
+- the QR plate: white, untouched quiet zone, nothing inside;
+- the brackets, the scan copy and the join line;
+- the brand lockup and the accent band.
+
+`signage-occasions.test.ts` checks every occasion × look × format against the plate, quiet zone
+and safe area, and decodes every QR with the real decoder. The URL-less preview decodes to
+nothing.
+
 ## Accessibility baseline
 
 ≥4.5:1 meaningful text (muted text only on white/subtle; `ink-on-dark` #A9A6B5 on night);

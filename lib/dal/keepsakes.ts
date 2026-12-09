@@ -1,5 +1,7 @@
 import "server-only";
 
+import { occasionOf } from "@/lib/looks/occasions";
+
 import { createServiceClient } from "@/lib/supabase/service-client";
 import { getEventByToken } from "@/lib/dal/events";
 import { getGuestSession } from "@/lib/dal/guest-sessions";
@@ -192,7 +194,7 @@ export async function makeSingleKeepsake(
 ): Promise<KeepsakeOutcome> {
   const access = await resolveGuestKeepsakeAccess(token, guestSessionId);
   if (!access) return { kind: "not_found" };
-  if (!isSingleStyleId(styleId) || !isStyleAllowed(styleId, eventPlanFeatures(access.event))) {
+  if (!isSingleStyleId(styleId) || !isStyleAllowed(styleId, eventPlanFeatures(access.event), occasionOf(access.event.occasion))) {
     return { kind: "not_found" };
   }
   if (!access.event.sharing_enabled) return { kind: "sharing_disabled" };
@@ -316,7 +318,7 @@ export async function makeFullSetKeepsake(
 ): Promise<KeepsakeOutcome> {
   const access = await resolveGuestKeepsakeAccess(token, guestSessionId);
   if (!access) return { kind: "not_found" };
-  if (!isFullSetStyleId(styleId) || !isStyleAllowed(styleId, eventPlanFeatures(access.event))) {
+  if (!isFullSetStyleId(styleId) || !isStyleAllowed(styleId, eventPlanFeatures(access.event), occasionOf(access.event.occasion))) {
     return { kind: "not_found" };
   }
   if (!access.event.sharing_enabled) return { kind: "sharing_disabled" };
@@ -441,7 +443,7 @@ export async function makeHostFullSetKeepsake(
   if (!/^[0-9a-f-]{36}$/i.test(guestSessionId)) return { kind: "not_found" };
   const access = await resolveHostKeepsakeAccess(userId, eventId);
   if (!access) return { kind: "not_found" };
-  if (!isFullSetStyleId(styleId) || !isStyleAllowed(styleId, eventPlanFeatures(access.event))) {
+  if (!isFullSetStyleId(styleId) || !isStyleAllowed(styleId, eventPlanFeatures(access.event), occasionOf(access.event.occasion))) {
     return { kind: "not_found" };
   }
   const sources = await getFullSetSources(access.event.id, guestSessionId);

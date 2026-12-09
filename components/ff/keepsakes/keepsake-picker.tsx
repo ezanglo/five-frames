@@ -229,7 +229,7 @@ export function KeepsakePicker({
   }
 
   const saveHref = `${routeFor(family, style)}?download=1`;
-  const styles = stylesForPlan(family, features);
+  const styles = stylesForPlan(family, features, context.theme.occasion);
   const fivePhotos = family === "fullSet" ? (complete ? fullSetPhotos : fullSetPreviewPhotos) : null;
   const fivePhotosForChoice = complete ? fullSetPhotos : fullSetPreviewPhotos;
 

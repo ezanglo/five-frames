@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { FULL_SET_CANVAS, nameSize, SINGLE_CANVAS, singlePhotoWindow, THEME_IMAGE_BOXES } from "./geometry";
-import { SINGLE_STYLES } from "./styles";
+import { ALL_SINGLE_STYLES as SINGLE_STYLES } from "./styles";
 
 describe("family canvases", () => {
   it("are one per family: 1080 × 1350 (4:5) and 1200 × 1800 (2:3, ≤ 2.5 MP)", () => {
@@ -67,7 +67,7 @@ describe("name sizes step down by length", () => {
 // ------------------------------------------------------------------------- Full Set slots
 
 import { FULL_SET_SLOTS, type SlotRect } from "./geometry";
-import { FULL_SET_STYLES } from "./styles";
+import { ALL_FULL_SET_STYLES as FULL_SET_STYLES } from "./styles";
 import { SYMBOL_FRAMES } from "@/lib/brand/logo";
 
 const overlaps = (a: SlotRect, b: SlotRect) =>
