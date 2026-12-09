@@ -420,7 +420,7 @@ accent *text*: guest `text-brand` usages move to it, because marigold fill on wh
 `live`/`success`/`danger` status colors, host chrome, auth, marketing, the Operator Console, the
 FiveFrames logo and the QR plate are never themed.
 
-### Occasions and looks *(approved 2026-12-08, D31)*
+### Occasions and looks *(approved 2026-12-08, D31; looks retired by D35 once every occasion has collections, see "Looks retired (D35)")*
 
 Behavior is product.md §10.1 ("Occasion and look") and D31. This is the design brief. The looks
 themselves need a design board, like the 2026-09-30 one, before they're built.
@@ -1106,6 +1106,50 @@ Three premium directions each are being prototyped at the Wedding collections' s
 Christmas is a new occasion (D34); its direction is the user's pending choice, and until it ships
 Christmas uses Other's designs. Whether new Birthday and Corporate directions replace their D33
 sets is a separate, pending decision.
+
+### Looks retired (D35) *(2026-12-09, planned)*
+
+Collections carry their own palette, type and ornament, so looks go (decisions.md D35). The host's
+design choices become occasion, sign design, and the optional theme image, accent and hashtag.
+Templates use the accent only where they opt in, through accent registry keys. The Look studio
+becomes theme settings without a look picker, and `/design-system` loses its Look filter.
+Retirement waits until every occasion below has its collections; until Other's land, Other stays
+pinned to its golden file.
+
+### Remaining occasions (D35) *(2026-12-09, planned; built directly in code, reviewed on `/design-system`)*
+
+Each gets Print and Signature plus three collections (4 Single-photo, 2 Full Set and 1 sign design
+each), at the premium bar of Wedding, Birthday, Christmas and Corporate. These replace each
+occasion's D33 designs ("Occasion keepsakes and signage" above). Order: Debut, Christening &
+dedication, Party, Reunion & trips, Other. Candidate directions (design may refine them):
+
+- **Debut**
+  - *Eighteen roses*: blush and deep rose, a long-stemmed rose motif, 18 counted as a quiet
+    ornament ring, script name; the cotillion's formality in a gilt frame.
+  - *Cotillion ball*: ballroom programme and dance card, ivory and champagne gold, tassel, a
+    numbered "dance" list for the Full Set.
+  - *Grand debut editorial*: society-page cover with a monumental "18" numeral, black and gold,
+    18 candles as a lit row along the base.
+- **Christening & dedication**
+  - *Heirloom lace*: ivory, lace edging, an embossed dove or small cross as optional ornament,
+    baptismal-certificate typography.
+  - *Nursery watercolour*: soft clouds, stars and a hand-drawn moon in pale wash, round photo
+    windows, gentle script.
+  - *Chapel keepsake*: stained-glass arch windows in muted jewel tones, a ribbon-tied keepsake box
+    for the Full Set.
+- **Party**
+  - *Neon night*: deep ink ground, neon-tube lettering, glow halos kept off the photos.
+  - *Disco & glitter*: mirror-ball tessellation, holographic foil gradients, a party-flyer layout.
+  - *Rooftop cocktail*: cocktail-menu card, coupe-glass line art, a sunset gradient band.
+- **Reunion & trips**
+  - *Passport & stamps*: passport page, visa and entry stamps, a boarding pass for the Full Set.
+  - *Vintage postcard*: "Greetings from" postcard, airmail border, postmark and a pictorial stamp.
+  - *Class yearbook*: yearbook spread, varsity type, pennant and a class-of numeral.
+- **Other** (any event, so no occasion-specific objects)
+  - *Gallery print*: museum mat and caption plate, quiet serif, generous white space.
+  - *Photobooth classic*: a premium strip and booth card in FiveFrames' own palette, the brandmark
+    construction to the fore.
+  - *Modern editorial*: magazine grid, bold sans with a serif accent, full-bleed hero.
 
 ## Accessibility baseline
 

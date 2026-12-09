@@ -1617,3 +1617,68 @@ directions that may later replace their D33 styles. That is a separate decision.
   adds a host setting and narrows guest choice.
 - **Christmas as a look on Party or Reunion:** a look can't change layout (D33), and Christmas
   needs its own objects (parol, gift tag, Noche Buena table).
+
+## D35 — Looks retired; every occasion gets collections
+
+**Status:** Accepted (2026-12-09). Not built. Product: product.md §4 principle 10, §5.1.3, §10,
+§10.1, §10.2, §10.2.1, §10.2.2, §10.4, §10.5, §11.1, §11.3, §13, §15.3, §15.3.1, §18, §19;
+criteria 100, 103, 104 withdrawn, several amended, criteria 123–128. Partly supersedes D31 and
+the "the look dresses them" parts of D33 and D34. Designs: design-direction.md → "Looks retired
+(D35)" and "Remaining occasions (D35)".
+
+**Context.** D34's collections (Wedding, then Birthday, Christmas and Corporate) each carry their
+own palette, typography and ornament. A D31 look laid on top either clashes with that design or
+adds a host choice that changes little. The user approved the collections ("I like how premium
+they feel"), asked for the same treatment for the other occasions, and agreed that with them
+"we don't really need the looks" (2026-12-09).
+
+**Decision:**
+
+**a) Looks are retired.**
+- After this, the host's design choices are the **occasion**, the **sign design** (D34, now for
+  every occasion), and the optional **theme image**, **accent color** and **hashtag**. Guests pick
+  a style, grouped by collection. Nothing else restyles a design.
+- **Accent stays**, for guest screens as today. Collections use their own palettes; a template
+  uses the accent only where it explicitly opts in, always through accent registry keys and
+  `accentCssVars`, never a raw or host-entered string.
+- **Free** still gets only the anchors (Print, Signature) and the occasion's default sign design,
+  gated where the bytes are served.
+- **`events.look` stays in place, unused.** Dropping it would destroy data. Reads ignore it, and
+  any later removal of the column is a separate decision.
+- The host Look page and look picker are removed; the theme settings keep occasion, image,
+  accent and hashtag. The `/design-system` Look filter is removed.
+- **Safeguard replacing `effectiveLook` and Original parity:** Other/Original output stays pinned
+  by a golden file until Other's own collections land, so an event on Other renders exactly as
+  before whatever look is stored on it.
+- **Sequencing:** looks are retired only after every occasion has its collections. Debut,
+  Christening & dedication, Party, Reunion & trips and Other rely on looks for variety until then.
+- **Consequences when built:** the CLAUDE.md gotcha "Looks (D31) resolve only through
+  `effectiveLook`" must be rewritten (not edited now); support access's allowlist entry for
+  `look` becomes moot and leaves `support_update_event` and `lib/support/labels.ts`, while
+  `sign_design` stays; release-validation LOOK-* rows are superseded.
+
+**b) The remaining occasions get collections.**
+- Order: **Debut** (big in the Philippines), **Christening & dedication**, **Party**, **Reunion &
+  trips**, then **Other** last, because Other needs designs that suit any event.
+- Each gets the D34 shape: the anchors (Print, Signature) plus **3 collections**, each with 4
+  Single-photo and 2 Full Set styles, and **3 sign designs** (one per collection) with a host
+  pick and a default. Same premium bar as Wedding, Birthday, Christmas and Corporate.
+- Designs are built directly into code and reviewed on `/design-system`. There is no separate
+  prototype step, at the user's request.
+- Every occasion therefore offers 13 Single-photo and 7 Full Set styles. D33's "five per family"
+  no longer holds anywhere; D34's Wedding exception becomes the rule. Each occasion's D33
+  designs are replaced when its collections land.
+
+**Reasoning:**
+- A collection is already a complete design; a second axis (the look) multiplied combinations to
+  test and confused hosts ("wouldn't this confuse with looks?") without adding real variety.
+- Fewer host choices: occasion and sign design are concrete; a look was abstract.
+- Keeping the column avoids a destructive migration for no gain.
+
+**Alternatives rejected:**
+- **Keep looks as a finish over collections:** clashes with art-directed palettes and doubles
+  the test matrix.
+- **Turn each look into a collection:** looks are moods, not objects; they don't change layout,
+  so they don't make distinct keepsakes.
+- **Drop the `events.look` column now:** destroys data and needs a production migration for no
+  user-visible benefit.
