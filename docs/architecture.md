@@ -1476,9 +1476,16 @@ input is the closed signage input plus `tableNumber: 1..100`.
   routes' existing `not_found`.
 - **Christmas.** `christmas` joins `OCCASION_KEYS` (`lib/looks/occasions.ts`) and, by forward
   migration, `events_occasion_check`. It needs a default look and recommended looks in the looks
-  registry (Gala is its default). Its styles and sign design follow D33's per-occasion files.
-  Until they ship, it uses Other's styles (`OCCASION_STYLES.christmas` is Other's lists) and has
-  no sign design.
+  registry (Gala is its default). Its styles and sign designs follow D33's per-occasion files.
+- **Birthday, Christmas and Corporate collections (Phase 6).** Each has three collections in
+  `lib/keepsakes/occasions/{birthday,christmas,corporate}-*.tsx`, built on
+  `collection-kit.tsx`. Unlike Wedding's, a Phase 6 collection owns its palette (`uses.color` is
+  the accent only), so its text grounds are exported as `*_GROUNDS` and held to AA by
+  `collection-contrast.test.ts`. The SVG ornament helpers that signage also needs live in the
+  JSX-free `ornament-math.ts`. Name-derived text (the honoree, an age, a family, an
+  organisation) comes only from `names.ts`, whose every fallback is tested; nothing parses
+  host text anywhere else. Birthday's and Corporate's D33 ids leave the registry
+  (provisionally, D34), so a request naming one gets `not_found`.
 - **Faces.** A collection may set its own faces, declared per style as `faces` in the registry.
   `render.tsx` loads them with the look's fonts. Colours still come from the look and accent, and
   every text colour from a kit Ground.
@@ -1507,13 +1514,25 @@ decodes to nothing. Other passes no occasion, so its SVG is unchanged.
   presentation, never directly by the renderer, like `effectiveLook`. An unknown key or another
   occasion's key resolves to the occasion's default.
 - **Designs.** `OCCASION_SIGN_OPTIONS` in `lib/media/signage-occasions.ts` lists an occasion's
-  pickable designs. Wedding has `invitation` (the default: deckle field, double rule),
-  `botanical` (arch, garland) and `editorial` (bevel, crop corners). `signDesignFor(occasion,
+  pickable designs, the first being the default. Wedding has `invitation` (deckle field, double
+  rule), `botanical` (arch, garland) and `editorial` (bevel, crop corners). Birthday has
+  `patisserie`, `balloon` and `milestone`; Christmas `parol`, `evergreen` and `nochebuena`;
+  Corporate `gala`, `conference` and `report`. A design may set its own `night` (it replaces the
+  look's; the test holds white and every accent's `onDark` at AA on it). `signDesignFor(occasion,
   pick)` resolves the design, and `resolveSignDesign(occasion, stored, features)` applies the
   gate (the plan's `allLooks`). Each design is
   still a `fieldShape`, an alignment, a `qrFrame` and its ornaments, all placed by
   `layoutSignage`, so `signage.test.ts` and the real-decoder tests cover every design × look ×
   format.
+- **Ornament marks.** A design names its drawn ornament (`marks`), from
+  `lib/media/signage-marks.ts`: rules, strips and garlands in the field's edge band, one motif
+  in a free top corner, and on the poster a column either side of the plate. `layoutSignage`
+  places them last (`withMarks`) into `layout.marks`, each with the rectangles its ink covers. A
+  mark that would meet the lockup or a text is left out, never moved over it. Field marks are
+  drawn inside the field's clip; scan marks on the white side, never in the plate or its quiet
+  zone. A design with marks replaces the look's edge ornament. `signage-occasions.test.ts`
+  checks every mark against the field, the safe area, the plate, the brackets, the lockup and
+  every text, for every look × format.
 - **Gate.** The signage DAL (`lib/dal/signage.ts`) resolves the design beside
   `isSignageFormatAllowed`: a Free event always renders the default.
 - **Writes.** The host sets it on Look → Signage (a select whose value saves with the Look form)

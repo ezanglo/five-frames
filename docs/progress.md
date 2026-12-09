@@ -1,6 +1,6 @@
 # FiveFrames — Progress
 
-Last updated: 2026-12-09 (**D34 built, awaiting visual review: Wedding keeps three premium collections, the host picks a Wedding sign design, and Christmas becomes an occasion (its own designs, and Birthday and Corporate, pending).** **D33 occasion keepsakes and signage built (`eb8369f`), awaiting human visual verification.** **Pilot feedback built on `feat/pilot-feedback`: join code, occasions and looks, keepsake labels. Awaiting the user's review, visual approval and real-device checks.** **D29 keepsake changes, D30 support downloads, the Photos tab viewer and the Terms/Privacy pages are `complete`: tests and the user's local check passed.** Not deployed; production already has the D30 migration (applied by mistake, see below), and the legal pages await a lawyer's review. **Slice 27, operator support access, is `complete`: migration on dev, all tests and the human checklist passed.** Slice 26, "Download all" as ZIP files, is `complete`. Slice 25, media storage on Cloudflare R2, is `complete`. Slice 24, table-number cards, is `complete`. Slice 23, time sections, is `complete`. Slice 22, the operator capacity override, is `complete`. Slice 21, the Free first event, is `complete`. Slice 20 is complete and deploys with 21. Sales-led payment (D23) and Slice 19 still await a new RC and human verification.)
+Last updated: 2026-12-09 (**D34 built, awaiting visual review: Wedding keeps three premium collections; Birthday, Christmas and Corporate get three collections and three host-picked sign designs each (Phase 6); fixed copy awaits product sign-off.** **D33 occasion keepsakes and signage built (`eb8369f`), awaiting human visual verification.** **Pilot feedback built on `feat/pilot-feedback`: join code, occasions and looks, keepsake labels. Awaiting the user's review, visual approval and real-device checks.** **D29 keepsake changes, D30 support downloads, the Photos tab viewer and the Terms/Privacy pages are `complete`: tests and the user's local check passed.** Not deployed; production already has the D30 migration (applied by mistake, see below), and the legal pages await a lawyer's review. **Slice 27, operator support access, is `complete`: migration on dev, all tests and the human checklist passed.** Slice 26, "Download all" as ZIP files, is `complete`. Slice 25, media storage on Cloudflare R2, is `complete`. Slice 24, table-number cards, is `complete`. Slice 23, time sections, is `complete`. Slice 22, the operator capacity override, is `complete`. Slice 21, the Free first event, is `complete`. Slice 20 is complete and deploys with 21. Sales-led payment (D23) and Slice 19 still await a new RC and human verification.)
 
 - **Plans (D24), Slices 20–24 (roadmap.md).** Slice 20, the plan model, is `complete`. See
   [Slice 20](#slice-20--plan-model-2026-10-11-complete). It must deploy together with Slice 21,
@@ -109,8 +109,7 @@ design-direction.md → "Wedding collections".
 **Built on `feat/pilot-feedback` (not pushed, not deployed):**
 - **Christmas.** The occasion key and label, a migration
   (`20261209020000_christmas_occasion.sql`) extending `events_occasion_check`, Gala as its
-  default look, and recommended looks. It uses Other's keepsake styles and the original signs
-  until its own designs ship.
+  default look, and recommended looks. Its own styles and signs came in Phase 6 (below).
 - **Wedding collections.** Invitation suite, Romantic botanical and Wedding editorial, in
   `lib/keepsakes/occasions/wedding-*.tsx`. Each has four Single-photo and two Full Set styles,
   shown after Print and Signature. The guest picker and `/design-system` group them by
@@ -134,14 +133,58 @@ design-direction.md → "Wedding collections".
 
 **Pending:**
 - the user's visual review on `/design-system?occasion=wedding` and Look → Signage;
-- the Christmas, Birthday and Corporate designs (phase 6: provisional collections ported from the
-  prototypes);
+- Phase 6 (below): the user's visual review of Birthday, Christmas and Corporate;
 - the production migrations: join_code and occasions_and_looks are still unapplied, and D34 adds
   two more.
 
 **Would help:** real wedding sample photos for `/design-system` (the current set is mostly party
 shots), an illustrator's floral set for Romantic botanical, and a designer's pass on the wax seal
 and envelope liner.
+
+### Phase 6 — Birthday, Christmas and Corporate (2026-12-09): `built, awaiting human visual verification`
+
+The user's ask: "Lets try new designs for Birthday, Christmas and Corporate", shown directly in
+`/design-system`. The nine prototype collections are ported as collections. Birthday's and
+Corporate's D33 styles and signs are replaced **provisionally**.
+
+- **Keepsakes.** Birthday: Pâtisserie, Balloon, Milestone. Christmas: Parol & capiz, Classic
+  evergreen, Noche Buena. Corporate: Gala night, Conference grid, Annual report. Each has four
+  Single-photo and two Full Set styles after Print and Signature. Each owns its palette, and its
+  text grounds are tested at AA (`collection-contrast.test.ts`). Name-derived lines go through
+  `lib/keepsakes/occasions/names.ts` (tested fallbacks: no age → no numeral, no family → the
+  event name, and so on).
+- **Signs.** Each occasion has three host-pickable sign designs, the first being the default:
+  Pâtisserie / Balloon / Milestone, Parol / Evergreen / Noche Buena, Gala / Conference / Annual
+  report. Each has its own field outline, QR-card border, field colour and drawn ornament. Wedding's three
+  signs gain ornaments too: Invitation a wax seal and double rule, Botanical a leaf garland
+  along the arch, Editorial a masthead rule. Ornaments are placed by the layout model, in the
+  field's band, a free corner and beside the poster's plate, never in the plate or its quiet
+  zone (`lib/media/signage-marks.ts`). Migration `20261210010000_sign_design_occasions.sql`
+  extends the check constraint. It is applied to local Docker only.
+- **Fonts.** Seven OFL faces, 540 KB in total (docs/asset-credits.md).
+- **Prototype adaptations.**
+  - Substitutions: Parisienne → Pinyon Script, Allura → Great Vibes, Yeseva One → DM Serif Display. Italiana was dropped as unused, and only Cinzel Decorative Bold is bundled.
+  - Single photos are contained, not cropped.
+  - The press-pass lanyard carries no text.
+  - Balloon letters are foil glyphs in Fredoka, not drawn letterforms.
+  - Signs keep the product's field-and-scan-side system, with the prototypes' ornament on it. They are not the prototypes' full-page paper layouts.
+
+**Fixed copy needing product sign-off.** These words are printed on keepsakes regardless of the
+event. None of them is engagement or progress copy, and none mentions the five photos.
+- Christmas: "Maligayang Pasko" (Parol & capiz, Classic evergreen), "Greetings from" and
+  "To the {family} family," (Classic evergreen), "Noche Buena" (Noche Buena).
+- Birthday: "TURNS {age}" (Pâtisserie), and in Milestone "The {age} issue", "No. {age}",
+  "FEATURE", "CONTENTS", "A PHOTO ESSAY".
+- Corporate: "IN CELEBRATION OF" and "GUEST" (Gala night), "GUEST" and "NOTE" (Conference
+  grid), "KEYNOTE", "YEAR IN REVIEW" and "FIG. 1" (Annual report).
+
+**Pending.**
+- The user's visual review on `/design-system?occasion=birthday|christmas|corporate` and on
+  Look → Signage.
+- Product sign-off on the fixed copy above.
+- The production migration.
+- Illustrated art would lift the parol, holly and pâtisserie motifs, which are geometric and
+  drawn in code.
 
 ## Occasion keepsakes and signage (D33, 2026-12-09): `built, awaiting human visual verification`
 

@@ -76,12 +76,23 @@ draw glyphs into images and outlines, which the OFL allows.
 | `space-mono-700.ttf` | Space Mono 700 | Film | `OFL-SpaceMono.txt` |
 | `pinyon-script-400.ttf` | Pinyon Script 400 | Wedding collections (D34): script names, monograms | `OFL-PinyonScript.txt` |
 | `playfair-display-italic-400.ttf` | Playfair Display Italic 400 (static default instance) | Wedding collections (D34): ampersands, dates, messages | `OFL-PlayfairDisplay.txt` |
+| `abril-fatface-400.ttf` | Abril Fatface 400 | Birthday · Milestone: cover titles, foil numerals | `OFL-AbrilFatface.txt` |
+| `archivo-black-400.ttf` | Archivo Black 400 | Corporate · Conference grid | `OFL-ArchivoBlack.txt` |
+| `cinzel-400.ttf` | Cinzel 400 | Christmas · Parol, Evergreen, Noche Buena; Corporate · Gala night | `OFL-Cinzel.txt` |
+| `cinzel-decorative-700.ttf` | Cinzel Decorative 700 | Christmas · Classic evergreen; Corporate · Gala night | `OFL-CinzelDecorative.txt` |
+| `instrument-serif-400.ttf` | Instrument Serif 400 | Corporate · Annual report | `OFL-InstrumentSerif.txt` |
+| `instrument-serif-italic-400.ttf` | Instrument Serif Italic 400 | Corporate · Annual report | `OFL-InstrumentSerifItalic.txt` |
+| `sacramento-400.ttf` | Sacramento 400 | Christmas · Noche Buena | `OFL-Sacramento.txt` |
 
 The two Wedding collection faces were downloaded on **2026-12-09** from the `google/fonts`
 GitHub repository (`ofl/pinyonscript/PinyonScript-Regular.ttf`,
 `ofl/playfairdisplay/PlayfairDisplay-Italic[wght].ttf`). The italic is a variable font, which
 Satori can't parse, so the bundled file is its default (400) instance with the variation tables
 removed. Same licence, same terms.
+
+The seven Phase 6 faces (Birthday, Christmas, Corporate collections) were downloaded on
+**2026-12-09** from the same `google/fonts` repository, static files only. Together they add
+540 KB to the bundled fonts. Only faces a style actually uses are bundled.
 
 Ornaments and textures are drawn in code (`lib/looks/ornaments.ts`), not third-party assets.
 `botanical-corners` and `calado-border` are in-house geometric placeholders until commissioned
