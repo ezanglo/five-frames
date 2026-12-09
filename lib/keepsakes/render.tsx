@@ -21,9 +21,9 @@ import {
   THEME_IMAGE_BOXES,
   type Box,
 } from "./geometry";
-import { LOOK_FONTS } from "@/lib/looks/fonts";
+import { LOOK_FONTS, type LookFontKey } from "@/lib/looks/fonts";
 import type { LookDefinition } from "@/lib/looks/schema";
-import type { FullSetStyleId, SingleStyleId } from "./styles";
+import { styleMeta, type FullSetStyleId, type SingleStyleId } from "./styles";
 import { FULL_SET_SHADOWS, FullSetKeepsake, type FullSetShadowSprites } from "./templates/full-set";
 import { shadowPad, type ShadowSpec } from "./templates/parts";
 import { SingleKeepsake } from "./templates/single";
@@ -55,10 +55,10 @@ function fontFile(name: string): Promise<ArrayBuffer> {
 
 /**
  * The fonts one render needs: the brand pair every template uses (Fraunces 600 and Plus Jakarta
- * Sans 500–800), plus the look's display and accent faces (lib/looks/fonts.ts). Only those are
- * handed to Satori, so an Original render parses exactly what it did before looks existed.
+ * Sans 500–800), plus the look's display and accent faces (lib/looks/fonts.ts) and any faces the
+ * style itself names (a Wedding collection's script, D34). Only those are handed to Satori, so an Original render parses exactly what it did before looks existed.
  */
-async function loadFonts(look?: LookDefinition): Promise<FontSpec[]> {
+async function loadFonts(look?: LookDefinition, faces: readonly LookFontKey[] = []): Promise<FontSpec[]> {
   const brand: [string, string, FontSpec["weight"]][] = [
     ["Fraunces", "fraunces-600.ttf", 600],
     ["Plus Jakarta Sans", "plus-jakarta-sans-500.ttf", 500],
@@ -67,7 +67,7 @@ async function loadFonts(look?: LookDefinition): Promise<FontSpec[]> {
     ["Plus Jakarta Sans", "plus-jakarta-sans-800.ttf", 800],
   ];
   const extra = look
-    ? [...new Set([look.typography.display, look.typography.accentFace])]
+    ? [...new Set([look.typography.display, look.typography.accentFace, ...faces])]
         .filter((key) => key !== "fraunces-600")
         .map((key) => [LOOK_FONTS[key].family, LOOK_FONTS[key].file, LOOK_FONTS[key].weight] as [string, string, FontSpec["weight"]])
     : [];
@@ -106,11 +106,11 @@ export async function prepareImage(
 }
 
 /** Satori → PNG → JPEG. `sharp` writes no EXIF/ICC/XMP unless asked, so the output carries none. */
-export async function composeJpeg(element: ReactElement, canvas: Box, look?: LookDefinition): Promise<Buffer> {
+export async function composeJpeg(element: ReactElement, canvas: Box, look?: LookDefinition, faces: readonly LookFontKey[] = []): Promise<Buffer> {
   const response = new ImageResponse(element, {
     width: canvas.width,
     height: canvas.height,
-    fonts: await loadFonts(look),
+    fonts: await loadFonts(look, faces),
   });
   const png = Buffer.from(await response.arrayBuffer());
   return sharp(png).flatten({ background: "#FFFFFF" }).jpeg({ quality: 88, chromaSubsampling: "4:2:0" }).toBuffer();
@@ -152,7 +152,7 @@ export async function renderSingleKeepsakeJpeg(source: SingleRenderSource): Prom
     { src: photo.src, width, height },
     source.message,
   );
-  return composeJpeg(<SingleKeepsake input={input} target="export" />, SINGLE_CANVAS, input.theme.look);
+  return composeJpeg(<SingleKeepsake input={input} target="export" />, SINGLE_CANVAS, input.theme.look, styleMeta(source.style).faces);
 }
 
 /**
@@ -213,5 +213,5 @@ export async function renderFullSetKeepsakeJpeg(source: FullSetRenderSource): Pr
     ...source.photos.map((bytes, i) => prepareImage(bytes, slots[i], FULL_SET_FOCUS)),
   ]);
   const input = buildFullSetKeepsakeInput(buildKeepsakeContext(source.event, theme as KeepsakeImageRef | null), source.style, photos as KeepsakeImageRef[]);
-  return composeJpeg(<FullSetKeepsake input={input} target="export" shadows={shadows as FullSetShadowSprites} />, FULL_SET_CANVAS, input.theme.look);
+  return composeJpeg(<FullSetKeepsake input={input} target="export" shadows={shadows as FullSetShadowSprites} />, FULL_SET_CANVAS, input.theme.look, styleMeta(source.style).faces);
 }

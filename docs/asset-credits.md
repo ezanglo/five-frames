@@ -74,6 +74,14 @@ draw glyphs into images and outlines, which the OFL allows.
 | `fredoka-600.ttf` | Fredoka 600 | Confetti, Playful | `OFL-Fredoka.txt` |
 | `space-grotesk-700.ttf` | Space Grotesk 700 | Modern, Bold pop, Boardroom, Mono | `OFL-SpaceGrotesk.txt` |
 | `space-mono-700.ttf` | Space Mono 700 | Film | `OFL-SpaceMono.txt` |
+| `pinyon-script-400.ttf` | Pinyon Script 400 | Wedding collections (D34): script names, monograms | `OFL-PinyonScript.txt` |
+| `playfair-display-italic-400.ttf` | Playfair Display Italic 400 (static default instance) | Wedding collections (D34): ampersands, dates, messages | `OFL-PlayfairDisplay.txt` |
+
+The two Wedding collection faces were downloaded on **2026-12-09** from the `google/fonts`
+GitHub repository (`ofl/pinyonscript/PinyonScript-Regular.ttf`,
+`ofl/playfairdisplay/PlayfairDisplay-Italic[wght].ttf`). The italic is a variable font, which
+Satori can't parse, so the bundled file is its default (400) instance with the variation tables
+removed. Same licence, same terms.
 
 Ornaments and textures are drawn in code (`lib/looks/ornaments.ts`), not third-party assets.
 `botanical-corners` and `calado-border` are in-house geometric placeholders until commissioned

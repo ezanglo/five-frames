@@ -16,6 +16,7 @@
  */
 
 import type { PlanFeatures } from "@/lib/plans/registry";
+import type { LookFontKey } from "@/lib/looks/fonts";
 import { DEFAULT_OCCASION, OCCASION_KEYS, type OccasionKey } from "@/lib/looks/occasions";
 import { BIRTHDAY_FULL_SET, BIRTHDAY_SINGLE } from "./occasions/birthday";
 import { CHRISTENING_FULL_SET, CHRISTENING_SINGLE } from "./occasions/christening";
@@ -35,6 +36,13 @@ export type KeepsakeStyleMeta = {
   line: string;
   /** Which theme parts the style draws on (host Look shows these for the Full Set family). */
   uses: { image: boolean; color: true; hashtag: boolean };
+  /**
+   * The picker group the style belongs to (D34): Wedding's collections. Presentation only, never a
+   * setting or a filter. Absent = listed with the anchors.
+   */
+  collection?: { key: string; label: string };
+  /** Faces the style sets itself, beyond the look's (a Wedding collection's script, D34). */
+  faces?: readonly LookFontKey[];
 };
 
 export const SINGLE_STYLES = [
@@ -65,6 +73,8 @@ export const OCCASION_STYLES = {
   party: { single: [PRINT, ...PARTY_SINGLE], fullSet: [SIGNATURE, ...PARTY_FULL_SET] },
   corporate: { single: [PRINT, ...CORPORATE_SINGLE], fullSet: [SIGNATURE, ...CORPORATE_FULL_SET] },
   reunion: { single: [PRINT, ...REUNION_SINGLE], fullSet: [SIGNATURE, ...REUNION_FULL_SET] },
+  // Christmas (D34 c) uses Other's designs until its own ship.
+  christmas: { single: SINGLE_STYLES, fullSet: FULL_SET_STYLES },
   other: { single: SINGLE_STYLES, fullSet: FULL_SET_STYLES },
 } as const satisfies Record<OccasionKey, { single: readonly KeepsakeStyleMeta[]; fullSet: readonly KeepsakeStyleMeta[] }>;
 

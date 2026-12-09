@@ -60,18 +60,18 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { OCCASION_KEYS } from "@/lib/looks/occasions";
 import { LOOK_DEFINITIONS, PLANNED_LOOKS } from "@/lib/looks/registry";
-import { ALL_FULL_SET_STYLES, ALL_SINGLE_STYLES, OCCASION_STYLES, isStyleAllowed, stylesForPlan } from "./styles";
+import { ALL_FULL_SET_STYLES, ALL_SINGLE_STYLES, OCCASION_STYLES, isStyleAllowed, stylesForPlan, type KeepsakeStyleId, type KeepsakeStyleMeta } from "./styles";
 
 const LOOK_NAMES = new Set(
   [...LOOK_DEFINITIONS.map((l) => l.label), ...Object.values(PLANNED_LOOKS).flat()].map((n) => n.toLowerCase()),
 );
 
 describe("occasion keepsake styles (D33)", () => {
-  it("every occasion has five per family, Print and Signature first", () => {
+  it("every occasion has five per family (Wedding: its collections), Print and Signature first", () => {
     for (const occasion of OCCASION_KEYS) {
       const { single, fullSet } = OCCASION_STYLES[occasion];
-      expect(single, occasion).toHaveLength(5);
-      expect(fullSet, occasion).toHaveLength(5);
+      expect(single, occasion).toHaveLength(occasion === "wedding" ? 13 : 5);
+      expect(fullSet, occasion).toHaveLength(occasion === "wedding" ? 7 : 5);
       expect(single[0].id).toBe("print");
       expect(fullSet[0].id).toBe("signature");
       expect(single.every((s) => s.family === "single")).toBe(true);
@@ -82,7 +82,10 @@ describe("occasion keepsake styles (D33)", () => {
   it("Other keeps the original ten, and the original ids stay Other's", () => {
     expect(OCCASION_STYLES.other.single).toBe(SINGLE_STYLES);
     expect(OCCASION_STYLES.other.fullSet).toBe(FULL_SET_STYLES);
-    for (const occasion of OCCASION_KEYS.filter((o) => o !== "other")) {
+    // Christmas borrows Other's styles until its own exist (D34).
+    expect(OCCASION_STYLES.christmas.single).toBe(SINGLE_STYLES);
+    expect(OCCASION_STYLES.christmas.fullSet).toBe(FULL_SET_STYLES);
+    for (const occasion of OCCASION_KEYS.filter((o) => o !== "other" && o !== "christmas")) {
       for (const s of [...OCCASION_STYLES[occasion].single.slice(1), ...OCCASION_STYLES[occasion].fullSet.slice(1)]) {
         expect(s.id.startsWith(`${occasion}.`), s.id).toBe(true);
       }
@@ -92,14 +95,15 @@ describe("occasion keepsake styles (D33)", () => {
   it("ids are unique across every occasion and family (Print and Signature listed once)", () => {
     const ids = [...ALL_SINGLE_STYLES, ...ALL_FULL_SET_STYLES].map((s) => s.id);
     expect(new Set(ids).size).toBe(ids.length);
-    expect(ids).toHaveLength(10 + 7 * 8);
+    // Other's ten, four per family for six occasions, and Wedding's 12 + 6 collection styles.
+    expect(ids).toHaveLength(10 + 8 * 6 + 18);
   });
 
   it("names are objects: never a look's name, never a frame, and distinct within an occasion", () => {
     for (const occasion of OCCASION_KEYS) {
       const { single, fullSet } = OCCASION_STYLES[occasion];
       const labels = [...single, ...fullSet].map((s) => s.label);
-      expect(new Set(labels).size, occasion).toBe(10);
+      expect(new Set(labels).size, occasion).toBe(labels.length);
       for (const s of [...single, ...fullSet]) {
         expect(LOOK_NAMES.has(s.label.toLowerCase()), `${s.label} is a look name`).toBe(false);
         expect(`${s.label} ${s.line}`).not.toMatch(/\bframes?\b/i);
@@ -132,12 +136,34 @@ describe("occasion keepsake styles (D33)", () => {
         expect(isStyleAllowed(s.id, paid, occasion), `${s.id} for ${occasion}`).toBe(own.has(s.id));
       }
     }
-    expect(isStyleAllowed("wedding.arch", paid, "debut")).toBe(false);
+    expect(isStyleAllowed("wedding.card", paid, "debut")).toBe(false);
     expect(isStyleAllowed("booth", paid, "wedding")).toBe(false);
   });
 
   it("the guest picker lists the event occasion's styles (via the context's occasion)", () => {
     const picker = readFileSync(path.resolve(import.meta.dirname, "../../components/ff/keepsakes/keepsake-picker.tsx"), "utf8");
     expect(picker).toContain("stylesForPlan(family, features, context.theme.occasion)");
+  });
+});
+
+describe("Wedding collections (D34)", () => {
+  const paid = { printSignage: true, allKeepsakeStyles: true, tableNumberCards: true, allLooks: true };
+  it("groups every Wedding style but the anchors into one of three collections", () => {
+    const single: readonly KeepsakeStyleMeta[] = OCCASION_STYLES.wedding.single;
+    const fullSet: readonly KeepsakeStyleMeta[] = OCCASION_STYLES.wedding.fullSet;
+    expect(single[0].collection).toBeUndefined();
+    expect(fullSet[0].collection).toBeUndefined();
+    const keys = new Set([...single.slice(1), ...fullSet.slice(1)].map((s) => s.collection?.key));
+    expect([...keys].sort()).toEqual(["botanical", "editorial", "invitation"]);
+    for (const key of keys) {
+      expect(single.filter((s) => s.collection?.key === key), key).toHaveLength(4);
+      expect(fullSet.filter((s) => s.collection?.key === key), key).toHaveLength(2);
+    }
+  });
+
+  it("refuses the retired D33 Wedding ids", () => {
+    for (const id of ["wedding.arch", "wedding.placecard", "wedding.invitation", "wedding.vellum", "wedding.album", "wedding.gallery", "wedding.ribbon", "wedding.archrow"]) {
+      expect(isStyleAllowed(id as KeepsakeStyleId, paid, "wedding"), id).toBe(false);
+    }
   });
 });

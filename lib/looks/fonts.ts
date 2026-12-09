@@ -20,7 +20,9 @@ export type LookFontKey =
   | "dm-serif-400"
   | "fredoka-600"
   | "space-grotesk-700"
-  | "space-mono-700";
+  | "space-mono-700"
+  | "pinyon-400"
+  | "playfair-italic-400";
 
 /** The outlined-text ids signage uses for these faces (lib/media/signage-fonts.ts). */
 export type LookSignageFontId =
@@ -31,7 +33,9 @@ export type LookSignageFontId =
   | "dmSerif400"
   | "fredoka600"
   | "spaceGrotesk700"
-  | "spaceMono700";
+  | "spaceMono700"
+  | "pinyon400"
+  | "playfairItalic400";
 
 export type LookFont = {
   /** The family name Satori matches (and the preview's second choice). */
@@ -111,6 +115,25 @@ export const LOOK_FONTS: Record<LookFontKey, LookFont> = {
     cssVariable: "--ff-look-space-mono",
     fallback: "ui-monospace, monospace",
     signage: "spaceMono700",
+  },
+  // The Wedding collections' own faces (D34): script names and monograms, and the italic for
+  // ampersands, written-out dates and messages. A collection style names them; no look does.
+  "pinyon-400": {
+    family: "Pinyon Script",
+    file: "pinyon-script-400.ttf",
+    weight: 400,
+    cssVariable: "--ff-look-pinyon",
+    fallback: "cursive",
+    signage: "pinyon400",
+    script: true,
+  },
+  "playfair-italic-400": {
+    family: "Playfair Display Italic",
+    file: "playfair-display-italic-400.ttf",
+    weight: 400,
+    cssVariable: "--ff-look-playfair-italic",
+    fallback: "Georgia, serif",
+    signage: "playfairItalic400",
   },
 };
 

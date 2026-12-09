@@ -38,7 +38,9 @@ const dmSerif = localFont({ src: "../../../lib/media/fonts/dm-serif-display-400.
 const fredoka = localFont({ src: "../../../lib/media/fonts/fredoka-600.ttf", weight: "600", variable: "--ff-look-fredoka", display: "block", preload: false });
 const spaceGrotesk = localFont({ src: "../../../lib/media/fonts/space-grotesk-700.ttf", weight: "700", variable: "--ff-look-space-grotesk", display: "block", preload: false });
 const spaceMono = localFont({ src: "../../../lib/media/fonts/space-mono-700.ttf", weight: "700", variable: "--ff-look-space-mono", display: "block", preload: false });
+const pinyon = localFont({ src: "../../../lib/media/fonts/pinyon-script-400.ttf", weight: "400", variable: "--ff-look-pinyon", display: "block", preload: false });
+const playfairItalic = localFont({ src: "../../../lib/media/fonts/playfair-display-italic-400.ttf", weight: "400", variable: "--ff-look-playfair-italic", display: "block", preload: false });
 
-export const keepsakeFontVariables = [heading, body, cormorant, playfair, greatVibes, dmSerif, fredoka, spaceGrotesk, spaceMono]
+export const keepsakeFontVariables = [heading, body, cormorant, playfair, greatVibes, dmSerif, fredoka, spaceGrotesk, spaceMono, pinyon, playfairItalic]
   .map((font) => font.variable)
   .join(" ");
