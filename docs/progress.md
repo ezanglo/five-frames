@@ -121,7 +121,7 @@ design-direction.md → "Wedding collections".
 - **Sign design.** A migration (`20261209030000_sign_design.sql`) adds `events.sign_design`
   (closed keys, check constraint, null = the occasion's default) and adds it to the
   `support_update_event` allowlist. `lib/support/labels.ts` gets the field's label. A Select on
-  Look → Signage saves with the Look form. Wedding offers Invitation (deckle field, double rule),
+  Look → Signage saves with the Look form. Wedding offers Invitation (rounded card field, double rule),
   Botanical (arch field, leaf garland) and Editorial (bevelled field, crop corners). A Free
   event, an unknown value, or a design its occasion doesn't offer is served the default, both
   where the value is saved and where the bytes are made (`resolveSignDesign`, gated on

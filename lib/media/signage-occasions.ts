@@ -16,8 +16,8 @@ import type { SignMarkStyle } from "./signage-marks";
  */
 
 export type FieldShapeKind =
-  | "arch" | "ticket" | "pennant" | "scallop" | "slant" | "inset" | "perforated" | "deckle" | "bevel"
-  | "wave" | "notch" | "rounded" | "fold" | "stepped" | "punched" | "chart";
+  | "arch" | "ticket" | "pennant" | "scallop" | "slant" | "inset" | "perforated" | "bevel"
+  | "wave" | "notch" | "rounded" | "card" | "fold" | "stepped" | "punched" | "chart";
 export type QrFrameKind =
   | "arch" | "ticket" | "bunting" | "scallop" | "slashes" | "rule" | "perforated" | "double" | "garland" | "corners"
   | "pearls" | "lights" | "holly" | "dashes" | "deco" | "ticks" | "axis";
@@ -65,7 +65,7 @@ export type SignDesignOption = { key: SignDesignKey; label: string; design: Occa
 
 export const OCCASION_SIGN_OPTIONS: Partial<Record<OccasionKey, readonly SignDesignOption[]>> = {
   wedding: [
-    { key: "invitation", label: "Invitation", design: { field: "deckle", align: "middle", qrFrame: "double", marks: "invitation" } },
+    { key: "invitation", label: "Invitation", design: { field: "card", align: "middle", qrFrame: "double", marks: "invitation" } },
     { key: "botanical", label: "Botanical", design: { field: "arch", align: "middle", qrFrame: "garland", marks: "botanical" } },
     { key: "editorial", label: "Editorial", design: { field: "bevel", align: "start", qrFrame: "corners", marks: "editorial" } },
   ],
@@ -166,11 +166,6 @@ function slantDepth(field: Rect, edge: BoundaryEdge): number {
   return field.height > 500 ? 2 * d : d * 1.1;
 }
 
-/** The deckle's torn-edge depth: a little under the shared depth. */
-function deckleDepth(field: Rect): number {
-  return shapeDepth(field) * 0.7;
-}
-
 /** The bevel's chamfer: cut at 45° from every corner. */
 function bevelCut(field: Rect): number {
   return Math.min(field.width, field.height) * 0.07;
@@ -179,6 +174,11 @@ function bevelCut(field: Rect): number {
 /** The rounded field's corner radius. */
 function roundRadius(field: Rect): number {
   return shapeDepth(field) * 2.5;
+}
+
+/** The invitation card's corner radius: a clean card with soft, tighter corners than `rounded`. */
+function cardRadius(field: Rect): number {
+  return shapeDepth(field);
 }
 
 /** The fold's dog-ear: the two legs of the corner it turns down. */
@@ -279,27 +279,6 @@ export function fieldShape(kind: FieldShapeKind, field: Rect, edge: BoundaryEdge
         d: `M${f(ix + r)} ${f(iy)}H${f(ix + iw - r)}Q${f(ix + iw)} ${f(iy)} ${f(ix + iw)} ${f(iy + r)}V${f(iy + ih - r)}Q${f(ix + iw)} ${f(iy + ih)} ${f(ix + iw - r)} ${f(iy + ih)}H${f(ix + r)}Q${f(ix)} ${f(iy + ih)} ${f(ix)} ${f(iy + ih - r)}V${f(iy + r)}Q${f(ix)} ${f(iy)} ${f(ix + r)} ${f(iy)}Z`,
       };
     }
-    case "deckle": {
-      // Handmade paper: an uneven, deterministic torn edge along the boundary, never past `dd`.
-      const dd = deckleDepth(field);
-      const length = edge === "bottom" ? w : h;
-      const n = Math.max(6, Math.round(length / (dd * 0.9)));
-      const step = length / n;
-      // A fixed sequence, so the same field always tears the same way.
-      const frac = (v: number) => ((v % 1) + 1) % 1;
-      const jag = (i: number) => dd * (0.25 + 0.75 * frac(Math.sin(i * 12.9898) * 43758.5453));
-      let path: string;
-      if (edge === "bottom") {
-        path = `M${f(x)} ${f(y)}H${f(x + w)}V${f(y + h - dd)}`;
-        for (let i = n - 1; i >= 0; i--) path += `L${f(x + i * step + step / 2)} ${f(y + h - dd + jag(i))}L${f(x + i * step)} ${f(y + h - dd)}`;
-        path += "Z";
-      } else {
-        path = `M${f(x)} ${f(y)}H${f(x + w - dd)}`;
-        for (let i = 0; i < n; i++) path += `L${f(x + w - dd + jag(i))} ${f(y + i * step + step / 2)}L${f(x + w - dd)} ${f(y + (i + 1) * step)}`;
-        path += `H${f(x)}Z`;
-      }
-      return { kind, depth: dd, d: path };
-    }
     case "bevel": {
       const c = bevelCut(field);
       return {
@@ -336,6 +315,14 @@ export function fieldShape(kind: FieldShapeKind, field: Rect, edge: BoundaryEdge
     }
     case "rounded": {
       const r = roundRadius(field);
+      return {
+        kind,
+        depth: r,
+        d: `M${f(x + r)} ${f(y)}H${f(x + w - r)}A${f(r)} ${f(r)} 0 0 1 ${f(x + w)} ${f(y + r)}V${f(y + h - r)}A${f(r)} ${f(r)} 0 0 1 ${f(x + w - r)} ${f(y + h)}H${f(x + r)}A${f(r)} ${f(r)} 0 0 1 ${f(x)} ${f(y + h - r)}V${f(y + r)}A${f(r)} ${f(r)} 0 0 1 ${f(x + r)} ${f(y)}Z`,
+      };
+    }
+    case "card": {
+      const r = cardRadius(field);
       return {
         kind,
         depth: r,
@@ -471,6 +458,18 @@ export function shapeContains(kind: FieldShapeKind, field: Rect, edge: BoundaryE
         }),
       );
     }
+    case "card": {
+      if (!inRect(x, y, w, h)) return false;
+      const r = cardRadius(field);
+      const centres: [number, number][] = [[x + r, y + r], [x + w - r, y + r], [x + r, y + h - r], [x + w - r, y + h - r]];
+      return cornerPoints.every(([px, py]) =>
+        centres.every(([cx, cy]) => {
+          const outX = cx < x + w / 2 ? px < cx : px > cx;
+          const outY = cy < y + h / 2 ? py < cy : py > cy;
+          return !(outX && outY) || Math.hypot(px - cx, py - cy) <= r + 1e-6;
+        }),
+      );
+    }
     case "fold": {
       if (!inRect(x, y, w, h)) return false;
       const c = foldCut(field);
@@ -497,10 +496,6 @@ export function shapeContains(kind: FieldShapeKind, field: Rect, edge: BoundaryE
     case "perforated": {
       const r = perfRadius(field);
       return inRect(x + r, y + r, w - 2 * r, h - 2 * r);
-    }
-    case "deckle": {
-      const dd = deckleDepth(field);
-      return edge === "bottom" ? inRect(x, y, w, h - dd) : inRect(x, y, w - dd, h);
     }
     case "bevel": {
       if (!inRect(x, y, w, h)) return false;

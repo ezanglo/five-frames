@@ -1514,7 +1514,7 @@ decodes to nothing. Other passes no occasion, so its SVG is unchanged.
   presentation, never directly by the renderer, like `effectiveLook`. An unknown key or another
   occasion's key resolves to the occasion's default.
 - **Designs.** `OCCASION_SIGN_OPTIONS` in `lib/media/signage-occasions.ts` lists an occasion's
-  pickable designs, the first being the default. Wedding has `invitation` (deckle field, double
+  pickable designs, the first being the default. Wedding has `invitation` (rounded card field, double
   rule), `botanical` (arch, garland) and `editorial` (bevel, crop corners). Birthday has
   `patisserie`, `balloon` and `milestone`; Christmas `parol`, `evergreen` and `nochebuena`;
   Corporate `gala`, `conference` and `report`. A design may set its own `night` (it replaces the
