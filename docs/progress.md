@@ -84,12 +84,12 @@ Last updated: 2026-12-09 (**Pilot feedback built on `feat/pilot-feedback`: join 
 
 - **Looks: approved on screen by the user (2026-12-09)** on `/design-system`. The printed-sign
   check (LOOK-02) and the placeholder Garden and Filipiniana ornaments remain.
-- **Occasion keepsakes and signage (D33): `approved, not started`.** The occasion decides the
+- **Occasion keepsakes and signage (D33): `in progress`.** The occasion decides the
   keepsake and sign designs; the look comes after and dresses them.
   - Each occasion gets Print plus four Single-photo styles, Signature plus four Full Set styles,
     and a design of each signage format.
   - Other keeps today's designs, so pilot events don't change.
-  - Phase 1: Wedding, Debut and Birthday (24 keepsake designs, 15 signs).
+  - All seven occasions in one build (the user, 2026-12-09): 56 keepsake designs, 35 signs.
   - product.md is amended (§10–§11.3, criteria 110–114).
   - Next: a design pass, one occasion at a time with the user choosing on `/design-system`, then
     the build on "build".

@@ -1494,9 +1494,9 @@ style is available in every look").
   styles are exactly these two.
 - **Other keeps today's ten styles and signage, unchanged.** FiveFrames Original on Other stays
   byte-identical (criterion 101), so pilot events, all of which are Other, don't change.
-- **Phase 1: Wedding, Debut, Birthday.** That's 8 keepsake designs and 5 sign designs each: 24
-  keepsakes and 15 signs. Christening & dedication, Party, Corporate and Reunion & trips use
-  Other's designs until theirs ship.
+- **All seven occasions in one build** (the user, 2026-12-09, replacing the earlier Phase 1 of
+  Wedding, Debut and Birthday): 8 keepsake designs and 5 sign designs each, so 56 keepsakes and
+  35 signs. An occasion whose designs haven't shipped would use Other's.
 - **Review:** each occasion is approved by eye in its five recommended looks plus FiveFrames
   Original, on `/design-system`. Automated tests cover every look × occasion × style and format
   for rendering, legibility, contrast and QR decoding.

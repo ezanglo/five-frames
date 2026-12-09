@@ -151,7 +151,7 @@ Print and Signature are in every occasion. Other keeps today's designs. The rule
 from Print and Signature, clearly enough to tell apart at the picker's thumbnail size. A recolour
 doesn't count.
 
-**Phase 1 working ideas** (a starting point for the design pass, not decisions):
+**Working ideas** (a starting point for the design pass, not decisions; the design pass below decides):
 
 | Occasion | Single-photo: Print + 4 | Full Set: Signature + 4 |
 |---|---|---|
