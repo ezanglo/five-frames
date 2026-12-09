@@ -1,6 +1,7 @@
 import { ACCENTS } from "@/lib/theme/accents";
 import { LOOK_DEFINITIONS } from "@/lib/looks/registry";
 import { OCCASIONS } from "@/lib/looks/occasions";
+import { signDesignOptions } from "@/lib/media/signage-occasions";
 import { accentForLook, viewHref, type DesignView } from "@/lib/design-system/catalog";
 import { ChoiceLink } from "./shared";
 import { SectionNav } from "./sidebar";
@@ -24,6 +25,20 @@ export function Controls({ view }: { view: DesignView }) {
             </ChoiceLink>
           ))}
         </Group>
+        {signDesignOptions(view.occasion).length > 1 && (
+          <Group label="Sign design">
+            {signDesignOptions(view.occasion).map((o, i) => (
+              <ChoiceLink
+                key={o.key}
+                size="sm"
+                href={viewHref(view, { signDesign: i === 0 ? null : o.key }, "signage")}
+                active={(view.signDesign ?? signDesignOptions(view.occasion)[0].key) === o.key}
+              >
+                {o.label}
+              </ChoiceLink>
+            ))}
+          </Group>
+        )}
         <Group label="Look">
           {LOOK_DEFINITIONS.map((look) => (
             <ChoiceLink key={look.id} size="sm" href={here({ look })} active={view.mode === "one" && look.id === view.look.id}>

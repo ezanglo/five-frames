@@ -3,8 +3,10 @@ import {
   ALL_SINGLE_STYLES,
   OCCASION_STYLES,
   type FullSetStyleId,
+  type KeepsakeStyleMeta,
   type SingleStyleId,
 } from "@/lib/keepsakes/styles";
+import { signDesignOptions, type SignDesignKey } from "@/lib/media/signage-occasions";
 import { LOOK_FONTS, LOOK_FONT_KEYS } from "@/lib/looks/fonts";
 import { DEFAULT_OCCASION, isOccasionKey, OCCASIONS, type OccasionKey } from "@/lib/looks/occasions";
 import { LOOK_DEFINITIONS, lookById } from "@/lib/looks/registry";
@@ -37,8 +39,20 @@ export type DesignSectionId = (typeof DESIGN_SECTIONS)[number]["id"];
 
 /** Every keepsake style of every occasion (D33), each once; Print and Signature are shared. */
 export const KEEPSAKE_STYLES = [
-  ...ALL_SINGLE_STYLES.map((s) => ({ family: "single" as const, id: s.id as SingleStyleId, label: s.label, line: s.line })),
-  ...ALL_FULL_SET_STYLES.map((s) => ({ family: "fullSet" as const, id: s.id as FullSetStyleId, label: s.label, line: s.line })),
+  ...(ALL_SINGLE_STYLES as readonly KeepsakeStyleMeta[]).map((s) => ({
+    family: "single" as const,
+    id: s.id as SingleStyleId,
+    label: s.label,
+    line: s.line,
+    collection: s.collection ?? null,
+  })),
+  ...(ALL_FULL_SET_STYLES as readonly KeepsakeStyleMeta[]).map((s) => ({
+    family: "fullSet" as const,
+    id: s.id as FullSetStyleId,
+    label: s.label,
+    line: s.line,
+    collection: s.collection ?? null,
+  })),
 ];
 
 export type KeepsakeStyleEntry = (typeof KEEPSAKE_STYLES)[number];
@@ -47,6 +61,23 @@ export type KeepsakeStyleEntry = (typeof KEEPSAKE_STYLES)[number];
 export function occasionStyleEntries(occasion: OccasionKey): KeepsakeStyleEntry[] {
   const { single, fullSet } = OCCASION_STYLES[occasion];
   return [...single, ...fullSet].map((m) => KEEPSAKE_STYLES.find((s) => s.family === m.family && s.id === m.id)!);
+}
+
+/**
+ * One occasion's styles in groups, as the guest picker shows them (D34): the anchors (Print and
+ * Signature) first, then each collection. An occasion without collections is one group.
+ */
+export function occasionStyleGroups(occasion: OccasionKey): { key: string; label: string | null; styles: KeepsakeStyleEntry[] }[] {
+  const groups: { key: string; label: string | null; styles: KeepsakeStyleEntry[] }[] = [];
+  const entries = occasionStyleEntries(occasion);
+  const ordered = [...entries.filter((s) => !s.collection), ...entries.filter((s) => s.collection)];
+  for (const s of ordered) {
+    const key = s.collection?.key ?? "";
+    const group = groups.find((g) => g.key === key);
+    if (group) group.styles.push(s);
+    else groups.push({ key, label: s.collection?.label ?? null, styles: [s] });
+  }
+  return groups;
 }
 
 /** The page's view state, read from the URL. Unknown values fall back, never throw. */
@@ -60,9 +91,15 @@ export type DesignView = {
   mode: "one" | "all";
   style: KeepsakeStyleEntry;
   format: SignageFormat;
+  /** The occasion's sign design (D34), or null = its default. Only where it has several. */
+  signDesign: SignDesignKey | null;
   image: boolean;
   guides: boolean;
 };
+
+function signDesignIn(occasion: OccasionKey, value: string | null | undefined): SignDesignKey | null {
+  return signDesignOptions(occasion).find((o) => o.key === value)?.key ?? null;
+}
 
 export function readDesignView(params: Record<string, string | string[] | undefined>): DesignView {
   const one = (key: string) => {
@@ -83,6 +120,7 @@ export function readDesignView(params: Record<string, string | string[] | undefi
     mode: one("mode") === "all" ? "all" : "one",
     style,
     format: isSignageFormat(format) ? format : "table-card",
+    signDesign: signDesignIn(occasion, one("design")),
     image: one("image") !== "0",
     guides: one("guides") === "1",
   };
@@ -99,6 +137,9 @@ export function viewHref(view: DesignView, change: Partial<DesignView>, hash: st
   if (next.mode === "all") query.set("mode", "all");
   query.set("style", `${next.style.family}:${next.style.id}`);
   query.set("format", next.format);
+  // A sign design belongs to one occasion; another occasion drops it.
+  const design = signDesignIn(next.occasion, next.signDesign);
+  if (design) query.set("design", design);
   if (!next.image) query.set("image", "0");
   if (next.guides) query.set("guides", "1");
   return `?${query}#${hash}`;

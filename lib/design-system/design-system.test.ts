@@ -7,7 +7,8 @@ import { LOOK_FONT_KEYS } from "@/lib/looks/fonts";
 import { LOOK_DEFINITIONS } from "@/lib/looks/registry";
 import { SIGNAGE_FORMATS } from "@/lib/media/signage-formats";
 import { ACCENTS } from "@/lib/theme/accents";
-import { DESIGN_SAMPLE_PHOTOS, DESIGN_THEME_IMAGE, DESIGN_THEME_IMAGE_FILE, designCatalog, licenceFile, readDesignView, viewHref } from "./catalog";
+import { DESIGN_SAMPLE_PHOTOS, DESIGN_THEME_IMAGE, DESIGN_THEME_IMAGE_FILE, designCatalog, licenceFile, occasionStyleGroups,
+  readDesignView, viewHref } from "./catalog";
 import { designSystemEnabled } from "./enabled";
 import { declaredTokenNames, parseTokens } from "./tokens";
 
@@ -87,12 +88,10 @@ describe("catalog", () => {
     });
   });
 
-  it("reaches every occasion's ten styles and five formats from the URL (D33)", () => {
+  it("reaches every occasion's styles and five formats from the URL (D33, D34)", () => {
     expect(catalog.occasions.map((o) => o.key)).toEqual(OCCASIONS.map((o) => o.key));
     for (const { key } of OCCASIONS) {
       const { single, fullSet } = OCCASION_STYLES[key];
-      expect(single).toHaveLength(5);
-      expect(fullSet).toHaveLength(5);
       for (const style of [...single, ...fullSet]) {
         const view = readDesignView({ occasion: key, style: `${style.family}:${style.id}` });
         expect(view.occasion).toBe(key);
@@ -103,8 +102,21 @@ describe("catalog", () => {
     // A style from another occasion falls back to the occasion's first; an unknown occasion to Other.
     expect(readDesignView({ occasion: "wedding", style: "single:debut.cover" }).style.id).toBe("print");
     expect(readDesignView({ occasion: "nope" }).occasion).toBe("other");
-    const wedding = readDesignView({ occasion: "wedding", style: "single:wedding.arch" });
+    const wedding = readDesignView({ occasion: "wedding", style: "single:wedding.card" });
+    expect(wedding.style.id).toBe("wedding.card");
     expect(viewHref(wedding, { occasion: "debut" }, "x")).toContain("style=single%3Aprint");
+  });
+
+  it("groups Wedding by collection and reads its sign design from the URL (D34)", () => {
+    expect(occasionStyleGroups("wedding").map((g) => g.label)).toEqual([null, "Invitation suite", "Romantic botanical", "Wedding editorial"]);
+    expect(occasionStyleGroups("birthday")).toHaveLength(1);
+    const botanical = readDesignView({ occasion: "wedding", design: "botanical" });
+    expect(botanical.signDesign).toBe("botanical");
+    expect(viewHref(botanical, {}, "x")).toContain("design=botanical");
+    // Another occasion drops it; an unknown or foreign design is the default.
+    expect(viewHref(botanical, { occasion: "debut" }, "x")).not.toContain("design=");
+    expect(readDesignView({ occasion: "wedding", design: "gothic" }).signDesign).toBeNull();
+    expect(readDesignView({ occasion: "birthday", design: "botanical" }).signDesign).toBeNull();
   });
 
   it("uses sample assets that exist and match their stated size", async () => {

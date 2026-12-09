@@ -1,4 +1,4 @@
-import { KEEPSAKE_STYLES, occasionStyleEntries, viewHref, type DesignView } from "@/lib/design-system/catalog";
+import { KEEPSAKE_STYLES, occasionStyleEntries, occasionStyleGroups, viewHref, type DesignView } from "@/lib/design-system/catalog";
 import { OCCASION_LABELS } from "@/lib/looks/occasions";
 import { LOOK_DEFINITIONS } from "@/lib/looks/registry";
 import { KeepsakeGrid, type KeepsakeCell } from "./keepsake-grid";
@@ -11,6 +11,8 @@ export function KeepsakesSection({ view }: { view: DesignView }) {
       ? occasionStyleEntries(view.occasion).map((s) => ({ lookId: view.look.id, style: styleKey(s), occasion: view.occasion }))
       : LOOK_DEFINITIONS.map((l) => ({ lookId: l.id, style: styleKey(view.style), occasion: view.occasion }));
   const occasion = OCCASION_LABELS[view.occasion];
+  const groups = occasionStyleGroups(view.occasion);
+  const collections = groups.some((g) => g.label);
 
   return (
     <Section
@@ -25,9 +27,23 @@ export function KeepsakesSection({ view }: { view: DesignView }) {
         </p>
       }
     >
-      {view.mode === "one" ? (
+      {view.mode === "one" && collections ? (
+        // An occasion with collections (D34): the anchors, then each collection on its own.
+        groups.map((g) => (
+          <div key={g.key} className="flex flex-col gap-3">
+            <SubHeading>
+              {occasion} in {view.look.label}: {g.label ?? "Print and Signature"}
+            </SubHeading>
+            <KeepsakeGrid
+              cells={g.styles.map((s) => ({ lookId: view.look.id, style: styleKey(s), occasion: view.occasion }))}
+              accent={view.accent}
+              image={view.image}
+            />
+          </div>
+        ))
+      ) : view.mode === "one" ? (
         <SubHeading>
-          {occasion} in {view.look.label}: five Single-photo styles, then five Full Set styles
+          {occasion} in {view.look.label}: its Single-photo styles, then its Full Set styles
         </SubHeading>
       ) : (
         <div className="flex flex-col gap-3">
@@ -44,7 +60,7 @@ export function KeepsakesSection({ view }: { view: DesignView }) {
           </div>
         </div>
       )}
-      <KeepsakeGrid cells={cells} accent={view.accent} image={view.image} />
+      {!(view.mode === "one" && collections) && <KeepsakeGrid cells={cells} accent={view.accent} image={view.image} />}
     </Section>
   );
 }

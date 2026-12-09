@@ -7,6 +7,7 @@ import { Zoomable } from "./zoomable";
 
 function signageSrc(view: DesignView, lookId: string, format: SignageFormat): string {
   const query = new URLSearchParams({ occasion: view.occasion });
+  if (view.signDesign) query.set("design", view.signDesign);
   if (view.accent) query.set("accent", view.accent);
   if (!view.image) query.set("image", "0");
   if (view.guides) query.set("guides", "1");

@@ -5,6 +5,7 @@ import { accentForLook, DESIGN_SAMPLE_EVENT, DESIGN_THEME_IMAGE_FILE } from "@/l
 import { designSystemEnabled } from "@/lib/design-system/enabled";
 import { isLookId, lookById } from "@/lib/looks/registry";
 import { occasionOf } from "@/lib/looks/occasions";
+import { resolveSignDesign } from "@/lib/media/signage-occasions";
 import { joinPageAddress, PREVIEW_QR, renderEventSignage } from "@/lib/media/signage";
 import { isSignageFormat, TABLE_NUMBER_PREVIEW } from "@/lib/media/signage-formats";
 import type { SignageLayout } from "@/lib/media/signage-layout";
@@ -67,6 +68,8 @@ export async function GET(
       tableNumber: TABLE_NUMBER_PREVIEW,
       look,
       occasion: occasionOf(search.get("occasion")),
+      // The host's pick among the occasion's designs (D34); anything else draws its default.
+      signDesign: resolveSignDesign(occasionOf(search.get("occasion")), search.get("design"), { allLooks: true }),
     },
     { imageMaxEdge: 1200 },
   );
