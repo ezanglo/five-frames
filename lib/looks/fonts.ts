@@ -22,7 +22,14 @@ export type LookFontKey =
   | "space-grotesk-700"
   | "space-mono-700"
   | "pinyon-400"
-  | "playfair-italic-400";
+  | "playfair-italic-400"
+  | "cinzel-400"
+  | "cinzel-deco-700"
+  | "abril-400"
+  | "instrument-400"
+  | "instrument-italic-400"
+  | "sacramento-400"
+  | "archivo-black-400";
 
 /** The outlined-text ids signage uses for these faces (lib/media/signage-fonts.ts). */
 export type LookSignageFontId =
@@ -35,7 +42,14 @@ export type LookSignageFontId =
   | "spaceGrotesk700"
   | "spaceMono700"
   | "pinyon400"
-  | "playfairItalic400";
+  | "playfairItalic400"
+  | "cinzel400"
+  | "cinzelDeco700"
+  | "abril400"
+  | "instrument400"
+  | "instrumentItalic400"
+  | "sacramento400"
+  | "archivoBlack400";
 
 export type LookFont = {
   /** The family name Satori matches (and the preview's second choice). */
@@ -134,6 +148,66 @@ export const LOOK_FONTS: Record<LookFontKey, LookFont> = {
     cssVariable: "--ff-look-playfair-italic",
     fallback: "Georgia, serif",
     signage: "playfairItalic400",
+  },
+  // The Birthday, Christmas and Corporate collections' own faces (D34). Only faces the bundled
+  // ones can't stand in for: Pinyon Script and Great Vibes stand in for the prototypes'
+  // Parisienne and Allura, DM Serif Display for Yeseva One.
+  "cinzel-400": {
+    family: "Cinzel",
+    file: "cinzel-400.ttf",
+    weight: 400,
+    cssVariable: "--ff-look-cinzel",
+    fallback: "Georgia, serif",
+    signage: "cinzel400",
+  },
+  "cinzel-deco-700": {
+    family: "Cinzel Decorative",
+    file: "cinzel-decorative-700.ttf",
+    weight: 700,
+    cssVariable: "--ff-look-cinzel-deco",
+    fallback: "Georgia, serif",
+    signage: "cinzelDeco700",
+  },
+  "abril-400": {
+    family: "Abril Fatface",
+    file: "abril-fatface-400.ttf",
+    weight: 400,
+    cssVariable: "--ff-look-abril",
+    fallback: "Georgia, serif",
+    signage: "abril400",
+  },
+  "instrument-400": {
+    family: "Instrument Serif",
+    file: "instrument-serif-400.ttf",
+    weight: 400,
+    cssVariable: "--ff-look-instrument",
+    fallback: "Georgia, serif",
+    signage: "instrument400",
+  },
+  "instrument-italic-400": {
+    family: "Instrument Serif Italic",
+    file: "instrument-serif-italic-400.ttf",
+    weight: 400,
+    cssVariable: "--ff-look-instrument-italic",
+    fallback: "Georgia, serif",
+    signage: "instrumentItalic400",
+  },
+  "sacramento-400": {
+    family: "Sacramento",
+    file: "sacramento-400.ttf",
+    weight: 400,
+    cssVariable: "--ff-look-sacramento",
+    fallback: "cursive",
+    signage: "sacramento400",
+    script: true,
+  },
+  "archivo-black-400": {
+    family: "Archivo Black",
+    file: "archivo-black-400.ttf",
+    weight: 400,
+    cssVariable: "--ff-look-archivo-black",
+    fallback: "system-ui, sans-serif",
+    signage: "archivoBlack400",
   },
 };
 

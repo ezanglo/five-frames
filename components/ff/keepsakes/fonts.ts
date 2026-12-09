@@ -41,6 +41,14 @@ const spaceMono = localFont({ src: "../../../lib/media/fonts/space-mono-700.ttf"
 const pinyon = localFont({ src: "../../../lib/media/fonts/pinyon-script-400.ttf", weight: "400", variable: "--ff-look-pinyon", display: "block", preload: false });
 const playfairItalic = localFont({ src: "../../../lib/media/fonts/playfair-display-italic-400.ttf", weight: "400", variable: "--ff-look-playfair-italic", display: "block", preload: false });
 
-export const keepsakeFontVariables = [heading, body, cormorant, playfair, greatVibes, dmSerif, fredoka, spaceGrotesk, spaceMono, pinyon, playfairItalic]
+const f_cinzel400 = localFont({ src: "../../../lib/media/fonts/cinzel-400.ttf", weight: "400", variable: "--ff-look-cinzel", display: "block", preload: false });
+const f_cinzelDeco700 = localFont({ src: "../../../lib/media/fonts/cinzel-decorative-700.ttf", weight: "700", variable: "--ff-look-cinzel-deco", display: "block", preload: false });
+const f_abril400 = localFont({ src: "../../../lib/media/fonts/abril-fatface-400.ttf", weight: "400", variable: "--ff-look-abril", display: "block", preload: false });
+const f_instrument400 = localFont({ src: "../../../lib/media/fonts/instrument-serif-400.ttf", weight: "400", variable: "--ff-look-instrument", display: "block", preload: false });
+const f_instrumentItalic400 = localFont({ src: "../../../lib/media/fonts/instrument-serif-italic-400.ttf", weight: "400", variable: "--ff-look-instrument-italic", display: "block", preload: false });
+const f_sacramento400 = localFont({ src: "../../../lib/media/fonts/sacramento-400.ttf", weight: "400", variable: "--ff-look-sacramento", display: "block", preload: false });
+const f_archivoBlack400 = localFont({ src: "../../../lib/media/fonts/archivo-black-400.ttf", weight: "400", variable: "--ff-look-archivo-black", display: "block", preload: false });
+
+export const keepsakeFontVariables = [heading, body, cormorant, playfair, greatVibes, dmSerif, fredoka, spaceGrotesk, spaceMono, pinyon, playfairItalic, f_cinzel400, f_cinzelDeco700, f_abril400, f_instrument400, f_instrumentItalic400, f_sacramento400, f_archivoBlack400]
   .map((font) => font.variable)
   .join(" ");
