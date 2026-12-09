@@ -1,6 +1,6 @@
 # FiveFrames — Progress
 
-Last updated: 2026-12-09 (**Pilot feedback built on `feat/pilot-feedback`: join code, occasions and looks, keepsake labels. Awaiting the user's review, visual approval and real-device checks.** **D29 keepsake changes, D30 support downloads, the Photos tab viewer and the Terms/Privacy pages are `complete`: tests and the user's local check passed.** Not deployed; production already has the D30 migration (applied by mistake, see below), and the legal pages await a lawyer's review. **Slice 27, operator support access, is `complete`: migration on dev, all tests and the human checklist passed.** Slice 26, "Download all" as ZIP files, is `complete`. Slice 25, media storage on Cloudflare R2, is `complete`. Slice 24, table-number cards, is `complete`. Slice 23, time sections, is `complete`. Slice 22, the operator capacity override, is `complete`. Slice 21, the Free first event, is `complete`. Slice 20 is complete and deploys with 21. Sales-led payment (D23) and Slice 19 still await a new RC and human verification.)
+Last updated: 2026-12-09 (**D33 occasion keepsakes and signage built (`eb8369f`), awaiting human visual verification.** **Pilot feedback built on `feat/pilot-feedback`: join code, occasions and looks, keepsake labels. Awaiting the user's review, visual approval and real-device checks.** **D29 keepsake changes, D30 support downloads, the Photos tab viewer and the Terms/Privacy pages are `complete`: tests and the user's local check passed.** Not deployed; production already has the D30 migration (applied by mistake, see below), and the legal pages await a lawyer's review. **Slice 27, operator support access, is `complete`: migration on dev, all tests and the human checklist passed.** Slice 26, "Download all" as ZIP files, is `complete`. Slice 25, media storage on Cloudflare R2, is `complete`. Slice 24, table-number cards, is `complete`. Slice 23, time sections, is `complete`. Slice 22, the operator capacity override, is `complete`. Slice 21, the Free first event, is `complete`. Slice 20 is complete and deploys with 21. Sales-led payment (D23) and Slice 19 still await a new RC and human verification.)
 
 - **Plans (D24), Slices 20–24 (roadmap.md).** Slice 20, the plan model, is `complete`. See
   [Slice 20](#slice-20--plan-model-2026-10-11-complete). It must deploy together with Slice 21,
@@ -99,6 +99,99 @@ This file is current project state for a fresh implementation session, not a ses
 History and reasoning live in [docs/decisions.md](./decisions.md) (consequential decisions) and
 git history (everything else). Update this file by rewriting it to match current reality, not by
 appending narrative.
+
+## Occasion keepsakes and signage (D33, 2026-12-09): `built, awaiting human visual verification`
+
+Built on `feat/pilot-feedback`. Nothing is pushed or deployed, and there is no migration (no
+schema change).
+
+**What it does.** Each occasion except Other has its own ten keepsake styles: Print + four
+Single-photo styles, and Signature + four Full Set styles. Each also has its own form of all five
+sign formats. The look still dresses them. Other is byte-identical (golden parity).
+
+Free stays Print + Signature. The server gate checks the occasion and the plan. Another
+occasion's style is refused. The guest picker and host/support Full Sets list the occasion's
+styles. The Look page puts occasion first with the new copy, and its previews switch at once.
+`/design-system?occasion=<key>` covers occasion × look × style and format.
+
+**Commits:**
+
+| Commit | Contents |
+|---|---|
+| `13b4123` | Shared work: registry, gate, kit, signage forms, picker, Look page, design-system |
+| `fa298a2` | Wedding |
+| `49f96c2` | Debut |
+| `d9c1c73` | Birthday |
+| `01c6c8b` | Christening |
+| `eb78ebe` | Party |
+| `8de13ff` | Corporate |
+| `2630e3d` | Reunion |
+| `eb8369f` | Signage fixes |
+
+The tree compiles from `2630e3d` on.
+
+**Directions** (three finalists each, recorded in design-direction.md → "Occasion keepsakes and
+signage"):
+
+| Occasion | Chosen | Other finalists |
+|---|---|---|
+| Wedding | Stationery suite | Chapel windows, Garden party |
+| Debut | Grand entrance | Rose ball, Eighteen roses |
+| Birthday | Party table | Arcade, Bakery box |
+| Christening | Keepsake box | Chapel, Nursery |
+| Party | Gig night | Neon diner, Club pass |
+| Corporate | Conference kit | Annual report, Trade show |
+| Reunion | Travel scrapbook | Road atlas, Yearbook |
+
+**Counts.**
+- 76 styles in total: Other's 10, plus 7 occasions × 8 new, plus Print and Signature shared.
+- 35 occasion sign designs: 7 occasions × 5 formats.
+- All of it is checked in all 17 looks.
+
+### Judgment calls (please review)
+- **Full Set backgrounds.** Occasion Full Sets use the look's palette grounds. Every text colour
+  comes from one of six grounds in `kit.tsx`, and a contrast test covers each look × accent.
+- **Theme-image scrim.** Raised from 0.86 to 0.92 for occasion templates. At 0.86, violet's
+  on-dark accent fell to 3.7–4.4:1 over a white theme image.
+- **Sign scope.** A sign's occasion form is limited to three things: the field outline, the text
+  alignment, and a border in the QR card's margin. The plate, quiet zone, brackets, copy, join
+  line and lockup are unchanged everywhere.
+- **Centred signs.** Centred designs centre on the text column, not the field's middle.
+- **Commit split.** The shared commit references occasion files that land in the next seven
+  commits, so the intermediate commits don't compile on their own. This matches the requested
+  split (shared, then per occasion).
+- **Thumbnail distinctness.** Checked by me on contact sheets, not by a test. It awaits human
+  review (OCC-05).
+
+### Placeholder art the designer must supply
+All of the following are geometric shapes drawn from code. None is final art:
+- wedding: vellum texture, ribbon
+- debut: sash, rose-window tracery, stage curtain
+- birthday: bunting, balloons, sticker die-lines
+- christening: lace doily, cloud, garland
+- party: record-sleeve label, wristband, light-box glow
+- corporate: lanyard clip
+- reunion: postage-stamp art, luggage-tag string, postmarks
+
+### Final test run, on `eb8369f` (2026-12-09)
+
+| Command | Result |
+|---|---|
+| `supabase db reset --local` | done |
+| `pnpm typecheck` | pass |
+| `pnpm lint` | pass |
+| `pnpm test` | 63 files, 906 tests passed |
+| `pnpm test:integration` (local Supabase) | 21 files, 239 tests passed |
+| `pnpm build` | pass, no warnings |
+
+On the first integration pass, `payments.integration` failed once with the local gateway's
+"invalid response" (the same flake recorded before). It passed alone, and then the full suite
+passed: 239/239.
+
+### Manual checklist
+Use release-validation.md OCC-01–OCC-05. For each occasion, review
+`http://localhost:3100/design-system?occasion=<key>`. Real phones, native share and printed-QR
+scanning are HUMAN-ONLY.
 
 ## Pilot feedback (2026-12-09): `built, awaiting human review`
 

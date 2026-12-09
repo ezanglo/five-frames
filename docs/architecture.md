@@ -1315,6 +1315,32 @@ capture's state, or touch an original.
 
 ---
 
+### Occasion styles (D33) — built 2026-12-09
+
+Each occasion except Other has its own ten: Print + four Single-photo styles and Signature + four
+Full Set styles. Other keeps the original ten unchanged.
+
+- **Registry.** `OCCASION_STYLES[occasion]` (`lib/keepsakes/styles.ts`) lists each family's five,
+  Print/Signature first. New ids are scoped to the occasion (`wedding.arch`), so an id still
+  names one family and one occasion. Each occasion's metadata and geometry (windows, slots,
+  theme-image boxes) live in `lib/keepsakes/occasions/<occasion>.ts`. Its templates are in
+  `<occasion>-templates.tsx`, built from the shared kit in `kit.tsx`. `geometry.ts` merges the
+  geometry into `FULL_SET_SLOTS` / `SINGLE_WINDOW_BOXES` / `THEME_IMAGE_BOXES`. `SingleKeepsake`
+  and `FullSetKeepsake` draw Other's styles as before and dispatch every other id through
+  `occasions/templates.ts`.
+- **Gate.** `stylesForPlan(family, features, occasion)` and `isStyleAllowed(id, features,
+  occasion)` require the occasion. A style must be in that occasion's list **and** allowed by the
+  plan (Free: Print and Signature only). All three DAL gates pass
+  `occasionOf(access.event.occasion)`, so a style from another occasion is refused as not-found.
+  The guest picker and host/support Full Sets list `stylesForPlan(..., context.theme.occasion)`.
+  `buildKeepsakeContext` adds `theme.occasion` to the closed context. No other input changes.
+- **Rendering.** Every text colour comes from a ground (`grounds(look, accent)` in `kit.tsx`).
+  `occasion-contrast.test.ts` holds each one at AA for every look × accent, including dark grounds
+  over a white theme image under `IMAGE_SCRIM` (0.92). Full Set slots keep the `coverCrop` rule,
+  canonical order and exactly five. Slots stay clear of the 40 px ornament band.
+  `occasion-render.test.ts` renders every occasion × look × style through Satori.
+- **Filenames.** The dot in an occasion-scoped id becomes a dash (`…-wedding-arch.jpg`).
+
 ## 7c. Signage and previews
 
 product.md §10.1, §11.3; decision D19. Extends the Slice 8 signage renderer (`lib/media/signage.ts`):
@@ -1439,6 +1465,23 @@ input is the closed signage input plus `tableNumber: 1..100`.
   `?preview=table-numbers`.
 
 ---
+
+### Occasion signs (D33) — built 2026-12-09
+
+`lib/media/signage-occasions.ts` gives each occasion except Other a sign design:
+- a field outline (`fieldShape`): arch, ticket, pennant, scallop, slant, inset or perforated;
+- an alignment (start or middle) for name, meta and lockup;
+- a border in the QR card's outer margin (`qrFrame`).
+
+`layoutSignage` places all three (`layout.shape`, `layout.frame`, centred lines). `signage.ts`
+clips the field with the shape, using evenodd for perforations, and draws the frame.
+`presentation()` passes `occasion` (and the Look page's unsaved override). The design-system route
+reads it from the URL.
+
+These never change: the plate, the quiet zone, the brackets, the scan copy, the join line and the
+lockup. `signage-occasions.test.ts` checks the shape and frame against the plate, quiet zone, safe
+area and every text for each occasion × look × format, and decodes each QR. The URL-less preview
+decodes to nothing. Other passes no occasion, so its SVG is unchanged.
 
 ## 7d. Revealed-gallery layouts
 
@@ -1665,6 +1708,13 @@ look's suggested color with "Use this color" (never applied by itself).
 - `original-parity.test.tsx`.
 - `lib/dal/looks.integration.test.ts`: columns, saves, the support log, and the Free gate at save
   and at render.
+
+**Occasion owns layout (D33).** On top of the look, the occasion now picks the keepsake styles
+(§7b "Occasion styles") and the sign's form (§7c "Occasion signs"). On the Look page, the occasion
+comes first, with the copy "Sets the keepsake and sign designs for your kind of event." The look
+follows with "Sets the style: type, colour and finish." The previews follow the unsaved occasion
+at once: a picked style that isn't in the new occasion falls back to Print/Signature. On
+`/design-system`, `?occasion=` selects the occasion for every section.
 
 ## 8. Payment
 

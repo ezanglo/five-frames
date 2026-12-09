@@ -1344,6 +1344,60 @@ Open gallery links on a phone that is **not** signed in as host A.
 - **Evidence / notes:** `lib/dal/looks.integration.test.ts` covers the save refusal on both paths
   and the render fallback.
 
+#### OCC-01 · The guest picker shows the occasion's styles (criteria 110, 112)
+- **Where:** real phone (iPhone Safari and Android Chrome), local or preview build.
+- **Steps:**
+  1. Create a paid Wedding event. Open capture, take one photo, then open Keepsake.
+  2. Look over the five Single-photo thumbnails. Take five photos and look over the five Full Set thumbnails.
+  3. Repeat with one other occasion (e.g. Reunion & trips).
+- **PASS when:** the names are the occasion's (Print, Arch window, Place card, Invitation, Vellum
+  wrap; Signature, Album spread, Gallery wall, Ribbon column, Arch windows). The five in each
+  family can be told apart by shape at thumbnail size. Share and Save produce a JPEG in the
+  event's look. No copy ties the styles to the five photos or calls them "frames".
+- **Result:** NOT RUN
+- **Evidence / notes:** Automated: `lib/keepsakes/styles.test.ts` (registry, gate, picker lists),
+  `occasion-render.test.ts` (every occasion × look × style through Satori),
+  `occasion-contrast.test.ts`, and `keepsakes*.integration.test.ts` (the occasion's styles render;
+  another occasion's and Other's are refused). The native share sheet is HUMAN-ONLY.
+
+#### OCC-02 · Other is unchanged (criterion 111)
+- **Where:** local or deployed build.
+- **Steps:** open an event created before D33 (or set to Other). Make each keepsake style and download each sign.
+- **PASS when:** the styles are the original ten and the signs match the pre-D33 designs.
+- **Result:** NOT RUN
+- **Evidence / notes:** `lib/looks/original-parity.test.tsx` (golden) passes, and
+  `occasion-render.test.ts` checks that Other's lists are the original ones.
+
+#### OCC-03 · Changing the occasion (criterion 113)
+- **Where:** desktop browser, local or preview build.
+- **Steps:**
+  1. Settings → Look. Switch Wedding → Party without saving, and watch the keepsake and sign previews.
+  2. Save. Download a table card, then make a guest keepsake.
+  3. Scan the downloaded table card's QR with a real phone, then type its join code.
+- **PASS when:** the previews switch at once; a picked style missing from Party falls back to
+  Print/Signature. Files made after saving use Party's designs, and files downloaded earlier
+  are unchanged. The QR and the code both open the capture page.
+- **Result:** NOT RUN
+- **Evidence / notes:** Printed QR scanning is HUMAN-ONLY.
+
+#### OCC-04 · Every occasion's signs keep the QR rules (criterion 114) — HUMAN-ONLY print check
+- **Where:** `/design-system?occasion=<key>#signage` on a local dev build; a home printer; a real phone.
+- **Steps:** for each occasion, print the table card and poster in its recommended look. Scan each from 30 cm and 1 m.
+- **PASS when:** every QR scans to the capture link. Nothing touches the white plate or its quiet
+  zone. The join line and lockup are present. The field outline reads as the occasion's design
+  (arch, ticket, pennant, scallop, slant, inset panel, perforation).
+- **Result:** NOT RUN
+- **Evidence / notes:** Automated: `lib/media/signage-occasions.test.ts` checks the layout rules and
+  decodes every occasion × look × format with the real decoder; the preview decodes to nothing.
+  Physical print and scanning are HUMAN-ONLY.
+
+#### OCC-05 · Occasion designs look finished — HUMAN-ONLY visual review (criterion 112)
+- **Where:** `/design-system?occasion=<key>` for each of the seven occasions, in "one look" and "all looks".
+- **PASS when:** the reviewer approves each occasion's direction (design-direction.md →
+  "Occasion keepsakes and signage", currently *awaiting human visual verification*). Placeholder
+  art (progress.md) is acceptable for this pass.
+- **Result:** NOT RUN
+
 ### F. Operator / manual payment
 
 Automated (provider-side) refund execution is **out of scope**. Refunds are executed outside the

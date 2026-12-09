@@ -190,6 +190,14 @@ change, not a refactor.
   band and never reach the QR plate or a photo. FiveFrames Original must stay byte-identical
   (`lib/looks/original-parity.test.tsx`); regenerate its golden file only for a deliberate change
   to the original design.
+- **Occasion styles (D33) are per occasion, and the gate needs the occasion.** `stylesForPlan` and
+  `isStyleAllowed` take the event's occasion (`occasionOf(event.occasion)`): a style must be in
+  `OCCASION_STYLES[occasion]` and allowed by the plan. Never list or accept a style without it. New
+  ids are occasion-scoped (`wedding.arch`); Other keeps the original ten. Occasion templates take
+  every text colour from a ground in `lib/keepsakes/occasions/kit.tsx` (never their own), so
+  `occasion-contrast.test.ts` covers them. A sign's occasion form (field outline, alignment, QR-card
+  border) lives in `lib/media/signage-occasions.ts` and is placed by `signage-layout.ts` like any
+  other mark.
 - **Signage draws only what `lib/media/signage-layout.ts` places.** Any new mark, text or image
   on a sign goes into the layout model first, so `signage.test.ts` checks it against the plate,
   the quiet zone and the safe area. Text is outlined from the bundled TTFs, not `<text>`. Keep the
