@@ -19,6 +19,7 @@ import type { PlanFeatures } from "@/lib/plans/registry";
 import type { LookFontKey } from "@/lib/looks/fonts";
 import { DEFAULT_OCCASION, OCCASION_KEYS, type OccasionKey } from "@/lib/looks/occasions";
 import { BIRTHDAY_FULL_SET, BIRTHDAY_SINGLE } from "./occasions/birthday";
+import { CHRISTMAS_FULL_SET, CHRISTMAS_SINGLE } from "./occasions/christmas";
 import { CHRISTENING_FULL_SET, CHRISTENING_SINGLE } from "./occasions/christening";
 import { CORPORATE_FULL_SET, CORPORATE_SINGLE } from "./occasions/corporate";
 import { DEBUT_FULL_SET, DEBUT_SINGLE } from "./occasions/debut";
@@ -73,8 +74,7 @@ export const OCCASION_STYLES = {
   party: { single: [PRINT, ...PARTY_SINGLE], fullSet: [SIGNATURE, ...PARTY_FULL_SET] },
   corporate: { single: [PRINT, ...CORPORATE_SINGLE], fullSet: [SIGNATURE, ...CORPORATE_FULL_SET] },
   reunion: { single: [PRINT, ...REUNION_SINGLE], fullSet: [SIGNATURE, ...REUNION_FULL_SET] },
-  // Christmas (D34 c) uses Other's designs until its own ship.
-  christmas: { single: SINGLE_STYLES, fullSet: FULL_SET_STYLES },
+  christmas: { single: [PRINT, ...CHRISTMAS_SINGLE], fullSet: [SIGNATURE, ...CHRISTMAS_FULL_SET] },
   other: { single: SINGLE_STYLES, fullSet: FULL_SET_STYLES },
 } as const satisfies Record<OccasionKey, { single: readonly KeepsakeStyleMeta[]; fullSet: readonly KeepsakeStyleMeta[] }>;
 
@@ -84,6 +84,7 @@ export const ALL_SINGLE_STYLES = [
   ...WEDDING_SINGLE,
   ...DEBUT_SINGLE,
   ...BIRTHDAY_SINGLE,
+  ...CHRISTMAS_SINGLE,
   ...CHRISTENING_SINGLE,
   ...PARTY_SINGLE,
   ...CORPORATE_SINGLE,
@@ -96,6 +97,7 @@ export const ALL_FULL_SET_STYLES = [
   ...WEDDING_FULL_SET,
   ...DEBUT_FULL_SET,
   ...BIRTHDAY_FULL_SET,
+  ...CHRISTMAS_FULL_SET,
   ...CHRISTENING_FULL_SET,
   ...PARTY_FULL_SET,
   ...CORPORATE_FULL_SET,

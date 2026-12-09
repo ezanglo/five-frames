@@ -1,6 +1,7 @@
 import { CENTER_FOCUS, type CropFocus } from "./crop";
 import type { FullSetStyleId, KeepsakeStyleId, SingleStyleId } from "./styles";
 import { BIRTHDAY_GEOMETRY } from "./occasions/birthday";
+import { CHRISTMAS_GEOMETRY } from "./occasions/christmas";
 import { CHRISTENING_GEOMETRY } from "./occasions/christening";
 import { CORPORATE_GEOMETRY } from "./occasions/corporate";
 import { DEBUT_GEOMETRY } from "./occasions/debut";
@@ -14,6 +15,7 @@ const OCCASION_GEOMETRY: readonly OccasionGeometry[] = [
   WEDDING_GEOMETRY,
   DEBUT_GEOMETRY,
   BIRTHDAY_GEOMETRY,
+  CHRISTMAS_GEOMETRY,
   CHRISTENING_GEOMETRY,
   PARTY_GEOMETRY,
   CORPORATE_GEOMETRY,
