@@ -4,7 +4,7 @@ import { FULL_SET_FOCUS } from "../crop";
 import { FULL_SET_CANVAS, nameSize, SINGLE_CANVAS, type Box, type NameSteps, type SlotRect } from "../geometry";
 import { Lockup, ON_LIGHT, oneColour } from "../templates/brand";
 import { displayName, lookLayers, nameType } from "../templates/look";
-import { Img, SLOT_FILL, WHITE, withAlpha } from "../templates/parts";
+import { Img, SLOT_FILL, softRadius, WHITE, withAlpha } from "../templates/parts";
 import { bodyFont, clamp, ellipsis, type KeepsakeTarget } from "../templates/target";
 import type { LookDefinition } from "@/lib/looks/schema";
 import type { OrnamentTone } from "@/lib/looks/ornaments";
@@ -91,9 +91,9 @@ export function OccasionCanvas({
         color: look.palette.ink,
       }}
     >
-      {layers.texture && <Img src={layers.texture} width={canvas.width} height={canvas.height} style={{ position: "absolute", left: 0, top: 0 }} />}
+      {layers.texture && <Img square src={layers.texture} width={canvas.width} height={canvas.height} style={{ position: "absolute", left: 0, top: 0 }} />}
       {children}
-      {layers.ornament && <Img src={layers.ornament} width={canvas.width} height={canvas.height} style={{ position: "absolute", left: 0, top: 0 }} />}
+      {layers.ornament && <Img square src={layers.ornament} width={canvas.width} height={canvas.height} style={{ position: "absolute", left: 0, top: 0 }} />}
     </div>
   );
 }
@@ -116,24 +116,31 @@ export function Block({ x, y, w, h, color, radius = 0, style }: { x: number; y: 
 
 /** A decoration drawn as SVG (registry colours only), placed at pixel size. */
 export function Decor({ x, y, w, h, svg, style }: { x: number; y: number; w: number; h: number; svg: string; style?: CSSProperties }) {
-  return <Img src={svgUri(w, h, svg)} width={w} height={h} style={{ position: "absolute", left: x, top: y, ...style }} />;
+  return <Img square src={svgUri(w, h, svg)} width={w} height={h} style={{ position: "absolute", left: x, top: y, ...style }} />;
 }
 
 export function svgUri(w: number, h: number, body: string): string {
   return `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${body}</svg>`)}`;
 }
 
-/** A Full Set slot: the photo cover-cropped to the slot (the server prepared the same crop). */
+/**
+ * A Full Set slot: the photo cover-cropped to the slot (the server prepared the same crop). The
+ * slot clips the photo, so the slot carries the soft corner (`softRadius`); `square` keeps a hard
+ * edge where it is the point (a contact sheet, a stamp sheet), and per-corner radii in `style`
+ * (an arch) win.
+ */
 export function SlotPhotoBox({
   rect,
   photo,
-  radius = 0,
+  radius,
+  square = false,
   wrapped,
   style,
 }: {
   rect: SlotRect;
   photo: SlotPhoto;
   radius?: number | string;
+  square?: boolean;
   /** Inside a wrapper: placed at this offset instead of the slot's canvas position. */
   wrapped?: { x: number; y: number };
   style?: CSSProperties;
@@ -148,13 +155,13 @@ export function SlotPhotoBox({
         height: rect.height,
         display: "flex",
         overflow: "hidden",
-        borderRadius: radius,
+        borderRadius: square ? (radius ?? 0) : softRadius(radius, rect.width, rect.height),
         background: SLOT_FILL,
         ...style,
       }}
     >
       {/* An empty slot (preview only, D29) is just the slot fill. */}
-      {photo.src && <Img src={photo.src} width={rect.width} height={rect.height} focus={FULL_SET_FOCUS} />}
+      {photo.src && <Img square src={photo.src} width={rect.width} height={rect.height} focus={FULL_SET_FOCUS} />}
     </div>
   );
 }

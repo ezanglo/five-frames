@@ -69,7 +69,7 @@ function PlaceCard({ input, target }: SingleProps) {
   const texture = THEME_IMAGE_BOXES["wedding.placecard"]!;
   return (
     <OccasionCanvas input={input} target={target} background={g.tint.bg} tone="paper">
-      {theme.image && <Img src={theme.image.src} width={texture.width} height={texture.height} focus={texture.focus} style={{ position: "absolute", left: 0, top: 0, opacity: 0.12 }} />}
+      {theme.image && <Img square src={theme.image.src} width={texture.width} height={texture.height} focus={texture.focus} style={{ position: "absolute", left: 0, top: 0, opacity: 0.12 }} />}
       {/* The tent's foot: a flat shadow block, then the card. */}
       <Block x={card.x + 10} y={card.y + 16} w={card.w} h={card.h} color={withAlpha(theme.look.palette.ink, 0.1)} radius={6} />
       <Block x={card.x} y={card.y} w={card.w} h={card.h} color={WHITE} radius={6} />
@@ -184,7 +184,7 @@ function GalleryWall({ input, target }: FullSetProps) {
   const shadow = withAlpha(theme.look.palette.ink, 0.1);
   return (
     <OccasionCanvas input={input} target={target} background={g.tint.bg} tone="paper">
-      {theme.image && <Img src={theme.image.src} width={texture.width} height={texture.height} focus={texture.focus} style={{ position: "absolute", left: 0, top: 0, opacity: 0.1 }} />}
+      {theme.image && <Img square src={theme.image.src} width={texture.width} height={texture.height} focus={texture.focus} style={{ position: "absolute", left: 0, top: 0, opacity: 0.1 }} />}
       {photos.map((photo, i) => (
         <MattedSlot key={i} rect={slots[i]} photo={photo} pad={24} paper={WHITE} shadow={shadow} />
       ))}

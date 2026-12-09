@@ -248,7 +248,7 @@ function Stage({ input, target }: FullSetProps) {
     <OccasionCanvas input={input} target={target} background={g.deep.bg} tone="night">
       {theme.image && (
         <>
-          <Img src={theme.image.src} width={ground.width} height={ground.height} focus={ground.focus} style={{ position: "absolute", left: 0, top: 0 }} />
+          <Img square src={theme.image.src} width={ground.width} height={ground.height} focus={ground.focus} style={{ position: "absolute", left: 0, top: 0 }} />
           <Block x={0} y={0} w={FW} h={FH} color={withAlpha(theme.look.palette.deep, IMAGE_SCRIM)} />
         </>
       )}

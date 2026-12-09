@@ -14,7 +14,7 @@ import { Lockup, ON_LIGHT, oneColour, Wordmark } from "./brand";
 import type { OrnamentTone } from "@/lib/looks/ornaments";
 import { OCCASION_FULL_SET_TEMPLATES } from "../occasions/templates";
 import { displayName, lookLayers, nameType } from "./look";
-import { Img, ShadowedBox, SLOT_FILL, WHITE, withAlpha, type ShadowSpec } from "./parts";
+import { Img, ShadowedBox, SLOT_FILL, softRadius, WHITE, withAlpha, type ShadowSpec } from "./parts";
 import { bodyFont, clamp, ellipsis, type KeepsakeTarget } from "./target";
 
 /**
@@ -109,9 +109,9 @@ function Canvas({
         color: look.palette.ink,
       }}
     >
-      {layers.texture && <Img src={layers.texture} width={FULL_SET_CANVAS.width} height={FULL_SET_CANVAS.height} style={{ position: "absolute", left: 0, top: 0 }} />}
+      {layers.texture && <Img square src={layers.texture} width={FULL_SET_CANVAS.width} height={FULL_SET_CANVAS.height} style={{ position: "absolute", left: 0, top: 0 }} />}
       {children}
-      {layers.ornament && <Img src={layers.ornament} width={FULL_SET_CANVAS.width} height={FULL_SET_CANVAS.height} style={{ position: "absolute", left: 0, top: 0 }} />}
+      {layers.ornament && <Img square src={layers.ornament} width={FULL_SET_CANVAS.width} height={FULL_SET_CANVAS.height} style={{ position: "absolute", left: 0, top: 0 }} />}
     </div>
   );
 }
@@ -128,12 +128,12 @@ function Slot({ rect, photo, radius, position = "absolute" }: { rect: SlotRect; 
         height: rect.height,
         display: "flex",
         overflow: "hidden",
-        borderRadius: radius,
+        borderRadius: softRadius(radius, rect.width, rect.height),
         background: SLOT_FILL,
       }}
     >
       {/* An empty slot (preview only, D29) is just the slot fill. */}
-      {photo.src && <Img src={photo.src} width={rect.width} height={rect.height} focus={FULL_SET_FOCUS} />}
+      {photo.src && <Img square src={photo.src} width={rect.width} height={rect.height} focus={FULL_SET_FOCUS} />}
     </div>
   );
 }
@@ -198,7 +198,7 @@ function Signature({ input, target }: Props) {
       <div style={{ position: "absolute", left: 72, right: 260, top: 1304, height: 496, display: "flex", flexDirection: "row", alignItems: "center", gap: 36 }}>
         {theme.image && (
           <div style={{ display: "flex", width: seal.width, height: seal.height, borderRadius: 64, overflow: "hidden", flexShrink: 0, boxShadow: `0 0 0 6px ${look.palette.paper}, 0 0 0 8px ${theme.accent.tint}` }}>
-            <Img src={theme.image.src} width={seal.width} height={seal.height} focus={seal.focus} />
+            <Img square src={theme.image.src} width={seal.width} height={seal.height} focus={seal.focus} />
           </div>
         )}
         <div style={{ display: "flex", flexDirection: "column", gap: 18, minWidth: 0, flexShrink: 1 }}>
@@ -236,7 +236,7 @@ function Strip({ input, target, shadows }: Props) {
     <Canvas background={onImage ? look.palette.deep : theme.accent.fill} target={target} input={input} tone={onImage ? "night" : "fill"}>
       {theme.image && (
         <>
-          <Img src={theme.image.src} width={ground.width} height={ground.height} focus={ground.focus} style={{ position: "absolute", left: 0, top: 0 }} />
+          <Img square src={theme.image.src} width={ground.width} height={ground.height} focus={ground.focus} style={{ position: "absolute", left: 0, top: 0 }} />
           <Fill {...FULL_SET_CANVAS} style={{ backgroundImage: "linear-gradient(180deg, rgba(21,18,31,.62) 0%, rgba(21,18,31,.42) 38%, rgba(21,18,31,.9) 100%)" }} />
         </>
       )}
@@ -316,7 +316,7 @@ function Spotlight({ input, target }: Props) {
       <div style={{ position: "absolute", left: 0, top: 1536, width: FULL_SET_CANVAS.width, height: band.height, display: "flex", overflow: "hidden" }}>
         {theme.image ? (
           <>
-            <Img src={theme.image.src} width={band.width} height={band.height} focus={band.focus} style={{ position: "absolute", left: 0, top: 0 }} />
+            <Img square src={theme.image.src} width={band.width} height={band.height} focus={band.focus} style={{ position: "absolute", left: 0, top: 0 }} />
             <Fill width={band.width} height={band.height} style={{ backgroundImage: "linear-gradient(90deg, rgba(21,18,31,.9) 0%, rgba(21,18,31,.72) 55%, rgba(21,18,31,.5) 100%)" }} />
           </>
         ) : (
@@ -356,7 +356,7 @@ function Prints({ input, target, shadows }: Props) {
     <Canvas background={theme.accent.tint} target={target} input={input} tone="paper">
       {theme.image && (
         <>
-          <Img src={theme.image.src} width={texture.width} height={texture.height} focus={texture.focus} style={{ position: "absolute", left: 0, top: 0, opacity: 0.12 }} />
+          <Img square src={theme.image.src} width={texture.width} height={texture.height} focus={texture.focus} style={{ position: "absolute", left: 0, top: 0, opacity: 0.12 }} />
           <Fill {...FULL_SET_CANVAS} style={{ background: theme.accent.tint, opacity: 0.55 }} />
         </>
       )}

@@ -21,23 +21,51 @@ export function withAlpha(hex: string, alpha: number): string {
 }
 
 /**
+ * The default corner radius for a keepsake photo: about 2% of its shorter side, clamped to
+ * 6–18 px, so a photo reads as a soft print rather than a hard-cut rectangle at any size.
+ */
+export function photoRadius(width: number, height: number): number {
+  return Math.min(18, Math.max(6, Math.round(Math.min(width, height) * 0.02)));
+}
+
+/**
+ * The radius a photo actually gets: a template's own numeric radius when it is larger than the
+ * default (arches, circles, rounded windows keep their shape), the default otherwise.
+ */
+export function softRadius(own: number | string | undefined, width: number, height: number): number | string {
+  if (typeof own === "string") return own;
+  return Math.max(own ?? 0, photoRadius(width, height));
+}
+
+const CORNER_KEYS = ["borderTopLeftRadius", "borderTopRightRadius", "borderBottomLeftRadius", "borderBottomRightRadius"] as const;
+
+/**
  * A photo or theme image filling exactly `width × height`. On export the server has already
  * cropped the bytes to this box with `coverCrop` and the same focus, so `object-fit` is a no-op;
  * in the preview the browser applies the same crop from `object-position`.
+ *
+ * Photos get softly rounded corners by default (`photoRadius`). Pass `square` for anything that
+ * isn't a free-standing photo (full-canvas textures, ornaments, SVG decorations, theme-image
+ * grounds), for a photo inside a clipping slot, and for styles whose square edge is the point
+ * (a perforated stamp, a contact sheet). A style that sets its own per-corner radii keeps them.
  */
 export function Img({
   src,
   width,
   height,
   focus = CENTER_FOCUS,
+  square = false,
   style,
 }: {
   src: string;
   width: number;
   height: number;
   focus?: CropFocus;
+  square?: boolean;
   style?: CSSProperties;
 }) {
+  const shaped = style && CORNER_KEYS.some((k) => style[k] !== undefined);
+  const radius = square || shaped ? {} : { borderRadius: softRadius(style?.borderRadius as number | string | undefined, width, height) };
   return (
     <img
       src={src}
@@ -53,6 +81,7 @@ export function Img({
         objectPosition: objectPosition(focus),
         flexShrink: 0,
         ...style,
+        ...radius,
       }}
     />
   );

@@ -135,7 +135,7 @@ function Report({ input, target }: SingleProps) {
       <Block x={0} y={0} w={W} h={head.height} color={g.deep.bg} />
       {theme.image && (
         <>
-          <Img src={theme.image.src} width={head.width} height={head.height} focus={head.focus} style={{ position: "absolute", left: 0, top: 0 }} />
+          <Img square src={theme.image.src} width={head.width} height={head.height} focus={head.focus} style={{ position: "absolute", left: 0, top: 0 }} />
           <Block x={0} y={0} w={W} h={head.height} color={withAlpha(theme.look.palette.deep, IMAGE_SCRIM)} />
         </>
       )}

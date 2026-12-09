@@ -650,6 +650,8 @@ never more thumbnails in this row.
 Canvas **1080 × 1350 (4:5)** for all five. Order and ids: `print` (preselected), `booth`,
 `poster`, `journal`, `album`.
 
+**Photo corners (2026-12-09, at the user's direction):** every keepsake photo, in both families and every occasion, has softly rounded corners by default: 2% of its shorter side, clamped to 6–18 px (`photoRadius` in `lib/keepsakes/templates/parts.tsx`). A style's own larger radius or shape wins; a hard edge is opt-in (`square`) only where it is the point (Reunion's Postage stamp, Snapshot, Contact sheet and Stamp sheet). Signage is unchanged.
+
 | Style | Composition | Theme image use | Message |
 |---|---|---|---|
 | **Print** (default) | The FiveFrames printed photo: white paper, the photo contained with 64px margins, and a caption lip: message → Fraunces event name → accent square + date + hashtag, with the lockup at the right of that row | none | yes (2 lines) |

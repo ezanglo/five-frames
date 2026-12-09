@@ -73,7 +73,7 @@ function Stamp({ input, target }: SingleProps) {
       {/* Perforations: circles of the ground colour bitten out of the stamp's edge. */}
       <Decor x={sx - 12} y={sy - 12} w={sw + 24} h={sh + 24} svg={perforation(12, 12, sw, sh, 11, 34, g.tint.bg)} />
       <At x={sx + pad} y={sy + pad} w={win.width} h={win.height}>
-        <Img src={photo.src} width={win.width} height={win.height} />
+        <Img square src={photo.src} width={win.width} height={win.height} />
       </At>
       <Postmark x={80} y={sy + sh + 50} size={mark} date={event.date} hashtag={event.hashtag} ground={g.tint} ink={theme.look.palette.ink} />
       <At x={80 + mark + 40} y={sy + sh + 60} w={W - 80 - mark - 40 - 72} h={mark - 20} style={{ flexDirection: "column", justifyContent: "center", gap: 12 }}>
@@ -172,7 +172,7 @@ function Snapshot({ input, target }: SingleProps) {
     <OccasionCanvas input={input} target={target} background={g.night.bg} tone="night">
       <Decor x={sx - 8} y={sy - 8} w={sw + 16} h={sh + 16} svg={`<path d="${scallopRectPath(8, 8, sw, sh, 6)}" fill="${WHITE}"/>`} />
       <At x={sx + pad} y={sy + pad} w={win.width} h={win.height}>
-        <Img src={photo.src} width={win.width} height={win.height} />
+        <Img square src={photo.src} width={win.width} height={win.height} />
       </At>
       {/* Photo corners holding the print to the album page. */}
       {corner(sx - 22, sy - 22, 0)}
@@ -208,7 +208,7 @@ function ContactSheet({ input, target }: FullSetProps) {
       ))}
       <Decor x={0} y={0} w={FW} h={FH} svg={bands.map(holes).join("")} />
       {photos.map((photo, i) => (
-        <SlotPhotoBox key={i} rect={slots[i]} photo={photo} />
+        <SlotPhotoBox key={i} rect={slots[i]} photo={photo} square />
       ))}
       {/* The last frame of the strip is the label: name, date, hashtag in grease pencil colour. */}
       <At x={630} y={1190} w={450} h={300} style={{ border: `4px solid ${theme.accent.onDark}`, flexDirection: "column", justifyContent: "center", padding: 28, gap: 12 }}>
@@ -269,7 +269,7 @@ function StampSheet({ input, target }: FullSetProps) {
         </Fragment>
       ))}
       {photos.map((photo, i) => (
-        <SlotPhotoBox key={i} rect={slots[i]} photo={photo} />
+        <SlotPhotoBox key={i} rect={slots[i]} photo={photo} square />
       ))}
       <At x={name.x} y={name.y} w={name.width} h={name.height} style={{ flexDirection: "column", justifyContent: "space-between", padding: 10 }}>
         <Name input={input} target={target} steps={[52, 44, 38, 32]} lines={3} color={g.fill.text} />

@@ -86,9 +86,9 @@ function Canvas({
         color: look.palette.ink,
       }}
     >
-      {layers.texture && <Img src={layers.texture} width={SINGLE_CANVAS.width} height={SINGLE_CANVAS.height} style={{ position: "absolute", left: 0, top: 0 }} />}
+      {layers.texture && <Img square src={layers.texture} width={SINGLE_CANVAS.width} height={SINGLE_CANVAS.height} style={{ position: "absolute", left: 0, top: 0 }} />}
       {children}
-      {layers.ornament && <Img src={layers.ornament} width={SINGLE_CANVAS.width} height={SINGLE_CANVAS.height} style={{ position: "absolute", left: 0, top: 0 }} />}
+      {layers.ornament && <Img square src={layers.ornament} width={SINGLE_CANVAS.width} height={SINGLE_CANVAS.height} style={{ position: "absolute", left: 0, top: 0 }} />}
     </div>
   );
 }
@@ -239,7 +239,7 @@ function Poster({ input, target }: Props) {
     <Canvas background={look.palette.paper} target={target} input={input} tone="paper">
       {theme.image ? (
         <>
-          <Img src={theme.image.src} width={field.width} height={field.height} focus={field.focus} style={{ position: "absolute", top: 0, left: 0 }} />
+          <Img square src={theme.image.src} width={field.width} height={field.height} focus={field.focus} style={{ position: "absolute", top: 0, left: 0 }} />
           <div style={{ position: "absolute", top: 0, left: 0, width: field.width, height: field.height, display: "flex", backgroundImage: "linear-gradient(180deg, rgba(20,20,20,.20) 0%, rgba(20,20,20,.55) 45%, rgba(20,20,20,.92) 100%)" }} />
         </>
       ) : (
@@ -372,7 +372,7 @@ function Album({ input, target }: Props) {
   return (
     <Canvas background={theme.accent.tint} target={target} input={input} tone="paper">
       {theme.image && (
-        <Img src={theme.image.src} width={texture.width} height={texture.height} focus={texture.focus} style={{ position: "absolute", top: 0, left: 0, opacity: 0.12 }} />
+        <Img square src={theme.image.src} width={texture.width} height={texture.height} focus={texture.focus} style={{ position: "absolute", top: 0, left: 0, opacity: 0.12 }} />
       )}
       <div style={{ display: "flex", flexDirection: "column", width: "100%", height: "100%", alignItems: "center", justifyContent: "center" }}>
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", marginTop: -40 }}>
