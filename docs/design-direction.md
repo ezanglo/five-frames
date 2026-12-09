@@ -420,7 +420,7 @@ accent *text*: guest `text-brand` usages move to it, because marigold fill on wh
 `live`/`success`/`danger` status colors, host chrome, auth, marketing, the Operator Console, the
 FiveFrames logo and the QR plate are never themed.
 
-### Occasions and looks *(approved 2026-12-08, D31; looks retired by D35 once every occasion has collections, see "Looks retired (D35)")*
+### Occasions and looks *(approved 2026-12-08, D31; still current: retiring looks, D35, is deferred)*
 
 Behavior is product.md §10.1 ("Occasion and look") and D31. This is the design brief. The looks
 themselves need a design board, like the 2026-09-30 one, before they're built.
@@ -1100,12 +1100,17 @@ make review much easier: the current sample set is mostly party shots.
 `/private/tmp/claude-501/s/757669071890/scratchpad/wedding-proto/out/` (`overview.png`, and
 `A/`, `B/`, `C/` each with seven images and a contact sheet).
 
-### Christmas, Birthday, Corporate *(directions being prototyped)*
+### Christmas, Birthday, Corporate *(built, approved and locked 2026-12-10)*
 
-Three premium directions each are being prototyped at the Wedding collections' standard.
-Christmas is a new occasion (D34); its direction is the user's pending choice, and until it ships
-Christmas uses Other's designs. Whether new Birthday and Corporate directions replace their D33
-sets is a separate, pending decision.
+Each has three collections at the Wedding collections' standard, ported from the prototypes, plus
+three host-picked sign designs:
+
+- **Birthday:** Pâtisserie, Foil balloon party, Milestone editorial (replacing D33's set).
+- **Christmas:** Parol & capiz, Classic evergreen, Noche Buena (a new occasion, D34).
+- **Corporate:** Gala night, Conference grid, Annual report (replacing D33's set).
+
+These collections own their palette, type and ornament; the look and accent don't change them.
+The user locked these designs as shipped on 2026-12-10.
 
 ### Collection signs: restraint *(2026-12-10, after review)*
 
@@ -1127,7 +1132,7 @@ rules the collection signs now follow:
   gold. The maroon ground is gone.
 - **Balloon** stays cobalt, now flat.
 
-### Looks retired (D35) *(2026-12-09, planned)*
+### Looks retired (D35) *(deferred 2026-12-10: looks stay a host choice for now)*
 
 Collections carry their own palette, type and ornament, so looks go (decisions.md D35). The host's
 design choices become occasion, sign design, and the optional theme image, accent and hashtag.
@@ -1136,7 +1141,7 @@ becomes theme settings without a look picker, and `/design-system` loses its Loo
 Retirement waits until every occasion below has its collections; until Other's land, Other stays
 pinned to its golden file.
 
-### Remaining occasions (D35) *(2026-12-09, planned; built directly in code, reviewed on `/design-system`)*
+### Remaining occasions (D35) *(deferred 2026-12-10: Debut, Christening, Party, Reunion and Other keep their D33 designs for now)*
 
 Each gets Print and Signature plus three collections (4 Single-photo, 2 Full Set and 1 sign design
 each), at the premium bar of Wedding, Birthday, Christmas and Corporate. These replace each

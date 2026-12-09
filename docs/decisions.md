@@ -1536,9 +1536,11 @@ style is available in every look").
 
 ## D34 — Wedding collections, a host-picked sign design, and Christmas as an occasion
 
-**Status:** Accepted (2026-12-09). Not built. Product: product.md §10, §10.1, §10.2, §10.2.1,
-§10.2.2, §11.3, §15.3.1, §18, criterion 99 amended, criteria 115–122. Extends D33. Designs: design-direction.md → "Wedding
-collections (D34)".
+**Status:** Accepted (2026-12-09). Built and shipped (`main` at `669de4c`), extended to Birthday,
+Christmas and Corporate, and locked as shipped by the user on 2026-12-10 ("the current designs
+are good for now, lets lock in with the current choices"). Product: product.md §10, §10.1,
+§10.2, §10.2.1, §10.2.2, §11.3, §15.3.1, §18, criteria 44, 54, 99, 102, 110, 112 amended,
+criteria 115–122. Extends D33. Designs: design-direction.md → "Wedding collections (D34)".
 
 **Context.** The user rejected D33's Wedding styles as generic ("it doesn't strike like it's for
 a wedding"). Three premium prototype directions were made (Invitation suite, Romantic botanical,
@@ -1599,8 +1601,14 @@ especially in the Philippines.
 - Christmas is not a capture or plan change. An occasion still never changes the capture flow,
   plan, price or frame count.
 
-**Pending, not part of D34.** Birthday and Corporate are getting new premium prototype
-directions that may later replace their D33 styles. That is a separate decision.
+**Extended 2026-12-09, accepted 2026-12-10.** Birthday, Christmas and Corporate got three
+collections each, ported from premium prototypes, with three host-picked sign designs, one per
+collection. Birthday's and Corporate's collections replace their D33 styles and signs; this was
+first built as provisional and the user accepted it on 2026-12-10. Unlike Wedding's, these
+collections and sign designs carry their own palette, type and ornament: the look and the
+accent don't change them, and over a theme image their signs use a neutral shade. Debut,
+Christening & dedication, Party, Reunion & trips and Other keep their D33 designs, dressed by
+the look.
 
 **Reasoning:**
 - Wedding is the core occasion. Three distinct premium directions give its guests a real choice
@@ -1620,7 +1628,11 @@ directions that may later replace their D33 styles. That is a separate decision.
 
 ## D35 — Looks retired; every occasion gets collections
 
-**Status:** Accepted (2026-12-09). Not built. Product: product.md §4 principle 10, §5.1.3, §10,
+**Status:** Deferred 2026-12-10 (user: current designs locked for now). Not built. Both parts
+are deferred: retiring looks, and collections for the remaining occasions. The reasoning below is
+kept for when it is picked up again. product.md was returned to the shipped behaviour (looks are
+a host choice; criteria 100, 103, 104 restored; criteria 123–128 marked deferred). When
+accepted, this decision's product.md changes were: §4 principle 10, §5.1.3, §10,
 §10.1, §10.2, §10.2.1, §10.2.2, §10.4, §10.5, §11.1, §11.3, §13, §15.3, §15.3.1, §18, §19;
 criteria 100, 103, 104 withdrawn, several amended, criteria 123–128. Partly supersedes D31 and
 the "the look dresses them" parts of D33 and D34. Designs: design-direction.md → "Looks retired

@@ -1,6 +1,6 @@
 # FiveFrames — Progress
 
-Last updated: 2026-12-09 (**D34 built, awaiting visual review: Wedding keeps three premium collections; Birthday, Christmas and Corporate get three collections and three host-picked sign designs each (Phase 6); fixed copy approved 2026-12-10; on `main` at `669de4c`.** **D33 occasion keepsakes and signage built (`eb8369f`), awaiting human visual verification.** **Pilot feedback built on `feat/pilot-feedback`: join code, occasions and looks, keepsake labels. Awaiting the user's review, visual approval and real-device checks.** **D29 keepsake changes, D30 support downloads, the Photos tab viewer and the Terms/Privacy pages are `complete`: tests and the user's local check passed.** Not deployed; production already has the D30 migration (applied by mistake, see below), and the legal pages await a lawyer's review. **Slice 27, operator support access, is `complete`: migration on dev, all tests and the human checklist passed.** Slice 26, "Download all" as ZIP files, is `complete`. Slice 25, media storage on Cloudflare R2, is `complete`. Slice 24, table-number cards, is `complete`. Slice 23, time sections, is `complete`. Slice 22, the operator capacity override, is `complete`. Slice 21, the Free first event, is `complete`. Slice 20 is complete and deploys with 21. Sales-led payment (D23) and Slice 19 still await a new RC and human verification.)
+Last updated: 2026-12-10 (**D34 shipped and locked: Wedding, Birthday, Christmas and Corporate have three collections and three host-picked sign designs each; the user approved the designs and fixed copy on 2026-12-10, and they are on `main` at `669de4c`, with production migrations applied. D35 (retiring looks, collections for the remaining occasions) is deferred. No further design work is planned; the open items are the real-device and print checks OCC-01–07 and LOOK-02 (print) in release-validation.md.** **D33 occasion keepsakes and signage built (`eb8369f`), awaiting human visual verification.** **Pilot feedback built on `feat/pilot-feedback`: join code, occasions and looks, keepsake labels. Awaiting the user's review, visual approval and real-device checks.** **D29 keepsake changes, D30 support downloads, the Photos tab viewer and the Terms/Privacy pages are `complete`: tests and the user's local check passed.** Not deployed; production already has the D30 migration (applied by mistake, see below), and the legal pages await a lawyer's review. **Slice 27, operator support access, is `complete`: migration on dev, all tests and the human checklist passed.** Slice 26, "Download all" as ZIP files, is `complete`. Slice 25, media storage on Cloudflare R2, is `complete`. Slice 24, table-number cards, is `complete`. Slice 23, time sections, is `complete`. Slice 22, the operator capacity override, is `complete`. Slice 21, the Free first event, is `complete`. Slice 20 is complete and deploys with 21. Sales-led payment (D23) and Slice 19 still await a new RC and human verification.)
 
 - **Plans (D24), Slices 20–24 (roadmap.md).** Slice 20, the plan model, is `complete`. See
   [Slice 20](#slice-20--plan-model-2026-10-11-complete). It must deploy together with Slice 21,
@@ -100,7 +100,7 @@ History and reasoning live in [docs/decisions.md](./decisions.md) (consequential
 git history (everything else). Update this file by rewriting it to match current reality, not by
 appending narrative.
 
-## Wedding collections, sign design and Christmas (D34, 2026-12-09): `built, awaiting human visual verification`
+## Wedding collections, sign design and Christmas (D34, 2026-12-09): `shipped, designs approved 2026-12-10; real-device and print checks open`
 
 The user's decision after reviewing three premium Wedding prototypes: "keep all wedding ones, host
 picks the sign, add christmas". Docs: decisions.md D34, product.md criteria 115–122, and
@@ -132,8 +132,8 @@ design-direction.md → "Wedding collections".
   Docker only.
 
 **Pending:**
-- the user's visual review on `/design-system?occasion=wedding` and Look → Signage;
-- Phase 6 (below): the user's visual review of Birthday, Christmas and Corporate;
+- ~~the user's visual review~~ approved 2026-12-10, Wedding and Phase 6 alike;
+- real-device and print checks: OCC-01–07 and LOOK-02 (print) in release-validation.md;
 - ~~the production migrations~~ applied 2026-12-10 by the user (`supabase db push`); `supabase
   migration list --linked` shows `20261209000000` through `20261210010000` applied remotely.
 
@@ -141,11 +141,12 @@ design-direction.md → "Wedding collections".
 shots), an illustrator's floral set for Romantic botanical, and a designer's pass on the wax seal
 and envelope liner.
 
-### Phase 6 — Birthday, Christmas and Corporate (2026-12-09): `built, awaiting human visual verification`
+### Phase 6 — Birthday, Christmas and Corporate (2026-12-09): `shipped, approved and locked 2026-12-10`
 
 The user's ask: "Lets try new designs for Birthday, Christmas and Corporate", shown directly in
 `/design-system`. The nine prototype collections are ported as collections. Birthday's and
-Corporate's D33 styles and signs are replaced **provisionally**.
+Corporate's D33 styles and signs are replaced (first built as provisional; the user accepted and
+locked them on 2026-12-10).
 
 - **Keepsakes.** Birthday: Pâtisserie, Balloon, Milestone. Christmas: Parol & capiz, Classic
   evergreen, Noche Buena. Corporate: Gala night, Conference grid, Annual report. Each has four

@@ -1,7 +1,7 @@
 # FiveFrames — Product Definition
 
 Status: ready for technical bootstrap
-Last updated: 2026-12-09 (looks retired and collections for every occasion: the host no longer picks a look. Every occasion has Print and Signature plus three collections (four Single-photo and two Full Set styles each) and three sign designs, one per collection, of which the host picks one; each collection carries its own palette, type and ornament, and uses the accent color only where its design calls for it. Free gets the anchors and the default sign design. A look stored on an event is ignored, §4 principle 10, §5.1.3, §10, §10.1, §10.2, §10.2.1, §10.2.2, §10.4, §10.5, §11.1, §11.3, §13, §15.3, §15.3.1, §18, §19, criteria 29, 44, 54, 61, 66, 75, 90, 101, 102, 110–114, 118, 121, 122 amended, criteria 100, 103, 104 withdrawn, criteria 123–128 (D35). Earlier the same day: Wedding collections, sign design and Christmas: Wedding keeps three premium collections of keepsake styles (Invitation suite, Romantic botanical, Wedding editorial), grouped in the guest's picker beside Print and Signature, as the stated exception to five per family; the host picks a Wedding event's sign design (Invitation, Botanical or Editorial; Free gets the default); Christmas becomes an occasion, with its designs to follow, §10, §10.1, §10.2, §10.2.1, §10.2.2, §11.3, §15.3.1, §18, criterion 99 amended, criteria 115–122 (D34). Earlier the same day: occasion keepsakes and signage: the event's occasion now decides its keepsake and signage designs, and the look dresses them. Each occasion has its own five Single-photo and five Full Set styles and its own design of each signage format. Print and the signature Full Set are in every occasion. Other keeps the original designs, and occasions not yet designed use them. Free is unchanged, §10, §10.1, §10.2, §10.2.1, §10.2.2, §11.3, §18, criteria 44, 99, 102 amended, criteria 110–114. Previously 2026-12-08 (join code: each activated event has a six-character code that guests type on FiveFrames' join page when their phone can't scan the QR. It is a shortcut to the capture link, shown beside every QR, rotated and turned off with the link, limited against guessing, and lets new guests in only until capture closes for good, §8.1, §11.2, §11.3, §13, §15.3, §15.3.1, §16, §18, §19, invariant 7, criteria 105–109. Earlier the same day: occasions and looks: the host picks the event's occasion (Wedding, Debut, Birthday, Christening & dedication, Party, Corporate, Reunion & trips, Other) and one of FiveFrames' looks, which dresses keepsakes and signage. Each occasion recommends five looks from one shared set, and every look stays available. The guest still picks the style. Free gets each occasion's default look. A look may be built around the theme image, §10, §10.1, §10.2, §10.4, §10.5, §11.1, §11.3, §13, §15.3, §15.3.1, §18, §19, criterion 75 amended, criteria 99–104). Previously 2026-10-12 (signage is print-ready files; printing is a separate, agreed add-on, never in a plan's price, §11.3, §15. Earlier the same day: Premium launch price is ₱1,399, reflecting its hands-on set-up and day-of help, §15, §15.3, §18, §19. Previously 2026-10-11: support access may download originals, individually and with "Download all", and make a guest's Full Set keepsake, each logged and shown to the host, §5, §5.1.3, §10.2.3, §18, criteria 22, 91 and 97 amended, criterion 98. Earlier the same day: keepsakes after expiry and Full Set previews: guests keep making keepsakes after hosted access expires, until the media is deleted; while capture is open a guest may preview "Your five" with fewer than five photos, without sharing or saving it; the host can make any one guest's Full Set keepsake from the Photos tab, §5, §10.2, §10.2.2, §10.2.3, invariant 14, criteria 94–97. Earlier the same day: operator support access: FiveFrames staff can open any event's host pages remotely, change its settings, and view and hide its photos, with every action logged and visible to the host. Plan, payment, deletion, ownership, deleting photos and downloading originals stay with the host, §5.1.3; §5, §5.1.1–§5.1.2, §10.1, §15.3, §18, invariants 9 and 13, criteria 22, 23, 43 amended, criteria 89–93 added. Earlier the same day: table-number cards are on Standard as well as Premium, §11.3, criterion 78. Earlier the same day: Free events get the full theme and live dashboard counts, §15.3.1; criteria 83 and 85 withdrawn. Earlier the same day: the paid plans are renamed Standard and Premium, §15.3. Earlier: "Download all" saves ZIP files of up to 500 photos each, on every plan, in MVP, §11.2.3; criteria 33 and 88. Earlier the same day: Premium adds co-host access after launch, §11.2.2; Send to Google Drive and co-host access may be shown as "coming soon" on Premium, §11.2.1–§11.2.2; criterion 87. Earlier the same day: Free is a lighter event: link and on-screen QR only, accent color only, one keepsake style per family, no live counts, §15.3.1; invariant 15 and criteria 75, 82–86 amended. Earlier the same day: plans: a host's first event is Free, then Standard ₱499 or Premium ₱999, one-time fees with no renewals, differing only in guest capacity, hosted access and a few Premium extras, §15.3; Free activation without payment, §7.2; operators may override any event's guest capacity upwards, on any plan, §5.1; Google Drive export, §11.2.1; table-number cards, §11.3; time sections as the default gallery view, §7.5; criteria 70–86). Previously 2026-10-02 (sales-led launch: self-service online payment is built but switched off at launch, so every sale is arranged in conversation and confirmed by a FiveFrames operator, §7.2; e-wallet transfers as a manual payment method, §7.2.1; an Operator Console payment ledger, §5.1.1; criteria 17 and 69). Previously 2026-09-30 (added Event Theme & Keepsakes, §10: one optional host-set event theme — image, accent color, hashtag — carried across guest screens, signage and five FiveFrames keepsake styles that replace the single branded share card; themed signage with previews, §11.3; host-only theme previews allowed before payment, §7.2. Amended the same day: keepsakes now come in two families — five Single-photo keepsake styles and five Full Set keepsake styles that combine a guest session's five committed captures, one of them built on the FiveFrames brandmark's construction, §10.2–§10.2.2; criteria 54–66))
+Last updated: 2026-12-10 (designs locked as shipped: Birthday, Christmas and Corporate join Wedding with three collections each (four Single-photo and two Full Set styles beside Print and Signature) and three host-picked sign designs, one per collection. Their collections carry their own palette and type, so the look and accent don't change them. Debut, Christening & dedication, Party, Reunion & trips and Other keep their five-per-family designs, dressed by the look. Looks stay a host choice. Retiring looks and collections for the remaining occasions (D35) are deferred, criteria 123–128 deferred, §10.2, §10.2.1, §10.2.2, §11.3, §18, criteria 115, 118, 122 amended. Earlier, 2026-12-09: Wedding collections, sign design and Christmas: Wedding keeps three premium collections of keepsake styles (Invitation suite, Romantic botanical, Wedding editorial), grouped in the guest's picker beside Print and Signature, as the stated exception to five per family; the host picks a Wedding event's sign design (Invitation, Botanical or Editorial; Free gets the default); Christmas becomes an occasion, with its designs to follow, §10, §10.1, §10.2, §10.2.1, §10.2.2, §11.3, §15.3.1, §18, criterion 99 amended, criteria 115–122 (D34). Earlier the same day: occasion keepsakes and signage: the event's occasion now decides its keepsake and signage designs, and the look dresses them. Each occasion has its own five Single-photo and five Full Set styles and its own design of each signage format. Print and the signature Full Set are in every occasion. Other keeps the original designs, and occasions not yet designed use them. Free is unchanged, §10, §10.1, §10.2, §10.2.1, §10.2.2, §11.3, §18, criteria 44, 99, 102 amended, criteria 110–114. Previously 2026-12-08 (join code: each activated event has a six-character code that guests type on FiveFrames' join page when their phone can't scan the QR. It is a shortcut to the capture link, shown beside every QR, rotated and turned off with the link, limited against guessing, and lets new guests in only until capture closes for good, §8.1, §11.2, §11.3, §13, §15.3, §15.3.1, §16, §18, §19, invariant 7, criteria 105–109. Earlier the same day: occasions and looks: the host picks the event's occasion (Wedding, Debut, Birthday, Christening & dedication, Party, Corporate, Reunion & trips, Other) and one of FiveFrames' looks, which dresses keepsakes and signage. Each occasion recommends five looks from one shared set, and every look stays available. The guest still picks the style. Free gets each occasion's default look. A look may be built around the theme image, §10, §10.1, §10.2, §10.4, §10.5, §11.1, §11.3, §13, §15.3, §15.3.1, §18, §19, criterion 75 amended, criteria 99–104). Previously 2026-10-12 (signage is print-ready files; printing is a separate, agreed add-on, never in a plan's price, §11.3, §15. Earlier the same day: Premium launch price is ₱1,399, reflecting its hands-on set-up and day-of help, §15, §15.3, §18, §19. Previously 2026-10-11: support access may download originals, individually and with "Download all", and make a guest's Full Set keepsake, each logged and shown to the host, §5, §5.1.3, §10.2.3, §18, criteria 22, 91 and 97 amended, criterion 98. Earlier the same day: keepsakes after expiry and Full Set previews: guests keep making keepsakes after hosted access expires, until the media is deleted; while capture is open a guest may preview "Your five" with fewer than five photos, without sharing or saving it; the host can make any one guest's Full Set keepsake from the Photos tab, §5, §10.2, §10.2.2, §10.2.3, invariant 14, criteria 94–97. Earlier the same day: operator support access: FiveFrames staff can open any event's host pages remotely, change its settings, and view and hide its photos, with every action logged and visible to the host. Plan, payment, deletion, ownership, deleting photos and downloading originals stay with the host, §5.1.3; §5, §5.1.1–§5.1.2, §10.1, §15.3, §18, invariants 9 and 13, criteria 22, 23, 43 amended, criteria 89–93 added. Earlier the same day: table-number cards are on Standard as well as Premium, §11.3, criterion 78. Earlier the same day: Free events get the full theme and live dashboard counts, §15.3.1; criteria 83 and 85 withdrawn. Earlier the same day: the paid plans are renamed Standard and Premium, §15.3. Earlier: "Download all" saves ZIP files of up to 500 photos each, on every plan, in MVP, §11.2.3; criteria 33 and 88. Earlier the same day: Premium adds co-host access after launch, §11.2.2; Send to Google Drive and co-host access may be shown as "coming soon" on Premium, §11.2.1–§11.2.2; criterion 87. Earlier the same day: Free is a lighter event: link and on-screen QR only, accent color only, one keepsake style per family, no live counts, §15.3.1; invariant 15 and criteria 75, 82–86 amended. Earlier the same day: plans: a host's first event is Free, then Standard ₱499 or Premium ₱999, one-time fees with no renewals, differing only in guest capacity, hosted access and a few Premium extras, §15.3; Free activation without payment, §7.2; operators may override any event's guest capacity upwards, on any plan, §5.1; Google Drive export, §11.2.1; table-number cards, §11.3; time sections as the default gallery view, §7.5; criteria 70–86). Previously 2026-10-02 (sales-led launch: self-service online payment is built but switched off at launch, so every sale is arranged in conversation and confirmed by a FiveFrames operator, §7.2; e-wallet transfers as a manual payment method, §7.2.1; an Operator Console payment ledger, §5.1.1; criteria 17 and 69). Previously 2026-09-30 (added Event Theme & Keepsakes, §10: one optional host-set event theme — image, accent color, hashtag — carried across guest screens, signage and five FiveFrames keepsake styles that replace the single branded share card; themed signage with previews, §11.3; host-only theme previews allowed before payment, §7.2. Amended the same day: keepsakes now come in two families — five Single-photo keepsake styles and five Full Set keepsake styles that combine a guest session's five committed captures, one of them built on the FiveFrames brandmark's construction, §10.2–§10.2.2; criteria 54–66))
 Initial market: Philippines
 
 ---
@@ -51,7 +51,7 @@ These principles constrain feature decisions and UI copy. They are product requi
 7. **Never hold memories hostage.** The host can always download their media before anything expires.
 8. **No AI during capture.** AI may assist post-event curation later; it must never appear in the guest capture flow, and must never fabricate memories, alter faces, or invent captions.
 9. **Trust is stated up front, briefly.** The guest entry/join screen must clearly and concisely communicate that no app is required, no account is required, and that a guest's captures belong to this event and follow the event's own access rules. This is short interface copy, not a privacy policy, and must not claim stronger privacy guarantees than the access model in §8 actually provides.
-10. **Originals stay original; the design lives in outputs.** An event's theme and FiveFrames' keepsake styles and sign designs dress derived outputs (guest screens, signage, keepsakes), never the captured photo itself. FiveFrames offers a small set of well-designed choices, not a design editor, and an event with no customization at all must still look finished.
+10. **Originals stay original; the look lives in outputs.** An event's theme and FiveFrames' keepsake styles dress derived outputs (guest screens, signage, keepsakes), never the captured photo itself. FiveFrames offers a small set of well-designed choices, not a design editor, and an event with no customization at all must still look finished.
 
 ---
 
@@ -129,7 +129,7 @@ FiveFrames staff sell, set up and support every event, often without being at th
 - **Clearly marked.** While in support access, every page says so and names the event's host, so an operator never mistakes a customer's event for their own.
 - **An operator in support access can:**
   - change the event's name, date, timezone and host message (§11.1);
-  - change its theme: occasion, theme image, accent color and hashtag (§10.1), and its sign design, and preview and download its signage (§11.3);
+  - change its Look: theme image, accent color and hashtag (§10.1), and preview and download its signage (§11.3);
   - open and close capture, and reveal the gallery;
   - change the reveal, visibility, layout, time sections and sharing settings;
   - see the capture and gallery links and the on-screen QR, and rotate or turn off a link;
@@ -395,15 +395,14 @@ The five-frame allowance is per guest session (§9.1); it does not by itself bou
 
 > The original photo stays the original. The event theme creates optional branded keepsakes around it.
 
-It is deliberately constrained. The host picks the event's occasion and its sign design, and sets three optional things; FiveFrames supplies the designs; the guest picks a style. There is no design editor anywhere in it, and an event with no customization at all must look finished.
+It is deliberately constrained. The host picks the event's occasion and one of FiveFrames' looks, and sets three optional things; FiveFrames supplies the designs; the guest picks a style. There is no design editor anywhere in it, and an event with no customization at all must look finished.
 
 **Terminology.**
 
 - "Frame" continues to mean one of a guest's five captures (§9). Keepsake designs are **keepsake styles**. Product copy must never call them frames or suggest they relate to the capture allowance.
-- There are two keepsake families (§10.2). A **Single-photo keepsake** is made from one capture in one of the occasion's **Single-photo keepsake styles**. A **Full Set keepsake** is made from all five of a guest session's committed captures in one of the occasion's **Full Set keepsake styles**. These are two separate curated sets, each occasion has its own two sets, and each set is grouped in collections (§10.2). Copy never merges them into a single count ("twenty styles", "10 frames"). Final guest-facing labels belong to design.
-- The number of styles in a family has nothing to do with the five-capture rule, and copy never ties a style count to the five photos.
-- A **collection** is one complete FiveFrames design direction within an occasion, for example a wedding's Invitation suite: its layouts, typography, palette and ornament together, as four Single-photo styles, two Full Set styles and one sign design. **The occasion decides the designs**: which collections, keepsake styles and sign designs the event has. Nothing restyles them on top. Style names are physical objects (an invitation, a ticket) and collection names are directions (Invitation suite, Gala night). Copy never calls collections or styles "frames".
-- There are no **looks**. Looks (decision D31) were retired by decision D35; a look stored on an event has no effect.
+- There are two keepsake families (§10.2). A **Single-photo keepsake** is made from one capture in one of five **Single-photo keepsake styles**. A **Full Set keepsake** is made from all five of a guest session's committed captures in one of five **Full Set keepsake styles**. These are two separate curated sets of five, and each occasion has its own two sets (§10.2). Wedding is the one exception: its sets are larger, grouped in collections (§10.2). Copy never merges them into a single count ("ten styles", "10 frames"). Final guest-facing labels belong to design.
+- That each family has five styles is a nod to the brand, not a change to the five-capture rule. Wedding's larger sets (§10.2) don't change it either, and copy never ties a style count to the five photos.
+- A **look** is a FiveFrames-designed visual treatment that dresses an event's keepsakes and signage: its typography, texture or ornament, and how the theme image is used (§10.1). A look is not a keepsake style. **The occasion decides the designs, and the look dresses them.** The occasion sets which keepsake styles and signage designs the event has, meaning how the photos and the sign are laid out. The look sets their typography, colour and finish, and never moves a photo or changes a shape. Every look dresses every occasion's designs. Style names are physical objects (an invitation, a ticket) and look names are moods (Classic, Confetti); no name is used for both. Copy never calls looks "frames".
 
 **Product benefit.** Every keepsake carries a subtle FiveFrames brandmark, so keepsakes guests share also act as organic, word-of-mouth discovery for FiveFrames. This benefit never outranks the guest experience: the mark stays subtle and the output must never feel like an advertisement.
 
@@ -414,21 +413,26 @@ Each event has exactly **one** theme. It is event-scoped, set by the host, and *
 | Part | What the host sets | When not set |
 |---|---|---|
 | **Occasion** | What kind of event it is: Wedding, Debut, Birthday, Christening & dedication, Party, Corporate, Reunion & trips, Christmas, or Other. It decides the event's keepsake styles and signage designs | Other |
-| **Sign design** | Which of the occasion's three sign designs the event's signage uses (§11.3) | The occasion's default sign design |
+| **Look** | One of FiveFrames' looks, recommended for the occasion | The occasion's default look |
 | **Theme image** | One still image representing the event | FiveFrames' default no-image treatment |
 | **Accent color** | One event color | FiveFrames violet |
 | **Hashtag** | One optional event hashtag | No hashtag appears anywhere, with no empty space or placeholder where it would have been |
 
 Themed outputs also use the event's existing name and date. The existing **welcome message** (the host message, §11.1) remains the guest-facing greeting on the join screen. It is not a keepsake or signage caption, and this feature adds no separate tagline or caption field.
 
-**Occasion**
+**Occasion and look**
 
-- **The occasion decides the designs.** It decides the event's collections, and with them its Single-photo and Full Set keepsake styles (§10.2) and its sign designs (§11.3). It never changes the capture flow, the plan, the price, the frame count, guest-facing copy, or anything outside the event theme. The host can change it whenever configuration is editable, and the change applies to keepsakes and signage made afterwards. The theme settings show the occasion first and say plainly that it sets the keepsake and sign designs.
-- **Every occasion has the same shape:** the two anchor styles (Print and the signature Full Set, §10.2) and three collections, each with four Single-photo styles, two Full Set styles and one sign design. Other is a real occasion with collections suited to any event (§18).
-- **A collection's finish is part of its design.** Its typography, palette, ornament and how it uses the theme image are FiveFrames' design. There is no look, no host-chosen palette or font, and nothing that restyles a design on top.
-- **Every design must look finished** with no theme image, with the default violet and with no hashtag, and must keep every keepsake rule (§10.2) and every QR rule (§11.3).
-- Designs are never sold on their own. Paid plans offer every style and sign design of the occasion; a Free event offers the anchors and the default sign design (§15.3.1).
-- The final occasion labels, collection, style and sign-design names, and each occasion's default sign design belong to design.
+- **The occasion decides the designs and orders the looks.** It decides the event's Single-photo and Full Set keepsake styles (§10.2) and the design of each signage format (§11.3), and which looks the host sees first. It never changes the capture flow, the plan, the price, the frame count, guest-facing copy, or anything outside the Look. The host can change it whenever configuration is editable, and the change applies to keepsakes and signage made afterwards. The Look shows the occasion first, then the look, and says plainly that the occasion sets the keepsake and sign designs.
+- **Recommend, never restrict.** The host sees the occasion's looks first and can open every other look their plan offers ("see all looks") and pick any of them. Nothing is hidden because of the occasion.
+- **Each occasion recommends five looks**, one of which is its default. The looks come from one shared FiveFrames set, and a look may be recommended for more than one occasion (a classic look suits a wedding, a debut and a christening). Other is a real occasion with its own five looks, suited to any event. Its default look is FiveFrames' original design, so an event that never chooses an occasion or a look looks exactly as events did before looks existed. Copy never ties an occasion's five looks to the five photos (§10).
+- **Until the host picks a look, the event follows its occasion's default.** Changing the occasion then changes the look with it. Once the host has picked a look, changing the occasion keeps that look.
+- **What a look decides:** typography, texture or ornament, the look's own neutral backgrounds, and how prominently the theme image appears. It never decides a layout: where the photos sit, their shapes and the framing objects belong to the occasion's designs. Some looks are built around the theme image, for example a couple's prenup photo leading a wedding's signage and keepsakes. These are FiveFrames' design, not a second host color or a branding system, and the accent color (below) still applies in every look.
+- **Every look must look finished** on every occasion's designs, with no theme image, with the default violet and with no hashtag, and must keep every keepsake rule (§10.2) and every QR rule (§11.3).
+- **A look may suggest an accent color.** It never changes the host's chosen accent unless the host chooses to.
+- **Where a look applies:** keepsakes of both families and every signage format. Guest-facing screens keep the accent color and theme image as they are; a look doesn't restyle them in MVP.
+- **One look per event.** Looks are not combined, and parts of one look can't be mixed with another.
+- Looks are never sold on their own. Paid plans offer every look; a Free event offers each occasion's default look (§15.3.1).
+- The final occasion labels, the looks, their names, and which look is each occasion's default belong to design.
 
 **Theme image**
 
@@ -437,13 +441,13 @@ Themed outputs also use the event's existing name and date. The existing **welco
 - One image at a time. The host can replace or remove it whenever event configuration is editable. Removing it returns every surface to the default no-image treatment.
 - Supported: one still photo or artwork as JPEG, PNG or static WebP. Raw HEIC/HEIF files are not supported in MVP (§14). Not supported: video, animated images, multi-page documents, or multiple layers. A sensible maximum file size applies; the exact limit is an architecture/design detail.
 - An unsupported or failed upload leaves the previous theme image (or the default) in place, with a calm explanation.
-- FiveFrames decides how the image is cropped and placed on each surface, in each design. The host picks the image but does not lay it out surface by surface.
+- FiveFrames decides how the image is cropped and placed on each surface, in each look. The host picks the image but does not lay it out surface by surface.
 - **Who sees it:** anyone who can reach a surface that shows it. That means guests holding the event link (including before joining and while capture is closed), anyone who sees printed or digital signage, and anyone a guest shares a keepsake with. At upload, the host is told plainly that the theme image is public-facing event presentation, not private gallery content. It is still delivered in the app through access-checked, non-guessable URLs (§8.4), and it is permanently deleted along with the event's media (§15.2).
 
 **Accent color**
 
 - The host chooses one color, from a small FiveFrames-curated set that includes the default violet. Whether a free custom color is also offered is a design decision (§19). Either way the accessibility safeguard below applies.
-- It colors the guest-facing event screens (primary actions and highlights), and the keepsake styles and sign designs whose design uses it. Each collection has its own palette and uses the accent color only where its design calls for it. FiveFrames' own host dashboard chrome and the Operator Console are not themed.
+- It colors the guest-facing event screens (primary actions and highlights), keepsakes, and signage. FiveFrames' own host dashboard chrome and the Operator Console are not themed.
 - **Accessibility safeguard:** FiveFrames automatically adjusts how the color is applied (for example a darker or lighter shade on text, buttons, or backgrounds) wherever it would otherwise fail contrast, so the host's color never makes text or controls illegible or weakens a QR code. The result stays recognizably the host's color, and previews show the adjusted result.
 - No multi-color palettes, gradients, or branding system — one color.
 
@@ -464,24 +468,31 @@ Themed outputs also use the event's existing name and date. The existing **welco
 
 **Configuring and previewing**
 
-- Theme setup belongs naturally in the host's create/edit journey. Conceptually: *Create event → Theme* during creation, and *Settings → Theme* afterwards. Exact screen composition belongs to design. The Theme step is skippable, and skipping it leaves the defaults.
-- On the same page, the host can see how the theme affects the main outputs: representative guest screens, **the occasion's Single-photo and Full Set keepsake styles**, grouped by collection (on sample or representative photos), and **each signage format in the chosen sign design** (§11.3). Changing the occasion or the sign design updates these previews at once. They don't have to open or configure each output separately.
+- Theme setup belongs naturally in the host's create/edit journey. Conceptually: *Create event → Look* during creation, and *Settings → Look* afterwards. Exact screen composition belongs to design. The Look step is skippable, and skipping it leaves the defaults.
+- On the same page, the host can see how the theme affects the main outputs: representative guest screens, **the occasion's Single-photo and Full Set keepsake styles** (on sample or representative photos), and **each signage format in the occasion's design** (in the chosen sign design, where the occasion has more than one, §11.3), all in the selected look. Changing the occasion updates these previews at once. Comparing looks takes one tap, not a separate page per look. They don't have to open or configure each output separately.
 - **Before payment** (Draft, pending payment): configuring and previewing are allowed. Previews are host-only, use sample photography, and show signage with a visibly marked placeholder QR that encodes no working link. Nothing can be downloaded or distributed, and nothing a guest could reach is created (§7.2, Invariant §12.7).
 - **After activation:** previews show the real outputs, and signage can be downloaded with the event's real QR (§11.3).
-- **Changing the theme later**, including the occasion or the sign design, takes effect for everything displayed or generated afterwards. It never changes the event link, the QR destination, the lifecycle state, or payment. Signage already printed or downloaded keeps working, and keepsakes already exported stay as they were.
+- **Changing the theme later**, including the occasion or look, takes effect for everything displayed or generated afterwards. It never changes the event link, the QR destination, the lifecycle state, or payment. Signage already printed or downloaded keeps working, and keepsakes already exported stay as they were.
 
 ### 10.2 Keepsakes
 
-A **keepsake** is a new, photobooth-style still image that FiveFrames generates from a guest's own committed captures, dressed with the event theme. There are two keepsake families. For each occasion, each family is a closed, curated set of FiveFrames-designed styles, grouped in collections (below):
+A **keepsake** is a new, photobooth-style still image that FiveFrames generates from a guest's own committed captures, dressed with the event theme. There are two keepsake families. For each occasion, each family is a closed, curated set of five FiveFrames-designed styles (Wedding's is larger, below):
 
 | Family | Made from | Styles | Available |
 |---|---|---|---|
-| **Single-photo keepsake** (§10.2.1) | One of the guest's own committed captures | The event occasion's **Single-photo keepsake styles**: Print and four per collection (thirteen) | For any committed capture in the guest's own view |
-| **Full Set keepsake** (§10.2.2) | All five committed captures of the guest's own session, together | The event occasion's **Full Set keepsake styles**: the signature style and two per collection (seven) | Only once the session already has five committed captures, all still in the guest's own view |
+| **Single-photo keepsake** (§10.2.1) | One of the guest's own committed captures | Exactly five **Single-photo keepsake styles**, the event occasion's (Wedding, Birthday, Christmas and Corporate: thirteen) | For any committed capture in the guest's own view |
+| **Full Set keepsake** (§10.2.2) | All five committed captures of the guest's own session, together | Exactly five **Full Set keepsake styles**, the event occasion's (Wedding, Birthday, Christmas and Corporate: seven) | Only once the session already has five committed captures, all still in the guest's own view |
 
-**Styles follow the occasion.** Each occasion has its own styles of each family, designed for that kind of event (a wedding's keepsakes differ in kind from a birthday's). Two styles, the **anchors**, are in every occasion: the **Print** Single-photo style and the **signature** Full Set style (§10.2.2), so every event has a familiar, on-brand choice. Until an occasion's collections ship, it keeps its earlier designs, and **Other** keeps the original ten styles accepted with this feature (§18).
+**Styles follow the occasion.** Each occasion has its own five styles of each family, designed for that kind of event (a wedding's keepsakes differ in kind from a birthday's), while the look dresses them (§10.1). Two styles are in every occasion: the **Print** Single-photo style and the **signature** Full Set style (§10.2.2), so every event has a familiar, on-brand choice. **Other** keeps the original ten styles accepted with this feature. An occasion whose designs have not shipped yet uses Other's styles (§18).
 
-**Collections.** Beside the anchors, every occasion has three **collections**, each a complete direction for that kind of event; Wedding's are **Invitation suite**, **Romantic botanical** and **Wedding editorial**. Each collection has four Single-photo styles and two Full Set styles, so every event offers thirteen Single-photo and seven Full Set styles. The guest's picker shows Print or Signature first, then each collection's styles under the collection's name. A collection is only how the picker groups styles: the host doesn't choose one for keepsakes, and the guest still picks one style. The final names belong to design (decisions D34, D35).
+**Collections.** Four occasions are the exception to five per family: Wedding, Birthday, Christmas and Corporate. Beside Print and Signature each has three **collections**, each a complete design direction for that kind of event:
+
+- **Wedding:** Invitation suite, Romantic botanical and Wedding editorial.
+- **Birthday:** Pâtisserie, Foil balloon party and Milestone editorial.
+- **Christmas:** Parol & capiz, Classic evergreen and Noche Buena.
+- **Corporate:** Gala night, Conference grid and Annual report.
+
+Each collection has four Single-photo styles and two Full Set styles, so these events offer thirteen Single-photo and seven Full Set styles. The guest's picker shows Print or Signature first, then each collection's styles under the collection's name. A collection is only how the picker groups styles: the host doesn't choose one for keepsakes, and the guest still picks one style. Wedding's collections take their paper, gold and liner colours from the look and accent. Birthday's, Christmas's and Corporate's carry their own palette, type and ornament, so the look and accent don't change them. The other occasions keep five styles per family, dressed by the look (decision D34).
 
 **Keepsakes replace the earlier single "branded share card."** They are the same concept — a separate, branded image derived from a guest's own captures for sharing — with curated styles instead of one fixed design. There is one sharing system, not two: both families use the same share and save actions, the same host sharing setting, and the same authorization and isolation rules that applied to share cards (§10.3).
 
@@ -489,16 +500,16 @@ A **keepsake** is a new, photobooth-style still image that FiveFrames generates 
 
 **Rules for both families**
 
-- Every event on a paid plan offers all its occasion's styles of each family. A Free event offers one style per family, the preselected ones, which are Print and the signature style in every occasion (§15.3.1). Hosts do not create or upload templates. Guests do not edit them.
-- Every style must differ from the occasion's other styles in layout (not only colour), must carry the event's name, and must use the accent color and the theme image where its design uses them, and must look complete and polished with no theme image, with the default violet, and with no hashtag.
+- Every event on a paid plan offers all its occasion's styles of each family (five, or the occasion's collections). A Free event offers one style per family, the preselected ones, which are Print and the signature style in every occasion (§15.3.1). Hosts do not create or upload templates. Guests do not edit them.
+- Every style, in every look, must differ from the occasion's other styles in layout (not only colour) and must draw meaningfully on the event theme — the accent color always (except in a collection that carries its own palette, see Collections above), and the theme image where the style uses one — and must look complete and polished with no theme image, with the default violet, and with no hashtag.
 - The guest's photography is always the hero of the composition. The theme image is never laid over a guest's photograph, never replaces one, and is never placed where it could be mistaken for a guest capture.
 - **A keepsake never contains:**
   - **the guest's display name.** This keeps the share card's existing behavior; public gallery viewers see no photographer attribution either;
   - any other guest's captures, names, or messages;
   - the event (capture) link or QR code, or the gallery link. A keepsake shared publicly must never become a way into the event or its gallery;
   - host account information, internal identifiers, frame counts, remaining frames, or unrelated event details such as timezone, lifecycle state, capacity, or payment.
-- **The guest chooses only the style**, from the family they opened, with one FiveFrames-chosen style preselected. The guest cannot drag or reposition elements, add stickers, place or write text, change fonts or colors, change or remove the event branding or hashtag, remove the FiveFrames brandmark, apply filters or effects, or create a custom frame. There is one choice to make, with no multi-step editor.
-- **One photo and all five are distinct choices.** Making a keepsake of one photo and making one of all five are clearly separate, each with its own styles. The guest is never shown both families as one flat list, and the picker groups each family's styles by collection. The exact picker structure belongs to design.
+- **The guest chooses only the style**, from the family they opened, with one FiveFrames-chosen style preselected, always in the event's look. The guest cannot change the look, drag or reposition elements, add stickers, place or write text, change fonts or colors, change or remove the event branding or hashtag, remove the FiveFrames brandmark, apply filters or effects, or create a custom frame. There is one choice to make, with no multi-step editor.
+- **One photo and all five are distinct choices.** Making a keepsake of one photo and making one of all five are clearly separate, each with its own five styles. The guest is never shown all ten styles as one flat list, and a Wedding event's picker groups its styles by collection. The exact picker structure belongs to design.
 - **Original download is unchanged.** The guest's existing download of their own originals (§8.3) remains a separate, always-available action, independent of keepsakes and of the sharing setting.
 - Making a keepsake **never consumes a frame**, never counts as a capture, never changes the guest's capture state, and never appears in the gallery. A guest may make keepsakes more than once and in more than one style. Ordinary fair-use protection against automated abuse is acceptable.
 - A keepsake always uses the event theme as it is when the keepsake is made.
@@ -507,7 +518,7 @@ A **keepsake** is a new, photobooth-style still image that FiveFrames generates 
 
 #### 10.2.1 Single-photo keepsakes
 
-A Single-photo keepsake is made from one of the guest's own committed captures in one of the event occasion's Single-photo keepsake styles: Print and four from each of its three collections (§10.2), designed by FiveFrames within the FiveFrames design system. The styles accepted with this feature and designed on the Event Theme & Keepsakes board are Other's set until Other's collections ship; the Full Set amendment does not change them.
+A Single-photo keepsake is made from one of the guest's own committed captures in one of **exactly five** Single-photo keepsake styles, the event occasion's (Wedding, Birthday, Christmas and Corporate: Print and three collections of four, §10.2), designed by FiveFrames within the FiveFrames design system. The styles accepted with this feature and designed on the Event Theme & Keepsakes board are Other's set; the Full Set amendment does not change them. Each other occasion has Print and four styles of its own.
 
 - They should offer meaningful visual variety. Illustrative territory (the actual designs belong to design, not this document): classic photobooth, clean modern border, editorial caption, playful event card, poster/keepsake composition; for an occasion, the printed objects of that kind of event, such as an invitation or arch for a wedding, a ticket or magazine cover for a debut, a sticker or banner for a birthday.
 - Every Single-photo style must work with portrait, landscape, and square photos, and with ordinary aspect-ratio variation.
@@ -518,7 +529,7 @@ A Single-photo keepsake is made from one of the guest's own committed captures i
 - the guest's photograph;
 - the event name and event date;
 - the hashtag, if set;
-- the theme image and accent color, where the style's design uses them;
+- the theme image and accent color;
 - the capture's own guest message (§9.4), when it has one and the style has space for it, as the share card did. A style with a caption area must still look complete when there is no message;
 - the FiveFrames brandmark.
 
@@ -557,12 +568,12 @@ It may also show the event date where a style uses it, as Single-photo keepsakes
 - When five committed captures happen to exist, the Full Set is simply one more keepsake the guest can make. The all-five completion state may naturally offer it, in calm language to the effect that the guest can now see or share their five moments together. It is never presented as an unlock, reward, achievement, challenge, or completion bonus. Final wording belongs to design.
 - **Host moderation:** hiding one of the five removes it from the guest's own view (§8.3), so the Full Set is unavailable while that capture is hidden and becomes available again if the host unhides it. If the host deletes one, the session can never again hold five committed captures (a frame never returns, §9.3), so the Full Set stays unavailable for that session. A Full Set is never made from four captures, and a gap is never filled with another image.
 
-**The Full Set styles**
+**The five Full Set styles**
 
-- Each occasion's Full Set keepsake styles are the signature layout below and two from each of its three collections (§10.2), a curated set separate from the Single-photo styles. Until Other's collections ship, Other keeps the original five. They belong to the same FiveFrames visual family but solve a different composition problem, so they are not five-photo versions of the Single-photo styles.
+- **Exactly five** Full Set keepsake styles per occasion (Wedding, Birthday, Christmas and Corporate: Signature and three collections of two, §10.2), a curated set separate from the Single-photo styles. Every occasion's five include the signature layout below; Other keeps the original five. They belong to the same FiveFrames visual family but solve a different composition problem, so they are not five-photo versions of the Single-photo styles.
 - They differ primarily in **composition**, meaning how the same five photographs are arranged, not in color or other cosmetic swaps. Illustrative territory (the actual designs, names and preselected style belong to design): premium photobooth strip, clean gallery/contact sheet, one feature image with four supporting images, tactile stacked prints, editorial/asymmetric composition.
 - **The signature layout (required).** One of the five is built directly on the construction of the FiveFrames brandmark (identity v1.0, `docs/design-handoff/FiveFrames_Identity_v1.0/`). It has five image regions: two landscape, two portrait and one square, turning around one another so that no four corners meet, with the square as the fifth region that visibly closes the composition. Conceptually: slot 1 landscape, slot 2 portrait, slot 3 landscape, slot 4 portrait, slot 5 square. This is a canonical layout, not loose inspiration. A shared Full Set in this style should read as FiveFrames even before anyone notices the logo. It is the leading candidate for the preselected Full Set style. Its exact geometry and name, and whether it becomes the preselected style, belong to design.
-- Each carries the event name and the hashtag when set, and uses the accent color and the theme image where its design does, while the five guest photographs remain the primary content.
+- All five respond to the event theme (accent color, optional theme image, event name, optional hashtag), while the five guest photographs remain the primary content.
 
 **Photo order**
 
@@ -591,7 +602,7 @@ It may also show the event date where a style uses it, as Single-photo keepsakes
 | Share keepsake | Guest, own captures | Single-photo keepsake via the device share sheet; saving is the fallback | Host sharing setting (§10.3) |
 | Save or share Full Set keepsake | Guest, own session's five committed captures | Full Set keepsake in the chosen Full Set style, via the share sheet or saved; saving is the fallback | Host sharing setting (§10.3), plus the Full Set availability rule (§10.2.2) |
 | Download originals (individual / bulk) | Host | Untouched originals | Unchanged (§11.2; decision D11). Keepsakes of either family don't change the bulk-original download model |
-| Preview keepsake styles | Host | Previews of the occasion's Single-photo and Full Set styles with the event theme, on sample photos | Available in every editable state (§10.1) |
+| Preview keepsake styles | Host | Previews of the five Single-photo and five Full Set styles with the event theme, on sample photos | Available in every editable state (§10.1) |
 | Save Full Set keepsake of a guest | Host, or an operator in support access (logged, §5.1.3) | One guest session's Full Set keepsake in the chosen Full Set style | The same Full Set rule as the guest's (§10.2.2) and the plan's styles. Not governed by the guest sharing setting. Available until the event's media is deleted |
 
 Single-photo keepsakes are made only by a guest, from their own captures. A Full Set keepsake is made by the guest from their own session, or by the host (or support access) from **one** guest session they choose: the same five captures in the same order the guest would get. The host never picks individual photos for a Full Set. Gallery viewers can't make keepsakes of other guests' captures. No keepsake combines captures from more than one guest session or draws on the gallery as a whole.
@@ -617,9 +628,9 @@ Sharing is **host-controlled** and **enabled by default**.
 
 ### 10.4 Who controls what
 
-- **Host:** the event's occasion and its sign design, the theme image, the accent color, and the optional hashtag, plus the existing sharing setting (§10.3).
-- **FiveFrames:** each occasion's collections, their Single-photo and Full Set keepsake style designs and sign designs, and which sign design is each occasion's default; including the brandmark-derived signature Full Set layout; which style of each family is preselected; the photo order and crops inside a Full Set; all layout rules; typography; how the theme image is cropped and placed; where the FiveFrames brandmark goes; signage and QR composition (§11.3); and the accessibility and scannability safeguards.
-- **Guest:** whether to make a keepsake of one photo or, once available, of all five; and which of that family's styles to use when sharing or saving it.
+- **Host:** the event's occasion and look, the theme image, the accent color, and the optional hashtag, plus the existing sharing setting (§10.3).
+- **FiveFrames:** the looks, which looks each occasion recommends and which is its default; each occasion's five Single-photo and five Full Set keepsake style designs and signage designs, including the brandmark-derived signature Full Set layout; which style of each family is preselected; the photo order and crops inside a Full Set; all layout rules; typography; how the theme image is cropped and placed; where the FiveFrames brandmark goes; signage and QR composition (§11.3); and the accessibility and scannability safeguards.
+- **Guest:** whether to make a keepsake of one photo or, once available, of all five; and which of that family's five styles to use when sharing or saving it.
 
 Guests do not change event branding. Hosts do not create template layouts. Nobody gets a freeform editor.
 
@@ -635,7 +646,7 @@ Event Theme & Keepsakes must not grow into a general design tool (a Canva-like e
 - guest filters, beauty filters, or any photo effects on originals;
 - arbitrary guest text or text placement;
 - host-created template layouts;
-- host-chosen palettes or fonts, looks or other treatments that restyle a design, and mixing parts of different collections or sign designs;
+- host-made looks, combining looks, or mixing parts of different looks;
 - upload-your-own frame overlay;
 - animated or video keepsake templates;
 - AR;
@@ -657,7 +668,7 @@ Event Theme & Keepsakes must not grow into a general design tool (a Canva-like e
 
 - Event name, date, timezone, host message (the guest-facing welcome message).
 - Plan (§15.3): Free (only if the account hasn't used it), Standard or Premium, chosen before activation and fixed after it.
-- Event theme (§10.1): the event's occasion, optional theme image, accent color, and optional hashtag, with previews of representative guest screens, the occasion's keepsake styles grouped by collection, and each signage format in the chosen sign design. The sign design is picked on the signage screen (§11.3). All optional, with polished defaults.
+- Event theme — "Look" (§10.1): the event's occasion and look, optional theme image, accent color, and optional hashtag, with previews of representative guest screens, the five Single-photo and five Full Set keepsake styles, and each signage format, in the selected look. All optional, with polished defaults.
 - Gallery reveal timing (after event / immediate / custom time).
 - Gallery visibility (anyone with link / only me).
 - Gallery layout (Masonry by default, Rows or Grid) and time sections (on by default; §7.5).
@@ -725,11 +736,18 @@ Once an event on a paid plan is activated, the host can obtain a small set of pr
 
 Each format includes the event name, the event's QR code, the join code with the join page's address for phones that can't scan (§8.1), a short guest instruction, a clear "No app. No account." reassurance, and FiveFrames identity. Messaging emphasizes the core mechanic without pressure — for example, "Scan. You have five frames." rather than urgency-driven copy.
 
-**Designs by occasion.** Each occasion has three sign designs, one per collection (§10.2), and every format is drawn in each: a wedding's table card and a birthday's differ in kind, not just in colour. Until an occasion's collections ship it keeps its earlier sign design, and Other keeps the original designs (§18). Every design keeps every rule in this section: the same content, the join code, FiveFrames identity, and the QR rules below, unchanged.
+**Designs by occasion.** Each format has a design for each occasion (§10.1): a wedding's table card and a birthday's differ in kind, not just in colour. Other keeps the original designs, and an occasion whose designs have not shipped yet uses them (§18). Every design keeps every rule in this section: the same content, the join code, FiveFrames identity, and the QR rules below, unchanged.
 
-**Sign design.** The host picks one of the occasion's sign designs on the signage screen, and every format is drawn in it. Each occasion has a default; Wedding's three are **Invitation** (the default), **Botanical** and **Editorial**. An occasion with only one design, until its collections ship, shows no choice. The choice is saved with the event, can be changed whenever configuration is editable, and affects only signage made afterwards. It changes only the sign's form and ornament, never the content or the QR rules below. A Free event uses the default design (§15.3.1). If the occasion changes, the new occasion's design applies.
+**Sign design.** Where an occasion has more than one sign design, the host picks one on the signage screen, and every format is drawn in it. Each occasion with collections (§10.2) has three, one per collection, and the first is the default:
 
-**Theming.** Every format is drawn in the event's sign design (§10.1), uses the event's accent color where the design does, and shows the hashtag when one is set. The theme image appears on the formats where FiveFrames' composition can include it without compromising scannability or legibility, and a design built around the theme image may make it the main visual on those formats. FiveFrames decides this per format and per design — the plain printable QR, for example, may omit it. A format with no theme image and no hashtag must still look finished.
+- **Wedding:** Invitation, Botanical and Editorial.
+- **Birthday:** Pâtisserie, Balloon and Milestone.
+- **Christmas:** Parol, Evergreen and Noche Buena.
+- **Corporate:** Gala, Conference and Annual report.
+
+Every other occasion has one and shows no choice. The choice is saved with the event, can be changed whenever configuration is editable, and affects only signage made afterwards. It changes only the sign's form and ornament, never the content or the QR rules below. A Free event uses the default design (§15.3.1). If the occasion changes, the new occasion's design applies.
+
+**Theming.** Every format is drawn in the event's occasion design and look (§10.1), uses the event's accent color, and shows the hashtag when one is set. Birthday's, Christmas's and Corporate's sign designs carry their own ground and ink instead: the accent doesn't colour them, and over a theme image they use a neutral shade so the photo keeps its true colours. The theme image appears on the formats where FiveFrames' composition can include it without compromising scannability or legibility, and a look built around the theme image may make it the main visual on those formats. FiveFrames decides this per format and per look — the plain printable QR, for example, may omit it. A format with no theme image and no hashtag must still look finished.
 
 **The QR comes first.** Styling is always subordinate to scannability:
 
@@ -797,7 +815,7 @@ Venue conditions are assumed to be bad: congested Wi-Fi, weak mobile data, inter
 | A guest's phone can't scan the QR | The guest types the join code shown beside it on the join page and reaches the same event (§8.1). |
 | A guest types a wrong or expired join code, or too many wrong ones | The same calm message either way, without saying whether the event exists; after many wrong tries from one network, a short pause before trying again. |
 | Theme image upload fails or the file is unsupported | The previous theme image (or the default) stays in place, with a calm explanation. Nothing else about the event changes. |
-| Host never sets a theme | Every guest screen, keepsake style of both families, and signage format uses the polished defaults (occasion Other and its default sign design, no image, FiveFrames violet, no hashtag). |
+| Host never sets a theme | Every guest screen, keepsake style of both families, and signage format uses the polished defaults (occasion Other and its default look, no image, FiveFrames violet, no hashtag). |
 
 ---
 
@@ -857,8 +875,8 @@ Every plan runs a real event with the same core: five frames per guest, the same
 | Download grace period after expiry (§15.2) | ~30 days | ~30 days | ~30 days |
 | Sharing the event | Event link, join code, on-screen QR and the phone-screen format only (§15.3.1) | Link, join code, printable QR, table card, poster, phone-screen, table-number cards (§11.3) | Same |
 | Event theme (§10.1) | Occasion, theme image, accent color, hashtag | Same | Same |
-| Sign design (§11.3) | The occasion's default | Every sign design of the occasion | Same |
-| Keepsake styles (§10.2) | One per family: Print and the signature Full Set style | Every style of the occasion, in each family | Same |
+| Looks (§10.1) | Each occasion's default look | Every look | Same |
+| Keepsake styles (§10.2) | One per family: the preselected Single-photo style and the signature Full Set style | All five in each family | Same |
 | Live guest and photo counts on the dashboard (§11.2) | Yes | Yes | Yes |
 | Send to Google Drive (§11.2.1) | — | — | Yes, after launch (shown as "coming soon") |
 | Co-host access (§11.2.2) | — | — | Yes, after launch (shown as "coming soon") |
@@ -874,7 +892,7 @@ A Free event is the real product with fewer extras. Everything not listed here w
 
 - **Sharing the event: link, join code and on-screen QR only.** The host gets the event link, the join code (§8.1), the QR on screen (to show or screenshot), and the phone-screen (digital) signage format to send in a group chat. There is no printable QR, table card, poster or table-number card download. The QR rules (§11.3) are unchanged.
 - **Keepsakes: one style per family.** Guests can still make keepsakes of their own photos, under the same sharing setting and rules (§10.2, §10.3). A Single-photo keepsake uses the preselected Single-photo style. A Full Set keepsake, once a guest happens to have five committed photos, uses the signature Full Set style. There is no style choice to make. The Full Set stays optional and is never a goal (§10.2.2): a guest with fewer than five photos still has the Single-photo keepsake.
-- **Sign design: the occasion's default.** The host picks an occasion as on any plan, and signage uses that occasion's default sign design. The server serves signage in the default design whatever is requested (§11.3).
+- **Looks: each occasion's default look.** The host picks an occasion as on any plan, and the event uses that occasion's default look. The host can also pick another occasion's default look. The other looks are offered on paid plans only. Keepsakes and signage follow the chosen look as on any plan. Signage uses the occasion's default sign design (§11.3).
 - **Unchanged on Free:** five frames per guest, the event theme (occasion, image, accent color and hashtag, §10.1), live guest and photo counts on the dashboard, capture open and close, the gallery and its reveal, link, visibility, layouts and time sections, moderation, guests' own photos and downloads, host downloads (Invariant §12.11), and the brandmark.
 
 These limits are enforced on the server for Free events (Invariant §12.15), not only hidden in the interface.
@@ -886,7 +904,7 @@ These limits are enforced on the server for Free events (Invariant §12.15), not
 
 **Branding is the same on every plan.** No plan, price or arrangement removes the FiveFrames brandmark from keepsakes or FiveFrames identity from signage (§10.2, §10.5).
 
-**Not in MVP:** self-service upgrades between plans, paid capacity add-ons, plan-specific frame counts, and any plan-specific change to the guest experience beyond Free's keepsake styles and default sign design (§15.3.1).
+**Not in MVP:** self-service upgrades between plans, paid capacity add-ons, plan-specific frame counts, and any plan-specific change to the guest experience beyond Free's keepsake styles and looks (§15.3.1).
 
 ---
 
@@ -954,17 +972,17 @@ Classified so bootstrap can tell what is fixed from what is preferred.
 - Separate view-only gallery link; visibility "anyone with link" or "only me"; link rotation/revocation.
 - Host moderation: hide, unhide, delete, favorite.
 - Host downloads: individual originals, and "Download all" as ZIP files of up to 500 photos each with a one-by-one fallback (§11.2.3), on every plan.
-- Event theme (§10.1): the event's occasion (Wedding, Debut, Birthday, Christening & dedication, Party, Corporate, Reunion & trips, Christmas, Other), which decides its designs: Print and Signature plus three collections of keepsake styles, and three sign designs of which the host picks one (§10.2, §11.3). There are no looks (D35). Wedding, Christmas, Birthday and Corporate get their collections first, then Debut, Christening & dedication, Party, Reunion & trips and Other, in that order; until an occasion's collections ship it keeps its earlier designs, Other keeps the original designs, and Christmas uses Other's; optional theme image, accent color (default violet, with an automatic contrast safeguard), and optional hashtag, configurable in Draft and afterwards, with host-only previews of guest screens, keepsake styles, and signage. Polished defaults when nothing is set.
+- Event theme (§10.1): the event's occasion (Wedding, Debut, Birthday, Christening & dedication, Party, Corporate, Reunion & trips, Christmas, Other) and one of FiveFrames' looks, recommended for that occasion and dressing keepsakes and signage. At launch, Wedding, Debut and Birthday recommend all five of their looks and every other occasion at least three; every occasion reaches five in the first updates after launch. Each occasion has its own keepsake styles and signage designs; the first seven launch together, Wedding with its three collections and a host-chosen sign design (§10.2, §11.3), and Christmas follows once its direction is chosen; Other keeps the original designs, and an occasion whose designs haven't shipped would use Other's; optional theme image, accent color (default violet, with an automatic contrast safeguard), and optional hashtag, configurable in Draft and afterwards, with host-only previews of guest screens, keepsake styles, and signage. Polished defaults when nothing is set.
 - Keepsakes (§10.2), in two families, the same for every event. Each keepsake is themed, carries a subtle, non-removable FiveFrames brandmark, and never contains the guest's display name. Keepsakes replace the single branded share card.
-  - **Single-photo keepsakes** (§10.2.1): thirteen Single-photo styles per occasion, Print and three collections of four, which a guest chooses between when sharing or saving one of their own captures. Works for portrait, landscape and square photos.
-  - **Full Set keepsakes** (§10.2.2): seven Full Set styles per occasion, the signature style and three collections of two, one of them the signature layout built on the FiveFrames brandmark's construction, combining the guest session's five committed captures in commit order. Available only once five committed captures already exist, with no pressure before then; no guest messages; mixed orientations supported; no layout editing.
+  - **Single-photo keepsakes** (§10.2.1): exactly five Single-photo styles per occasion (Wedding, Birthday, Christmas and Corporate: thirteen, in collections), which a guest chooses between when sharing or saving one of their own captures. Works for portrait, landscape and square photos.
+  - **Full Set keepsakes** (§10.2.2): exactly five Full Set styles per occasion (Wedding, Birthday, Christmas and Corporate: seven, in collections), one of them the signature layout built on the FiveFrames brandmark's construction, combining the guest session's five committed captures in commit order. Available only once five committed captures already exist, with no pressure before then; no guest messages; mixed orientations supported; no layout editing.
 - Host-controlled sharing toggle governing keepsakes of both families (§10.3); Web Share API with save fallback. Guest original download stays independent of it.
 - Private media delivery for photos.
 - Host dashboard with status, counts, gallery, controls.
 - Hosted access for the plan's period (7 days, 6 months or 12 months), with expiry warning, grace period and download access.
 - Public pre-purchase demo (§7.1): sample/non-persistent content only, no real event, no real link or QR ever issued.
 - Event capacity (§9.5) set by plan (10, 100 or 300 guest sessions), with a calm at-capacity state for new joins once reached, and an operator capacity override on any plan.
-- Event signage (§11.3): printable QR, table card, poster, and digital/phone-screen formats, plus table-number cards on Standard and Premium, each carrying event name, QR, guest instruction, "No app. No account." reassurance and FiveFrames identity. All are drawn in the event's sign design and themed with its hashtag and, where the design uses it, its accent color, and with the theme image where it fits, while the QR stays the priority. The host can preview every format before download, and can preview before activation with a placeholder QR.
+- Event signage (§11.3): printable QR, table card, poster, and digital/phone-screen formats, plus table-number cards on Standard and Premium, each carrying event name, QR, guest instruction, "No app. No account." reassurance and FiveFrames identity. All are drawn in the event's look and themed with its accent color and hashtag, and with the theme image where it fits, while the QR stays the priority. The host can preview every format before download, and can preview before activation with a placeholder QR.
 - Guest trust cues on the join screen (§4 principle 9): no app required, no account required, captures follow this event's access rules.
 - Operator Console (§5.1): event list/search and per-event operational detail view across all events, plus the three operator mutations — confirm a supplier-assisted/manual payment, record a manual refund, override an event's guest capacity — each performed only through the Console rather than an ad hoc or undocumented process. A read-only payment ledger with monthly totals and an export (§5.1.1). Support access to any event's host pages, with a permanent support log shown to the host (§5.1.3).
 
@@ -986,8 +1004,8 @@ Classified so bootstrap can tell what is fixed from what is preferred.
 - Host choosing a default keepsake style for their event, in either family (MVP: FiveFrames preselects one per family; the guest chooses).
 - Keepsakes made from revealed gallery captures by the host or by gallery viewers (MVP: a guest's own captures only).
 - Changes to either keepsake style set (additional or seasonal styles). Paid template packs stay excluded.
-- More occasions, collections or sign designs, including seasonal ones. Designs stay unsold on their own.
-- A design editor (deliberately deferred: §10.4 and §10.5 still apply in MVP).
+- Completing every occasion's five looks, where launch ships fewer (§18 Required). More occasions or looks, including seasonal looks. Looks stay unsold on their own.
+- A Look editor (deliberately deferred: §10.4 and §10.5 still apply in MVP).
 - Physical prints of keepsakes, including Full Sets (physical fulfillment). Not in MVP.
 
 ### Explicitly excluded
@@ -1010,7 +1028,7 @@ Native apps · guest accounts, email or OTP · unlimited uploads · configurable
 - Selling directly, in conversation and usually with an in-person demo, is the right way to land the first paid events (§7.2, sales-led launch).
 - The pre-purchase demo (§7.1) meaningfully increases a prospective host's willingness to pay, without being mistaken for a free way to run a real event.
 - An optional event theme and photobooth-style keepsakes make FiveFrames feel premium to hosts without making setup feel like work. Most hosts should be happy with the defaults or a quick theme.
-- Collections for each occasion give hosts and guests enough variety that keepsakes and signage feel made for their celebration, without an editor or a look to choose, and a design built around the host's one theme image (for example a prenup photo) meets what Filipino hosts expect from event signage.
+- Looks recommended by occasion give hosts enough variety that their keepsakes and signage feel made for their celebration, without an editor, and a look built around the host's one theme image (for example a prenup photo) meets what Filipino hosts expect from event signage.
 - Keepsakes carrying a subtle FiveFrames brandmark produce meaningful organic discovery, without guests perceiving them as advertising. A shared Full Set in the brandmark-derived signature layout is recognizably FiveFrames even before the logo is noticed.
 - Offering a Full Set once five captures exist does not, in practice, push guests to use frames they otherwise wouldn't. To watch in pilot events; if it does, the offer's presentation changes, not the five-frame rule.
 
@@ -1077,7 +1095,7 @@ Observable behavior that defines launch readiness.
 26. A guest can always view and download their own captures regardless of gallery visibility, unless the host hid or deleted that capture.
 27. Media cannot be retrieved from a guessable URL without an access check.
 28. A host cannot view, moderate, or download another host's event.
-29. With sharing enabled, a guest can make and share a keepsake of their own photos before reveal — a Single-photo keepsake in any of its occasion's styles, or a Full Set keepsake in any of them once available (§10.2.2) — and doing so exposes neither the gallery nor any other guest's capture.
+29. With sharing enabled, a guest can make and share a keepsake of their own photos before reveal — a Single-photo keepsake in any of its five styles, or a Full Set keepsake in any of its five once available (§10.2.2) — and doing so exposes neither the gallery nor any other guest's capture.
 30. With sharing disabled by the host, making, sharing and saving keepsakes is unavailable to guests; guests can still download their own originals.
 31. Making a keepsake leaves the original media unmodified.
 
@@ -1102,7 +1120,7 @@ Observable behavior that defines launch readiness.
 
 **Keepsakes**
 
-44. The event occasion's FiveFrames Single-photo keepsake styles are offered, the same for every paid-plan event of that occasion (Free: criterion 84). When sharing or saving one of their own captures, a guest chooses one in a single step, with one style preselected.
+44. Exactly five FiveFrames Single-photo keepsake styles are offered, the event occasion's five (thirteen, in collections, for Wedding, Birthday, Christmas and Corporate, criterion 115), the same for every paid-plan event of that occasion (Free: criterion 84). When sharing or saving one of their own captures, a guest chooses one in a single step, with one style preselected.
 45. Each Single-photo style produces a polished keepsake from portrait, landscape and square photos, with and without a theme image, hashtag, or guest message. It reflects the event's accent color, and the theme image where the style uses one.
 46. Every keepsake carries a subtle FiveFrames brandmark outside the photograph, which neither host nor guest can remove. No keepsake shows the guest's display name, other guests' content, the capture link/QR, or the gallery link.
 47. A guest cannot move, add, or edit any keepsake element, text, font, color, or branding; the only choice is the style. Keepsake styles are never offered during capture, and the capture flow (§9.2) is unchanged.
@@ -1118,19 +1136,19 @@ Observable behavior that defines launch readiness.
 
 **Full Set keepsakes** *(numbered after the existing criteria so earlier references stay valid; criteria 29–31 and 46–48 apply to both keepsake families)*
 
-54. On paid plans, keepsakes come in two families, each with the occasion's styles: the Single-photo styles of criterion 44 and the occasion's Full Set styles. They are offered as two separate, clearly distinguished choices, never as a single list.
+54. On paid plans, keepsakes come in two families, each with exactly five styles (or an occasion's collections, criterion 115): the Single-photo styles of criterion 44, unchanged, and exactly five Full Set styles. They are offered as two separate, clearly distinguished choices, never as a single list of ten.
 55. One of the five Full Set styles is built on the FiveFrames brandmark's construction: five regions, two landscape, two portrait and one square, with the square as the fifth region closing the composition and no four corners meeting.
 56. A Full Set contains exactly the five committed captures of the requesting guest's own session — never fewer, never another guest's — and a guest cannot obtain a Full Set containing any other session's capture.
 57. Photos 1–5 in a Full Set follow the order the captures were committed. The same five captures produce the same arrangement in a given style every time, and the guest has no way to reorder them or choose a hero image.
 58. No Full Set shows any guest message or caption, the guest's display name, the welcome message, per-photo timestamps or metadata, a QR code, or any event or gallery link.
 59. Each Full Set style produces a polished result from any mix of portrait, landscape and square captures. No photo is stretched or distorted, crops exist only in the Full Set, and the guest was never asked to shoot in a particular orientation.
 60. In the Full Set, the guest can choose a style, preview it, and share or save it, and nothing else: no layout editing, repositioning, crop control, text or font changes, stickers, filters, or branding changes, and the FiveFrames brandmark can't be removed.
-61. For an event with no theme image, no hashtag and the default violet, every Full Set style looks polished with no empty slots or placeholders. With a theme set, each style reflects the accent color and the theme image where its design uses them, and the theme image is never positioned where it could be read as a sixth capture.
+61. For an event with no theme image, no hashtag and the default violet, all five Full Set styles look polished with no empty slots or placeholders. With a theme set, each style reflects the accent color, and the theme image where the style uses one, and the theme image is never positioned where it could be read as a sixth capture.
 62. With the host's sharing setting off, neither Single-photo nor Full Set keepsakes can be made, shared or saved; guests can still download their own originals exactly as before.
 63. After a guest makes Full Sets in any number of styles, all five originals are byte-for-byte unchanged and still downloadable by the guest and the host, no frame has been consumed, the guest's capture state is unchanged, and no gallery item has been added.
 64. A guest session with fewer than five committed captures sees no Full Set anywhere: no locked, greyed-out or teaser Full Set, no "unlock" or progress language, and nothing suggesting the remaining frames should be used.
 65. Once a session has five committed captures, all visible to the guest, the Full Set is available from the guest's own view and may appear on the completion state in calm language, never as an unlock, reward, achievement, challenge or bonus. While the host has any of the five hidden, the Full Set is unavailable; after the host unhides it, the Full Set is available again.
-66. The host can preview the occasion's Full Set styles with the event's theme, on sample photos, alongside the Single-photo styles, in every editable state including Draft, and cannot generate a Full Set from guests' captures.
+66. The host can preview the five Full Set styles with the event's theme, on sample photos, alongside the Single-photo styles, in every editable state including Draft, and cannot generate a Full Set from guests' captures.
 
 **Gallery layout (§7.5)**
 67. A new event's revealed gallery uses Masonry, as does any existing event the host never changed. The host can switch between Masonry, Rows and Grid at any time, and the choice persists.
@@ -1145,7 +1163,7 @@ Observable behavior that defines launch readiness.
 72. Free activation only ever activates the Free plan. An Standard or Premium event activates only through confirmed payment, exactly as in criteria 10, 17 and 18.
 73. A Free, Standard or Premium event admits at most 10, 100 or 300 guest sessions respectively, under concurrent joins, unless an operator raised its capacity. The next guest sees the calm "event is full" state of criterion 15.
 74. Hosted access ends 7 days, 6 months or 12 months after activation, by plan. The host can download (and on Premium, send to Google Drive) at any point during that period and through the grace period after it. No plan offers a renewal or extension of hosted access.
-75. On every plan, guests get the same five frames, capture flow, gallery and sharing rules. Beyond reaching capacity, the only things a guest sees that depend on the plan are Free's single keepsake style per family and its default sign design (§15.3.1).
+75. On every plan, guests get the same five frames, capture flow, gallery and sharing rules. Beyond reaching capacity, the only things a guest sees that depend on the plan are Free's single keepsake style per family and its default looks (§15.3.1).
 
 **Operator capacity override (§9.5)**
 76. An authorized operator can raise any event's guest capacity, on any plan including Free, in the Operator Console, and can't save it without typing a reason. Each override is a permanent log entry showing the event, old and new capacity, the reason, the operator and the time, and the event's Console page lists that history newest first. No one can edit or delete an entry. They can't lower capacity, or raise capacity for an event they own. Raising capacity creates no payment record and changes no plan, price or access period. A guest who was turned away as "full" can join as soon as it's raised.
@@ -1178,7 +1196,7 @@ Observable behavior that defines launch readiness.
 
 **Operator support access (§5.1.3)**
 89. From the Console, an authorized operator can open any event's host pages in support access, on any plan, without the host's approval. Every page says it is support access and names the host. An account without an operator grant can't open support access, including by requesting its address.
-90. In support access, an operator can change the event's name, date, timezone, host message, theme, sign design, reveal, visibility, layout, time sections and sharing; open and close capture; reveal the gallery; rotate or turn off links; and hide or unhide photos. Each change behaves exactly as if the host had made it, and a change to a date or time round-trips in the event's timezone.
+90. In support access, an operator can change the event's name, date, timezone, host message, Look, reveal, visibility, layout, time sections and sharing; open and close capture; reveal the gallery; rotate or turn off links; and hide or unhide photos. Each change behaves exactly as if the host had made it, and a change to a date or time round-trips in the event's timezone.
 91. In support access, an operator has no way to change the plan, pay, confirm a payment, request a refund or cancellation, delete the event or a photo, favorite a photo, send originals to Google Drive, manage co-hosts or transfer ownership, and the server refuses each of these if requested directly.
 92. Every support-access change is a permanent entry recording the event, the operator, what changed, its old and new value, and when, and each visit to the event's photos is logged. Nobody can edit or delete an entry. The Console's event page shows the log with the operator's name, newest first.
 93. The host's event page lists what "FiveFrames support" changed and when, including when support viewed the photos, without naming the operator.
@@ -1188,13 +1206,13 @@ Observable behavior that defines launch readiness.
 97. In support access, an operator can make a guest's Full Set keepsake from the Photos tab exactly as in criterion 96. The host's event page lists it once per guest per visit as made by "FiveFrames support".
 98. In support access, an operator can download any original photo and use "Download all". The host's event page lists each original download and each "Download all" part as done by "FiveFrames support", and the Console names the operator.
 
-**Occasions (§10.1)**
-99. When creating an event, the host can pick its occasion (Wedding, Debut, Birthday, Christening & dedication, Party, Corporate, Reunion & trips, Christmas, Other) or skip it, and change it whenever configuration is editable. A skipped occasion is Other. The occasion decides the event's keepsake styles and signage designs, and changes nothing outside the event theme: not the capture flow, plan, price, frame count or guest-facing copy.
-100. *(Withdrawn 2026-12-09: looks are retired, D35; criterion 123.)*
-101. An event with no occasion chosen, including every event created before occasions existed, renders every keepsake style and signage format exactly as it did before occasions existed, until Other's collections ship (§18), whatever look is stored on it.
-102. Every occasion's Single-photo styles, Full Set styles and sign designs are polished with no theme image, the default violet and no hashtag; reflect the accent color and the theme image where their design uses them; and keep every keepsake rule (criteria 44–48, 54–66) and QR rule (criteria 49–53).
-103. *(Withdrawn 2026-12-09: looks are retired, D35; the guest still picks only the style, criterion 44.)*
-104. *(Withdrawn 2026-12-09: looks are retired, D35; Free's limits are criteria 116, 120 and 125.)*
+**Occasions and looks (§10.1)**
+99. When creating an event, the host can pick its occasion (Wedding, Debut, Birthday, Christening & dedication, Party, Corporate, Reunion & trips, Christmas, Other) or skip it, and change it whenever configuration is editable. A skipped occasion is Other. The occasion decides the event's keepsake styles and signage designs, and changes nothing outside the Look: not the capture flow, plan, price, frame count or guest-facing copy.
+100. In the Look, the host sees the five looks recommended for the event's occasion first (fewer for some occasions at launch, §18), can see every other look their plan offers, and can pick any of them. Until the host picks a look, the event uses its occasion's default and follows it when the occasion changes. A look the host picked stays when the occasion changes.
+101. An event with no occasion or look chosen, including every event created before looks existed, renders every keepsake style and signage format exactly as it did before looks existed.
+102. In every look, every occasion's Single-photo styles, Full Set styles and signage designs are polished with no theme image, the default violet and no hashtag; reflects the accent color (except a collection or sign design that carries its own palette, §10.2, §11.3), and the theme image where it uses one; and keeps every keepsake rule (criteria 44–48, 54–66) and QR rule (criteria 49–53). A look never changes the host's accent color on its own.
+103. A guest picks only the style, from the family they opened, rendered in the event's look, and has no way to change the look.
+104. On a Free event, the host is offered only each occasion's default look, and the server refuses keepsakes and signage in any other look for that event. Standard and Premium events offer every look.
 
 **Join code (§8.1)**
 105. On every plan, an activated event has a six-character join code with no look-alike characters, shown on the host's event page large enough to read out, and on every signage format beside the QR and outside its clear margin. A Draft or unpaid event has no code, and its previews show a visibly marked placeholder that works nowhere.
@@ -1204,29 +1222,29 @@ Observable behavior that defines launch readiness.
 109. A wrong, old or expired code gets the same calm message, which never says whether an event exists or names it. After many wrong codes from one network, the join page pauses for a short while with a calm message. A venue full of guests typing the right code on one network is not affected.
 
 **Occasion keepsakes and signage (§10.1, §10.2, §11.3)**
-110. A guest's keepsake picker offers the event occasion's Single-photo styles and, once available, its Full Set styles. Print and the signature Full Set style are among them for every occasion.
-111. Until Other's collections ship, an event on Other, including every event created before occasion designs existed, offers exactly the original styles and signage designs (criterion 101).
+110. A guest's keepsake picker offers the event occasion's Single-photo styles and, once available, its Full Set styles (five each, or its collections, criterion 115), in the event's look. Print and the signature Full Set style are among them for every occasion.
+111. An event on Other, including every event created before occasion designs existed, offers exactly the original styles and signage designs (criterion 101 still holds for Other with FiveFrames Original).
 112. Within one occasion, each style of a family differs from the others in layout, not only in colour, and is told apart at the picker's thumbnail size.
-113. After the host changes the occasion, keepsakes and signage made afterwards use the new occasion's designs, and the theme's previews change at once. Keepsakes already exported and signage already downloaded are unchanged, and the QR and join code still work.
-114. Every occasion's sign designs, in every format, keep the QR rules (criteria 49–53) and the join line (criterion 105). An occasion whose designs haven't shipped keeps its earlier design.
+113. After the host changes the occasion, keepsakes and signage made afterwards use the new occasion's designs, and the Look's previews change at once. Keepsakes already exported and signage already downloaded are unchanged, and the QR and join code still work.
+114. Every occasion's signage design, in every look and every format, keeps the QR rules (criteria 49–53) and the join line (criterion 105). An occasion whose designs haven't shipped uses Other's.
 
-**Wedding collections, sign design and Christmas (§10.2, §11.3, D34)**
-115. On a Wedding event on a paid plan, the guest's picker shows Print (Single-photo) or Signature (Full Set) first, then each collection's styles under its name: Invitation suite, Romantic botanical and Wedding editorial, four Single-photo and two Full Set styles each. The guest picks one style; there is no collection setting.
-116. On a Free Wedding event, the guest is offered only Print and Signature, and the server refuses any collection style for that event.
-117. A keepsake request naming a retired Wedding style is refused as not found. No other style is rendered in its place.
-118. On a Wedding event, the host can choose the sign design (Invitation, Botanical or Editorial) on the signage screen; Invitation is the default. Every format is drawn in the chosen design. (Criterion 126 extends this to every occasion.)
+**Collections, sign design and Christmas (§10.2, §11.3, D34)**
+115. On a Wedding, Birthday, Christmas or Corporate event on a paid plan, the guest's picker shows Print (Single-photo) or Signature (Full Set) first, then each collection's styles under its name (§10.2), four Single-photo and two Full Set styles each. The guest picks one style; there is no collection setting.
+116. On a Free event of an occasion with collections, the guest is offered only Print and Signature, and the server refuses any collection style for that event.
+117. A keepsake request naming a retired Wedding, Birthday or Corporate style (one their collections replaced) is refused as not found. No other style is rendered in its place.
+118. On a Wedding, Birthday, Christmas or Corporate event, the host can choose one of the occasion's three sign designs (§11.3) on the signage screen; the first is the default. Every format, in every look, is drawn in the chosen design. Other occasions show no choice.
 119. The chosen sign design is saved with the event: after saving and reloading, the signage screen shows the same choice and downloads use it. A support change to it is logged and shown to the host.
 120. On a Free event, only the default sign design is offered, and the server serves signage in the default design whatever is requested.
-121. In every sign design and format, the QR plate, its quiet zone, the join line and the lockup follow the QR rules (criteria 49–53, 105), and every QR decodes to the event's capture link.
-122. When creating or editing an event, the host can pick Christmas as its occasion. Once its designs ship, a Christmas event offers its own keepsake styles and sign design; until then it uses Other's.
+121. In every sign design, look and format, the QR plate, its quiet zone, the join line and the lockup follow the QR rules (criteria 49–53, 105), and every QR decodes to the event's capture link.
+122. When creating or editing an event, the host can pick Christmas as its occasion, and a Christmas event offers its own collections (criterion 115) and sign designs (criterion 118).
 
-**Looks retired; collections for every occasion (§10.1, §10.2, §11.3, D35)**
-123. No look choice is offered to hosts: not when creating an event, in its theme settings, on the signage screen, or in support access.
-124. For the same event, keepsakes and signage render identically whatever value is stored in the event's look, including the value of an event created before looks were retired.
-125. On a Free event of any occasion, guests are offered only Print and the signature Full Set style, and signage uses the occasion's default sign design. The server refuses any other style and serves the default sign design whatever is requested.
-126. Once an occasion's collections ship, its paid events offer Print and Signature plus three collections (four Single-photo and two Full Set styles each), grouped by collection in the picker, and three sign designs on the signage screen with the occasion's default preselected. The host's pick is saved with the event, and after saving and reloading the signage screen shows it and downloads use it.
-127. Until Other's collections ship, an event on Other renders every keepsake style and signage format exactly as before (criterion 101), and this is checked against a fixed reference.
-128. A collection's keepsake styles and sign design use the accent color only where their design does, always through FiveFrames' curated accent set with its contrast safeguard, never a host-entered value.
+**Deferred: looks retired and collections for every occasion (D35, deferred 2026-12-10)**
+123. *(Deferred 2026-12-10, D35: looks stay a host choice for now, criterion 100.)*
+124. *(Deferred 2026-12-10, D35: a stored look still dresses the designs that use it.)*
+125. *(Deferred 2026-12-10, D35: Free's limits are criteria 104, 116 and 120.)*
+126. *(Deferred 2026-12-10, D35: Debut, Christening & dedication, Party, Reunion & trips and Other keep five styles per family and one sign design.)*
+127. *(Deferred 2026-12-10, D35: Other is held to the original designs by criterion 101.)*
+128. *(Deferred 2026-12-10, D35: accent use is covered by criterion 102.)*
 
 ---
 

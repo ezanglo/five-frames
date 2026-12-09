@@ -1484,8 +1484,8 @@ input is the closed signage input plus `tableNumber: 1..100`.
   `collection-contrast.test.ts`. The SVG ornament helpers that signage also needs live in the
   JSX-free `ornament-math.ts`. Name-derived text (the honoree, an age, a family, an
   organisation) comes only from `names.ts`, whose every fallback is tested; nothing parses
-  host text anywhere else. Birthday's and Corporate's D33 ids leave the registry
-  (provisionally, D34), so a request naming one gets `not_found`.
+  host text anywhere else. Birthday's and Corporate's D33 ids leave the registry (D34,
+  accepted 2026-12-10), so a request naming one gets `not_found`.
 - **Faces.** A collection may set its own faces, declared per style as `faces` in the registry.
   `render.tsx` loads them with the look's fonts. Colours still come from the look and accent, and
   every text colour from a kit Ground.
