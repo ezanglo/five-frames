@@ -71,6 +71,55 @@ Components consume semantic utilities (`bg-brand`, `text-ink-muted`, `bg-surface
 values. There is no `components/ui` layer any more — every surface, including the Operator
 Console, uses `components/ff`.
 
+## Design system page (planned 2026-12-09, `approved, not started`)
+
+A page inside the app that shows every design decision as the code actually renders it. It
+reads from the real registries and components and never copies a value, so it can't drift from
+what ships. It is a reviewing tool for the user and the designer, not a product surface.
+
+**Where and who.** The route is `/design-system` in its own route group, `app/(design)/`.
+- It is served in local dev (`next dev`) and on Vercel preview deployments.
+- On production (`VERCEL_ENV=production`) it returns `notFound()`.
+- It is `noindex`, left out of `sitemap.ts` and disallowed in `robots.ts`.
+- It needs no sign-in: it shows nothing private.
+
+The on/off decision is one function, `designSystemEnabled(env)`, covered by a unit test.
+
+**Data rule (same as the demo, D14).** It never touches the DAL, Postgres, Storage or R2.
+- No server action, signed URL, token or persisted row.
+- Photos are the generated sample scenes (`lib/keepsakes/samples.ts`).
+- Signage uses the URL-less `preview` QR type, as Draft previews do. No real or temporary token
+  is ever minted for it.
+
+**Sections**, each linking to its section of this file:
+
+| # | Section | Drawn from |
+|---|---|---|
+| 1 | Color tokens: every semantic token with its light/dark value and role | `app/globals.css` (read at build time, not retyped) |
+| 2 | Type scale, spacing, radius, elevation, focus ring | `app/globals.css`, `app/fonts.ts` |
+| 3 | Components: buttons, fields, chips/badges, cards, shot slots, status badges, confirm dialog, copy link, all states including disabled, loading and error | `components/ff/*` |
+| 4 | Brand: symbol, wordmark, lockups and tones | `lib/brand/logo.ts`, `components/ff/brand-mark.tsx` |
+| 5 | Accent colors: the six roles of each accent, with the contrast ratios the unit test enforces | `lib/theme/accents.ts` |
+| 6 | Looks: one card per look (fonts, palette, texture, ornament, suggested accent, occasions, Free default, draft or approved) | `lib/looks/` |
+| 7 | Keepsakes: every look × all ten styles (Single and Full Set), as DOM previews from the export components | `lib/keepsakes/templates/`, `KeepsakePreview` |
+| 8 | Signage: every look × every format, with the plate, quiet-zone and safe-area overlays switchable | `lib/media/signage.ts`, `signage-layout.ts` |
+| 9 | Fonts, with licences | `lib/looks/fonts.ts`, `asset-credits.md` |
+
+**Controls.** Sections 7 and 8 are heavy (17 looks × 10 styles; 17 looks × every format). A look
+selector and an accent selector, both held in the URL (`?look=garden&accent=sage`), show one look
+at a time. An "All looks" view shows one style or format across every look side by side, which is
+the view for approving the looks draft. Signage SVGs load lazily.
+
+**Guards against drift (unit tests).**
+- Every look in `LOOK_DEFINITIONS`, every keepsake style, every signage format and every accent
+  appears on the page (the sections iterate the registries, and a test checks the counts).
+- Every CSS token in `globals.css` appears in section 1.
+- `designSystemEnabled` is false for production and true for development and preview.
+
+**Not in scope.** No editing, no export, no new design decisions. Changing a design still means
+changing the registry or component, and the page follows. The designer's PDF and boards stay the
+historical anchor. This page shows what is built today.
+
 ## Implementation principles
 
 - **One shell per audience.** Guest screens: 271px photo header (night gradient) → white sheet

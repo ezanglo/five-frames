@@ -72,6 +72,11 @@ Last updated: 2026-12-09 (**Pilot feedback built on `feat/pilot-feedback`: join 
   On `feat/pilot-feedback`, not pushed or deployed; two migrations await production approval.
   See [Pilot feedback](#pilot-feedback-2026-12-09-built-awaiting-human-review).
 
+- **Design system page: `approved, not started`.** A page at `/design-system` (dev and preview
+  only, 404 on production) that shows every token, component, accent, look, keepsake style and
+  signage format from the real code, for reviewing the design and approving the looks draft.
+  Spec: [design-direction.md → Design system page](./design-direction.md). Waits for "build".
+
 This file is current project state for a fresh implementation session, not a session log.
 History and reasoning live in [docs/decisions.md](./decisions.md) (consequential decisions) and
 git history (everything else). Update this file by rewriting it to match current reality, not by
