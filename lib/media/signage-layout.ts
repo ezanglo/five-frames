@@ -638,7 +638,10 @@ function tableCard(content: SignageContent, tools: LayoutTools): SignageLayout {
   const fieldWidth = 280;
   const scanCentre = fieldWidth + (width - fieldWidth) / 2;
   const lockup = { x: 28, y: 30, width: lockupWidth(16), height: 16, tone: "onDark" as const };
-  if (centred(content)) lockup.x = (fieldWidth - lockup.width) / 2;
+  // Centred designs centre on the text column (x 28, width fieldWidth − 44), which keeps the
+  // longest line inside the safe area; the field's own centre would push it past the left edge.
+  const column = 28 + (fieldWidth - 44) / 2;
+  if (centred(content)) lockup.x = column - lockup.width / 2;
   const { plate, code } = placePlate(scanCentre - plateSlot(212) / 2, 50, 212, content.code);
   // 11 units out with a 4-unit stroke keeps the design's ≥ 9-unit clear gap to the plate.
   const brackets = placeBrackets(plate, 11, 22, 4, content.accent.base);
@@ -663,7 +666,7 @@ function tableCard(content: SignageContent, tools: LayoutTools): SignageLayout {
       lockup.y + lockup.height + 24,
     ),
   ];
-  const texts = centred(content) ? centreLines(fieldTexts, fieldWidth / 2) : fieldTexts;
+  const texts = centred(content) ? centreLines(fieldTexts, column) : fieldTexts;
   texts.push(
     ...scanCopy(tools, scanCentre, plate.y + plate.height + 50, { font: "body700", size: 20 }, { font: "body500", size: 14 }, 24),
     ...joinLine(tools, content.join, scanCentre, plate.y + plate.height + 100, [13, 12, 11], width - fieldWidth - 60),
@@ -755,7 +758,8 @@ function digital(content: SignageContent, tools: LayoutTools): SignageLayout {
   // and the instruction all stay inside the 5% title-safe inset.
   const scanCentre = 1464;
   const lockup = { x: 96, y: 84, width: lockupWidth(40), height: 40, tone: "onDark" as const };
-  if (centred(content)) lockup.x = (fieldWidth - lockup.width) / 2;
+  const column = 96 + (fieldWidth - 160) / 2; // centred designs centre on the text column
+  if (centred(content)) lockup.x = column - lockup.width / 2;
   const { plate, code } = placePlate(scanCentre - plateSlot(520) / 2, 120, 520, content.code);
   const brackets = placeBrackets(plate, 18, 54, 8, content.accent.base);
 
@@ -780,7 +784,7 @@ function digital(content: SignageContent, tools: LayoutTools): SignageLayout {
     ),
   ];
   const texts = [
-    ...(centred(content) ? centreLines(digitalField, fieldWidth / 2) : digitalField),
+    ...(centred(content) ? centreLines(digitalField, column) : digitalField),
     ...scanCopy(
       tools,
       scanCentre,

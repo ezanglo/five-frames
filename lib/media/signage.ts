@@ -268,9 +268,11 @@ function fieldMarkup(layout: SignageLayout, image: string | null): string {
  * The field and its ornament, clipped to the occasion's outline (D33). Without an occasion shape
  * the markup is exactly the original's.
  */
-function shapedField(layout: SignageLayout, markup: string): string[] {
+function shapedField(layout: SignageLayout, field: string, ornament: string): string[] {
+  // Unshaped (Other): the original lines, including the original's empty field line on the QR card.
+  if (!layout.shape) return [field, ...(ornament ? [ornament] : [])];
+  const markup = field + ornament;
   if (!markup) return [];
-  if (!layout.shape) return [markup];
   return [
     `<defs><clipPath id="ff-shape"><path d="${layout.shape.d}" clip-rule="evenodd"/></clipPath></defs>`,
     `<g clip-path="url(#ff-shape)">${markup}</g>`,
@@ -310,7 +312,7 @@ function writeSvg(layout: SignageLayout, eventName: string, image: string | null
     `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img">`,
     `<title>${escapeXml(title)}</title>`,
     rect({ x: 0, y: 0, width, height }, WHITE),
-    ...shapedField(layout, fieldMarkup(layout, image) + ornament),
+    ...shapedField(layout, fieldMarkup(layout, image), ornament),
     ...frameMarkup(layout),
     `<g transform="translate(${n(lockup.x)} ${n(lockup.y)}) scale(${n(scale * 1e6) / 1e6})">${lockupMarkup(tone)}</g>`,
     ...layout.texts
