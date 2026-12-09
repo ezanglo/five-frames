@@ -41,6 +41,7 @@ export default async function LookSettingsPage({
       initial={{
         occasion: occasionOf(event.occasion),
             look: event.look,
+            signDesign: event.sign_design,
             accent: theme?.accent ?? "violet",
         hashtag: event.hashtag ?? "",
         message: event.host_message ?? "",

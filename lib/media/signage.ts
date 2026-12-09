@@ -22,6 +22,7 @@ import { formatJoinCode, JOIN_CODE_PLACEHOLDER } from "@/lib/join-code/code";
 import { ornamentElements } from "@/lib/looks/ornaments";
 import type { LookDefinition } from "@/lib/looks/schema";
 import type { OccasionKey } from "@/lib/looks/occasions";
+import type { SignDesignKey } from "./signage-occasions";
 
 export { SIGNAGE_FORMATS, isSignageFormat, type SignageFormat } from "./signage-formats";
 
@@ -89,6 +90,8 @@ export type SignageInput = {
   look?: LookDefinition;
   /** The event's occasion (D33): the sign's form. Absent or Other = the original signs. */
   occasion?: OccasionKey;
+  /** The host's design among the occasion's (D34), already plan-gated. Absent = its default. */
+  signDesign?: SignDesignKey | null;
 };
 
 export type SignageRenderOptions = {
@@ -121,6 +124,7 @@ export async function renderEventSignage(
       tableNumber: input.tableNumber,
       ...(input.look && input.look.id !== "original" ? { look: input.look } : {}),
       ...(input.occasion && input.occasion !== "other" ? { occasion: input.occasion } : {}),
+      ...(input.signDesign ? { signDesign: input.signDesign } : {}),
       join:
         input.qr.kind === "live" && input.qr.joinCode
           ? { address: input.joinAddress, code: formatJoinCode(input.qr.joinCode), placeholder: false }

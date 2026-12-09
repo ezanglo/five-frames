@@ -7,7 +7,17 @@ import { LOOK_DEFINITIONS, lookById, OCCASION_LOOKS } from "@/lib/looks/registry
 import { liveSignageQr, PREVIEW_QR, renderEventSignage } from "@/lib/media/signage";
 import { SIGNAGE_FORMATS } from "@/lib/media/signage-formats";
 import { contains, intersects, WHITE } from "@/lib/media/signage-layout";
-import { OCCASION_SIGN_DESIGNS, shapeContains } from "@/lib/media/signage-occasions";
+import {
+  OCCASION_SIGN_DESIGNS,
+  OCCASION_SIGN_OPTIONS,
+  SIGN_DESIGN_KEYS,
+  allSignDesigns,
+  resolveSignDesign,
+  shapeContains,
+  signDesignFor,
+  signDesignOptions,
+  type SignDesignKey,
+} from "@/lib/media/signage-occasions";
 import { deriveAccentRoles } from "@/lib/theme/accents";
 import { decodedDestination, decodeSvgQr } from "@/test/qr-decode";
 
@@ -27,27 +37,55 @@ const IMAGE = readFileSync(path.resolve(import.meta.dirname, "../../test/fixture
 const NAMES = ["Ana & Marco", "The Reyes–Villanueva Family Homecoming Weekend and Grand Reunion"];
 const SHEET_DIR = process.env.SIGN_SHEET_DIR;
 
-const OCCASIONS = OCCASION_KEYS.filter((o) => o !== "other");
+// Christmas has no design of its own yet (D34): its signs are the original ones, like Other's.
+const OCCASIONS = OCCASION_KEYS.filter((o) => o !== "other" && o !== "christmas");
 
 describe("occasion sign designs", () => {
-  it("every occasion but Other has one; Other keeps the original signs", () => {
+  it("every occasion but Other and Christmas has one; they keep the original signs", () => {
     expect(Object.keys(OCCASION_SIGN_DESIGNS).sort()).toEqual([...OCCASIONS].sort());
     expect(OCCASION_SIGN_DESIGNS.other).toBeUndefined();
+    expect(OCCASION_SIGN_DESIGNS.christmas).toBeUndefined();
   });
 
-  it("each occasion's field outline and QR border differ from every other occasion's", () => {
-    const designs = Object.values(OCCASION_SIGN_DESIGNS);
+  it("every design's field outline and QR border differ from every other design's", () => {
+    const designs = allSignDesigns().map((d) => d.design);
     expect(new Set(designs.map((d) => d.field)).size).toBe(designs.length);
     expect(new Set(designs.map((d) => d.qrFrame)).size).toBe(designs.length);
   });
+
+  it("Wedding offers Invitation, Botanical and Editorial, Invitation the default (D34)", () => {
+    expect(signDesignOptions("wedding").map((o) => [o.key, o.label])).toEqual([
+      ["invitation", "Invitation"],
+      ["botanical", "Botanical"],
+      ["editorial", "Editorial"],
+    ]);
+    expect(OCCASION_SIGN_DESIGNS.wedding).toBe(OCCASION_SIGN_OPTIONS.wedding![0].design);
+    expect(signDesignOptions("birthday")).toEqual([]);
+    expect(signDesignOptions("other")).toEqual([]);
+    // Every offered key is one the column accepts.
+    for (const o of Object.values(OCCASION_SIGN_OPTIONS).flat()) expect(SIGN_DESIGN_KEYS).toContain(o.key);
+  });
+
+  it("serves a Free event, an unknown value or another occasion's design as the default", () => {
+    const paid = { allLooks: true };
+    const free = { allLooks: false };
+    expect(resolveSignDesign("wedding", "botanical", paid)).toBe("botanical");
+    expect(resolveSignDesign("wedding", "botanical", free)).toBeNull();
+    expect(resolveSignDesign("wedding", "gothic", paid)).toBeNull();
+    expect(resolveSignDesign("wedding", null, paid)).toBeNull();
+    expect(resolveSignDesign("birthday", "botanical", paid)).toBeNull();
+    expect(signDesignFor("wedding", null)).toBe(OCCASION_SIGN_DESIGNS.wedding);
+    expect(signDesignFor("wedding", "editorial")?.field).toBe("bevel");
+    expect(signDesignFor("birthday", "editorial")).toBe(OCCASION_SIGN_DESIGNS.birthday);
+  });
 });
 
-const CASES = OCCASIONS.flatMap((occasion) =>
-  SIGNAGE_FORMATS.map((format) => ({ occasion, format })),
+const CASES = allSignDesigns().flatMap(({ occasion, pick }) =>
+  SIGNAGE_FORMATS.map((format) => ({ occasion, pick: pick as SignDesignKey | null, design: pick ?? "default", format })),
 );
 
 describe("every occasion × look × signage format", () => {
-  it.each(CASES)("$occasion · $format", async ({ occasion, format }) => {
+  it.each(CASES)("$occasion · $design · $format", async ({ occasion, pick, format }) => {
     for (const [li, look] of (SHEET_DIR ? [lookById(OCCASION_LOOKS[occasion][0])] : LOOK_DEFINITIONS).entries()) {
       const i = li % 2;
       const { svg, layout } = await renderEventSignage(format, {
@@ -61,6 +99,7 @@ describe("every occasion × look × signage format", () => {
         tableNumber: 100,
         look,
         occasion,
+        signDesign: pick,
       });
       const what = `${look.id}`;
 
@@ -99,8 +138,9 @@ describe("every occasion × look × signage format", () => {
       expect(await decodeSvgQr(svg), what).toBe(`${ORIGIN}/e/${TOKEN}`);
 
       if (SHEET_DIR) {
-        mkdirSync(path.join(SHEET_DIR, occasion), { recursive: true });
-        await sharp(Buffer.from(svg)).png().toFile(path.join(SHEET_DIR, occasion, `${format}.png`));
+        const dir = path.join(SHEET_DIR, pick ? `${occasion}-${pick}` : occasion);
+        mkdirSync(dir, { recursive: true });
+        await sharp(Buffer.from(svg)).png().toFile(path.join(dir, `${format}.png`));
       }
     }
 
@@ -115,6 +155,7 @@ describe("every occasion × look × signage format", () => {
       tableNumber: 7,
       look: lookById("original"),
       occasion,
+      signDesign: pick,
     });
     expect(await decodedDestination(preview.svg)).toBeNull();
   }, 240_000);

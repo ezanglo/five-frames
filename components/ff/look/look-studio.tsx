@@ -21,11 +21,14 @@ import { LookPicker } from "./look-picker";
 import { themeImageKey } from "./signage-preview";
 import type { OccasionKey } from "@/lib/looks/occasions";
 import { isLookAllowed } from "@/lib/looks/registry";
+import { signDesignOptions } from "@/lib/media/signage-occasions";
 
 export type LookInitial = {
   occasion: OccasionKey;
   /** The picked look, or null = follow the occasion's default (D31). */
   look: string | null;
+  /** The picked sign design, or null = the occasion's default (D34). */
+  signDesign: string | null;
   accent: AccentKey;
   hashtag: string;
   message: string;
@@ -83,6 +86,7 @@ export function LookStudio({
   const baseline: FormValues = {
     occasion: initial.occasion,
     look: initial.look,
+    signDesign: initial.signDesign,
     accent: initial.accent,
     hashtag: initial.hashtag,
     message: initial.message,
@@ -99,6 +103,7 @@ export function LookStudio({
   const dirty =
     values.occasion !== baseline.occasion ||
     values.look !== baseline.look ||
+    values.signDesign !== baseline.signDesign ||
     values.accent !== baseline.accent ||
     values.hashtag.trim().replace(/^#+/, "") !== baseline.hashtag ||
     values.message.trim() !== baseline.message.trim() ||
@@ -108,6 +113,10 @@ export function LookStudio({
   const hashtag = normalizeHashtag(values.hashtag);
   // Previews show what the plan will render: a look it doesn't offer falls back to the default.
   const previewLook = values.look && isLookAllowed(values.look, features) ? values.look : null;
+  // The sign designs the host may pick (D34): only when the occasion has several and the plan
+  // lets them choose. Anything else saves and previews as the occasion's default.
+  const signOptions = features.allLooks ? signDesignOptions(values.occasion) : [];
+  const signDesign = signOptions.some((o) => o.key === values.signDesign) ? values.signDesign : null;
   const previewState: LookPreviewState = useMemo(
     () => ({
       name: eventName,
@@ -118,8 +127,9 @@ export function LookStudio({
       imageUrl,
       occasion: values.occasion,
       look: previewLook,
+      signDesign,
     }),
-    [eventName, dateLabel, values.message, values.accent, hashtag.ok, hashtag.ok ? hashtag.value : null, imageUrl, values.occasion, previewLook], // eslint-disable-line react-hooks/exhaustive-deps
+    [eventName, dateLabel, values.message, values.accent, hashtag.ok, hashtag.ok ? hashtag.value : null, imageUrl, values.occasion, previewLook, signDesign], // eslint-disable-line react-hooks/exhaustive-deps
   );
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
@@ -163,6 +173,8 @@ export function LookStudio({
   const controls = (
     <div className="flex flex-col gap-6 md:max-lg:grid md:max-lg:grid-cols-2 md:max-lg:items-start md:max-lg:gap-x-8">
       <div className="flex flex-col gap-6 md:max-lg:col-span-2">{lookPicker}</div>
+      {/* Chosen on the Signage tab; saves with the rest of the Look. "" = the occasion's default. */}
+      <input type="hidden" name="signDesign" value={signDesign ?? ""} />
       <div className="flex flex-col gap-6 border-t border-line pt-6">
         <ThemeImageControl eventId={eventId} imageUrl={imageUrl} onImageChange={setImageUrl} />
         <div className="flex flex-col gap-3 border-t border-line pt-6" id={`${eventId}-color`}>
@@ -206,6 +218,7 @@ export function LookStudio({
       dirty={dirty}
       initialTab={initialTab}
       initialSignageFormat={initialSignageFormat}
+      signDesign={signOptions.length > 1 ? { value: signDesign, options: signOptions, onChange: set("signDesign") } : undefined}
     />
   );
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useId, useState, type ComponentProps, type CSSProperties, type ReactNode } from "react";
 import { Check, Lock } from "lucide-react";
 import { KeepsakePreview } from "@/components/ff/keepsakes/keepsake-preview";
 import {
@@ -46,6 +46,8 @@ export type LookPreviewProps = {
   initialTab?: "signage";
   /** Open the Signage tab on this format (e.g. the dashboard's "Table numbers" link). */
   initialSignageFormat?: SignageFormat;
+  /** The Signage tab's sign-design choice (D34), when the occasion and plan offer one. */
+  signDesign?: ComponentProps<typeof SignagePanel>["signDesign"];
 };
 
 type StageTab = "overview" | "guest" | "keepsakes" | "signage";
@@ -73,6 +75,7 @@ function signageLookOf(eventId: string, state: LookPreviewState): SignageLook {
     imageKey: themeImageKey(state.imageUrl),
     occasion: state.occasion,
     look: state.look,
+    signDesign: state.signDesign ?? "",
   };
 }
 
@@ -155,6 +158,7 @@ function LookStage({
   dirty,
   initialTab,
   initialSignageFormat,
+  signDesign,
   className,
 }: LookPreviewProps & { className?: string }) {
   const idBase = useId();
@@ -224,6 +228,7 @@ function LookStage({
           )}
           {tab === "signage" && (
             <SignagePanel
+              signDesign={signDesign}
               look={signage}
               activated={activated}
               liveCode={liveCode}
@@ -250,6 +255,7 @@ function LookMobilePreview({
   dirty,
   initialTab,
   initialSignageFormat,
+  signDesign,
 }: LookPreviewProps) {
   const idBase = useId();
   const [tab, setTab] = useState<Exclude<StageTab, "overview">>(initialTab ?? "guest");
@@ -292,6 +298,7 @@ function LookMobilePreview({
           )}
           {tab === "signage" && (
             <SignagePanel
+              signDesign={signDesign}
               look={signage}
               activated={activated}
               liveCode={liveCode}

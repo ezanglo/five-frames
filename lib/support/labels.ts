@@ -44,6 +44,7 @@ const SETTINGS_FIELD_LABELS: Record<string, string> = {
   accent_color: "color",
   occasion: "occasion",
   look: "look",
+  sign_design: "sign design",
 };
 
 export function settingsFieldLabel(column: string): string {

@@ -35,6 +35,7 @@ const EVENT: EventRow = {
   join_code: null,
     occasion: "other",
     look: null,
+    sign_design: null,
   activated_at: "2026-10-01T00:00:00Z",
   activating_payment_id: "PAYMENT-SECRET",
   capture_opened_at: null,

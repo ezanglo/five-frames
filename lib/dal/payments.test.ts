@@ -25,6 +25,7 @@ describe("isDuplicatePayment", () => {
     join_code: null,
     occasion: "other",
     look: null,
+    sign_design: null,
     activated_at: new Date().toISOString(),
     activating_payment_id: "payment-winner",
     capture_opened_at: null,

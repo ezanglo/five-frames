@@ -9,6 +9,7 @@ import { renderTableNumberZip } from "@/lib/media/table-numbers";
 import { eventPlanFeatures } from "@/lib/plans/registry";
 import { isOccasionKey, occasionOf } from "@/lib/looks/occasions";
 import { effectiveLook, isLookId } from "@/lib/looks/registry";
+import { resolveSignDesign } from "@/lib/media/signage-occasions";
 import {
   PREVIEW_QR,
   formatTakesImage,
@@ -82,6 +83,8 @@ export type SignagePreviewOverrides = {
   occasion?: string | null;
   /** An unsaved look ("" = follow the occasion); gated by the event's plan like a save. */
   look?: string | null;
+  /** An unsaved sign design (D34) ("" = the occasion's default); gated by plan like a save. */
+  signDesign?: string | null;
 };
 
 export async function getSignagePreview(
@@ -158,6 +161,13 @@ function presentation(event: EventRow, overrides: SignagePreviewOverrides, origi
     look: effectiveLook({ occasion, look, plan: event.plan }),
     // The occasion sets the sign's form (D33); an unknown stored value reads as Other.
     occasion: occasionOf(occasion),
+    // The host's pick among the occasion's designs (D34). Free, an unknown value or a design the
+    // occasion doesn't offer is served the occasion's default.
+    signDesign: resolveSignDesign(
+      occasionOf(occasion),
+      typeof overrides.signDesign === "string" ? overrides.signDesign || null : event.sign_design,
+      eventPlanFeatures(event),
+    ),
   };
 }
 

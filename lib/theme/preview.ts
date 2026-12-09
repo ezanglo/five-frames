@@ -21,6 +21,8 @@ export type LookPreviewState = {
    */
   occasion?: string;
   look?: string | null;
+  /** The unsaved sign design (D34), already limited to what the occasion and plan offer. */
+  signDesign?: string | null;
 };
 
 export const LOOK_PREVIEW_MESSAGE = "ff-look-preview";

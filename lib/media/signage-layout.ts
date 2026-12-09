@@ -5,7 +5,7 @@ import { lockupWidth } from "@/lib/brand/logo";
 import type { SignageFormat } from "./signage-formats";
 import type { TextMeasurer, TextStyle } from "./signage-fonts";
 import type { OccasionKey } from "@/lib/looks/occasions";
-import { fieldShape, qrFrame, signDesignFor, type BoundaryEdge, type FieldShape, type QrFrame } from "./signage-occasions";
+import { fieldShape, qrFrame, signDesignFor, type BoundaryEdge, type SignDesignKey, type FieldShape, type QrFrame } from "./signage-occasions";
 
 /**
  * Signage geometry (docs/design-direction.md → "Signage"; board section 09). Pure: it turns the
@@ -79,6 +79,8 @@ export type SignageContent = {
    * original signs.
    */
   occasion?: OccasionKey;
+  /** The host's pick among the occasion's sign designs (D34). Absent = the occasion's default. */
+  signDesign?: SignDesignKey;
 };
 
 export type TextRole =
@@ -537,13 +539,13 @@ function field(width: number, height: number, content: SignageContent, scrim: re
 }
 
 function occasionShape(content: SignageContent, rect: Rect, edge: BoundaryEdge): SignageLayout["shape"] {
-  const design = signDesignFor(content.occasion);
+  const design = signDesignFor(content.occasion, content.signDesign);
   return design ? { ...fieldShape(design.field, rect, edge), edge } : null;
 }
 
 /** Whether the occasion centres the field's name, meta and lockup. */
 function centred(content: SignageContent): boolean {
-  return signDesignFor(content.occasion)?.align === "middle";
+  return signDesignFor(content.occasion, content.signDesign)?.align === "middle";
 }
 
 /**
@@ -626,7 +628,7 @@ function qrFormat(content: SignageContent, tools: LayoutTools): SignageLayout {
     safe: { x: 32, y: 32, width: width - 64, height: 704 - 32 - 2 },
     shape: null,
     frame: (() => {
-      const design = signDesignFor(content.occasion);
+      const design = signDesignFor(content.occasion, content.signDesign);
       return design ? { ...qrFrame(design.qrFrame, width, 704), color: content.accent.base } : null;
     })(),
   };

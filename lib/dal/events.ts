@@ -11,6 +11,7 @@ import type { EventRow, GalleryLayout, GalleryVisibility, RevealMode } from "@/l
 import { isGalleryLayout } from "@/lib/gallery/layouts";
 import { eventPlanFeatures, type PlanId } from "@/lib/plans/registry";
 import { isOccasionKey, type OccasionKey } from "@/lib/looks/occasions";
+import { isSignDesignKey } from "@/lib/media/signage-occasions";
 import { isLookAllowed, isLookId } from "@/lib/looks/registry";
 import { isAccentKey } from "@/lib/theme/accents";
 import { InvalidHashtagError, normalizeHashtag } from "@/lib/theme/hashtag";
@@ -45,7 +46,24 @@ export type EventConfigInput = {
   occasion: OccasionKey;
   /** A look registry key, or null to follow the occasion's default (D31). Gated by plan. */
   look: string | null;
+  /** A sign design key (D34), or null for the occasion's default. Gated by plan like a look. */
+  signDesign: string | null;
 };
+
+export class InvalidSignDesignError extends Error {
+  constructor() {
+    super("Choose one of the sign designs.");
+    this.name = "InvalidSignDesignError";
+  }
+}
+
+/** A Free event's signs use the occasion's default design (D34, the same gate as a look). */
+export class SignDesignNotOnPlanError extends Error {
+  constructor() {
+    super("Choosing a sign design comes with Standard and Premium.");
+    this.name = "SignDesignNotOnPlanError";
+  }
+}
 
 export class InvalidLookError extends Error {
   constructor() {
@@ -64,6 +82,7 @@ export class LookNotOnPlanError extends Error {
 
 function assertLookOnPlan(input: Partial<EventConfigInput>, event: Pick<EventRow, "plan">) {
   if (input.look && !isLookAllowed(input.look, eventPlanFeatures(event))) throw new LookNotOnPlanError();
+  if (input.signDesign && !eventPlanFeatures(event).allLooks) throw new SignDesignNotOnPlanError();
 }
 
 export class InvalidAccentError extends Error {
@@ -120,6 +139,10 @@ function toRow(input: Partial<EventConfigInput>) {
   if (input.look !== undefined) {
     if (input.look !== null && !isLookId(input.look)) throw new InvalidLookError();
     row.look = input.look;
+  }
+  if (input.signDesign !== undefined) {
+    if (input.signDesign !== null && !isSignDesignKey(input.signDesign)) throw new InvalidSignDesignError();
+    row.sign_design = input.signDesign;
   }
   return row;
 }
@@ -231,7 +254,7 @@ export async function updateEventConfig(
   input: Partial<EventConfigInput>,
 ): Promise<EventRow | null> {
   const row = toRow(input);
-  if (input.look) {
+  if (input.look || input.signDesign) {
     const event = await getEventForHost(hostId, eventId);
     if (!event) return null;
     assertLookOnPlan(input, event);

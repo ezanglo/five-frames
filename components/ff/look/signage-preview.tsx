@@ -3,7 +3,8 @@
 import { useEffect, useId, useState, type ReactNode } from "react";
 import { Download, Lock } from "lucide-react";
 import { Button, ButtonAnchor } from "@/components/ff/button";
-import { fieldControlClass } from "@/components/ff/field";
+import { SelectInput, fieldControlClass } from "@/components/ff/field";
+import type { SignDesignOption } from "@/lib/media/signage-occasions";
 import type { AccentKey } from "@/lib/theme/accents";
 import {
   TABLE_COUNT_MAX,
@@ -35,6 +36,8 @@ export type SignageLook = {
   /** The unsaved occasion and look (D31); "" look = follow the occasion. */
   occasion?: string;
   look?: string | null;
+  /** The unsaved sign design (D34); "" or absent = the occasion's default. */
+  signDesign?: string | null;
 };
 
 /** A short, stable key for the current theme image (never the URL itself). */
@@ -50,6 +53,7 @@ export function previewSrc(look: SignageLook, format: SignageFormat, attempt: nu
   const query = new URLSearchParams({ accent: look.accent, hashtag: look.hashtag ?? "", v: look.imageKey });
   if (look.occasion) query.set("occasion", look.occasion);
   if (look.look !== undefined) query.set("look", look.look ?? "");
+  if (look.signDesign !== undefined) query.set("signDesign", look.signDesign ?? "");
   if (attempt) query.set("r", String(attempt));
   return `/events/${look.eventId}/signage/${format}/preview?${query}`;
 }
@@ -205,6 +209,7 @@ export function SignagePanel({
   dirty,
   large,
   initialFormat,
+  signDesign,
 }: {
   look: SignageLook;
   /** Activated: paid for, or the account's Free event. */
@@ -217,6 +222,11 @@ export function SignagePanel({
   large?: boolean;
   /** Open on this format when the plan has it (e.g. the dashboard's "Table numbers" link). */
   initialFormat?: SignageFormat;
+  /**
+   * The occasion's sign designs (D34), when it has more than one and the plan lets the host
+   * choose. The value saves with the Look form; the select itself is unnamed.
+   */
+  signDesign?: { value: string | null; options: readonly SignDesignOption[]; onChange: (value: string | null) => void };
 }) {
   const idBase = useId();
   const formats = signageFormatsFor(features);
@@ -241,6 +251,28 @@ export function SignagePanel({
 
   return (
     <div className="flex flex-1 flex-col gap-4">
+      {signDesign && signDesign.options.length > 1 && (
+        <div className="flex flex-wrap items-center gap-3">
+          <label htmlFor={`${idBase}-design`} className="text-label font-semibold text-ink">
+            Sign design
+          </label>
+          <div className="w-[12rem]">
+            <SelectInput
+              id={`${idBase}-design`}
+              value={signDesign.value ?? signDesign.options[0].key}
+              onChange={(e) => signDesign.onChange(e.target.value === signDesign.options[0].key ? null : e.target.value)}
+              className="h-11"
+            >
+              {signDesign.options.map((o, i) => (
+                <option key={o.key} value={o.key}>
+                  {o.label}
+                  {i === 0 ? " (default)" : ""}
+                </option>
+              ))}
+            </SelectInput>
+          </div>
+        </div>
+      )}
       <div className="flex flex-wrap items-center justify-between gap-3">
         {formats.length > 1 ? (
           <SegmentedTabs

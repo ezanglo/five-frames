@@ -30,6 +30,8 @@ export type EventRow = {
   occasion: string;
   /** A look registry key, or null = the occasion's default (D31). Read through `effectiveLook`. */
   look: string | null;
+  /** A sign design key (D34), or null = the occasion's default. Read through `resolveSignDesign`. */
+  sign_design: string | null;
   /** Normalized theme image in the private `event-theme` bucket, or null (architecture §7a). */
   theme_image_path: string | null;
 

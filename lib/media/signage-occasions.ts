@@ -14,8 +14,8 @@ import type { Rect } from "./signage-layout";
  * both clear of the plate, the brackets and every text.
  */
 
-export type FieldShapeKind = "arch" | "ticket" | "pennant" | "scallop" | "slant" | "inset" | "perforated";
-export type QrFrameKind = "arch" | "ticket" | "bunting" | "scallop" | "slashes" | "rule" | "perforated";
+export type FieldShapeKind = "arch" | "ticket" | "pennant" | "scallop" | "slant" | "inset" | "perforated" | "deckle" | "bevel";
+export type QrFrameKind = "arch" | "ticket" | "bunting" | "scallop" | "slashes" | "rule" | "perforated" | "double" | "garland" | "corners";
 
 export type OccasionSignDesign = {
   field: FieldShapeKind;
@@ -24,8 +24,49 @@ export type OccasionSignDesign = {
   qrFrame: QrFrameKind;
 };
 
+/**
+ * The host-picked sign designs (D34), closed keys stored in `events.sign_design` (the column's
+ * check constraint lists the same keys). An occasion with more than one design offers the host a
+ * choice; the first is its default, and a Free event is always served the default.
+ */
+export const SIGN_DESIGN_KEYS = ["invitation", "botanical", "editorial"] as const;
+export type SignDesignKey = (typeof SIGN_DESIGN_KEYS)[number];
+
+export function isSignDesignKey(value: unknown): value is SignDesignKey {
+  return typeof value === "string" && (SIGN_DESIGN_KEYS as readonly string[]).includes(value);
+}
+
+export type SignDesignOption = { key: SignDesignKey; label: string; design: OccasionSignDesign };
+
+export const OCCASION_SIGN_OPTIONS: Partial<Record<OccasionKey, readonly SignDesignOption[]>> = {
+  wedding: [
+    { key: "invitation", label: "Invitation", design: { field: "deckle", align: "middle", qrFrame: "double" } },
+    { key: "botanical", label: "Botanical", design: { field: "arch", align: "middle", qrFrame: "garland" } },
+    { key: "editorial", label: "Editorial", design: { field: "bevel", align: "start", qrFrame: "corners" } },
+  ],
+};
+
+/** The designs a host may pick for the occasion: empty when there is nothing to choose. */
+export function signDesignOptions(occasion: OccasionKey | undefined | null): readonly SignDesignOption[] {
+  const options = (occasion && OCCASION_SIGN_OPTIONS[occasion]) || [];
+  return options.length > 1 ? options : [];
+}
+
+/**
+ * The design key a sign is drawn with: the stored pick when the occasion offers it and the plan
+ * allows choosing (`allLooks`, the same gate as a look), else null (the occasion's default).
+ */
+export function resolveSignDesign(
+  occasion: OccasionKey | undefined | null,
+  stored: string | null | undefined,
+  features: { allLooks: boolean },
+): SignDesignKey | null {
+  if (!features.allLooks || !isSignDesignKey(stored)) return null;
+  return signDesignOptions(occasion).some((o) => o.key === stored) ? stored : null;
+}
+
 export const OCCASION_SIGN_DESIGNS: Partial<Record<OccasionKey, OccasionSignDesign>> = {
-  wedding: { field: "arch", align: "middle", qrFrame: "arch" },
+  wedding: OCCASION_SIGN_OPTIONS.wedding![0].design,
   debut: { field: "ticket", align: "middle", qrFrame: "ticket" },
   birthday: { field: "pennant", align: "start", qrFrame: "bunting" },
   christening: { field: "scallop", align: "middle", qrFrame: "scallop" },
@@ -34,8 +75,22 @@ export const OCCASION_SIGN_DESIGNS: Partial<Record<OccasionKey, OccasionSignDesi
   reunion: { field: "perforated", align: "start", qrFrame: "perforated" },
 };
 
-export function signDesignFor(occasion: OccasionKey | undefined | null): OccasionSignDesign | null {
-  return (occasion && OCCASION_SIGN_DESIGNS[occasion]) || null;
+/** The occasion's design: the picked one when the occasion offers it, else its default. */
+export function signDesignFor(occasion: OccasionKey | undefined | null, pick?: SignDesignKey | null): OccasionSignDesign | null {
+  if (!occasion) return null;
+  const picked = pick ? OCCASION_SIGN_OPTIONS[occasion]?.find((o) => o.key === pick) : undefined;
+  return picked?.design ?? OCCASION_SIGN_DESIGNS[occasion] ?? null;
+}
+
+/** Every design any occasion can draw (defaults and picks), for the tests. */
+export function allSignDesigns(): { occasion: OccasionKey; pick: SignDesignKey | null; design: OccasionSignDesign }[] {
+  const out: { occasion: OccasionKey; pick: SignDesignKey | null; design: OccasionSignDesign }[] = [];
+  for (const [occasion, design] of Object.entries(OCCASION_SIGN_DESIGNS) as [OccasionKey, OccasionSignDesign][]) {
+    const options = OCCASION_SIGN_OPTIONS[occasion];
+    if (options) for (const o of options) out.push({ occasion, pick: o.key, design: o.design });
+    else out.push({ occasion, pick: null, design });
+  }
+  return out;
 }
 
 /** Which field edge meets the white scan side: the bottom (poster, table number) or the right. */
@@ -68,6 +123,16 @@ function slantDepth(field: Rect, edge: BoundaryEdge): number {
   const d = shapeDepth(field);
   if (edge === "right") return d;
   return field.height > 500 ? 2 * d : d * 1.1;
+}
+
+/** The deckle's torn-edge depth: a little under the shared depth. */
+function deckleDepth(field: Rect): number {
+  return shapeDepth(field) * 0.7;
+}
+
+/** The bevel's chamfer: cut at 45° from every corner. */
+function bevelCut(field: Rect): number {
+  return Math.min(field.width, field.height) * 0.07;
 }
 
 function perfRadius(field: Rect): number {
@@ -147,6 +212,35 @@ export function fieldShape(kind: FieldShapeKind, field: Rect, edge: BoundaryEdge
         d: `M${f(ix + r)} ${f(iy)}H${f(ix + iw - r)}Q${f(ix + iw)} ${f(iy)} ${f(ix + iw)} ${f(iy + r)}V${f(iy + ih - r)}Q${f(ix + iw)} ${f(iy + ih)} ${f(ix + iw - r)} ${f(iy + ih)}H${f(ix + r)}Q${f(ix)} ${f(iy + ih)} ${f(ix)} ${f(iy + ih - r)}V${f(iy + r)}Q${f(ix)} ${f(iy)} ${f(ix + r)} ${f(iy)}Z`,
       };
     }
+    case "deckle": {
+      // Handmade paper: an uneven, deterministic torn edge along the boundary, never past `dd`.
+      const dd = deckleDepth(field);
+      const length = edge === "bottom" ? w : h;
+      const n = Math.max(6, Math.round(length / (dd * 0.9)));
+      const step = length / n;
+      // A fixed sequence, so the same field always tears the same way.
+      const frac = (v: number) => ((v % 1) + 1) % 1;
+      const jag = (i: number) => dd * (0.25 + 0.75 * frac(Math.sin(i * 12.9898) * 43758.5453));
+      let path: string;
+      if (edge === "bottom") {
+        path = `M${f(x)} ${f(y)}H${f(x + w)}V${f(y + h - dd)}`;
+        for (let i = n - 1; i >= 0; i--) path += `L${f(x + i * step + step / 2)} ${f(y + h - dd + jag(i))}L${f(x + i * step)} ${f(y + h - dd)}`;
+        path += "Z";
+      } else {
+        path = `M${f(x)} ${f(y)}H${f(x + w - dd)}`;
+        for (let i = 0; i < n; i++) path += `L${f(x + w - dd + jag(i))} ${f(y + i * step + step / 2)}L${f(x + w - dd)} ${f(y + (i + 1) * step)}`;
+        path += `H${f(x)}Z`;
+      }
+      return { kind, depth: dd, d: path };
+    }
+    case "bevel": {
+      const c = bevelCut(field);
+      return {
+        kind,
+        depth: c,
+        d: `M${f(x + c)} ${f(y)}H${f(x + w - c)}L${f(x + w)} ${f(y + c)}V${f(y + h - c)}L${f(x + w - c)} ${f(y + h)}H${f(x + c)}L${f(x)} ${f(y + h - c)}V${f(y + c)}Z`,
+      };
+    }
     case "perforated": {
       // A stamp: the rectangle, with round bites drawn out of every edge (evenodd holes).
       const r = perfRadius(field);
@@ -217,6 +311,22 @@ export function shapeContains(kind: FieldShapeKind, field: Rect, edge: BoundaryE
     case "perforated": {
       const r = perfRadius(field);
       return inRect(x + r, y + r, w - 2 * r, h - 2 * r);
+    }
+    case "deckle": {
+      const dd = deckleDepth(field);
+      return edge === "bottom" ? inRect(x, y, w, h - dd) : inRect(x, y, w - dd, h);
+    }
+    case "bevel": {
+      if (!inRect(x, y, w, h)) return false;
+      const c = bevelCut(field);
+      // Inside every chamfer: distance along each corner's diagonal at least the cut.
+      return cornerPoints.every(
+        ([px, py]) =>
+          px - x + (py - y) >= c - 1e-6 &&
+          x + w - px + (py - y) >= c - 1e-6 &&
+          px - x + (y + h - py) >= c - 1e-6 &&
+          x + w - px + (y + h - py) >= c - 1e-6,
+      );
     }
   }
 }
@@ -309,6 +419,89 @@ export function qrFrame(kind: QrFrameKind, width: number, bottom: number): QrFra
     }
     case "rule":
       return { kind, stroke: 2, strokeD: box(14) + box(22), fillD: "", bounds: [...sides(14, 1.5), ...sides(22, 1.5)] };
+    case "double": {
+      // An invitation's double rule, with a small diamond at the middle of the top and bottom.
+      const inner = 24;
+      const dm = 7;
+      const diamond = (cx: number, cy: number) => `M${f(cx)} ${f(cy - dm)}L${f(cx + dm)} ${f(cy)}L${f(cx)} ${f(cy + dm)}L${f(cx - dm)} ${f(cy)}Z`;
+      const cx = width / 2;
+      return {
+        kind,
+        stroke: 1.5,
+        strokeD: box(14) + box(inner),
+        fillD: diamond(cx, 14) + diamond(cx, bottom - 14),
+        bounds: [...sides(14, 1), ...sides(inner, 1), r(cx - dm - 1, 14 - dm - 1, cx + dm + 1, 14 + dm + 1), r(cx - dm - 1, bottom - 14 - dm - 1, cx + dm + 1, bottom - 14 + dm + 1)],
+      };
+    }
+    case "garland": {
+      // Leaf sprigs climbing from each corner along the card's edges, on a fine rule.
+      const leaves: string[] = [];
+      const leaf = (cx: number, cy: number, angle: number) => {
+        const len = 13;
+        const wid = 5;
+        const ca = Math.cos(angle);
+        const sa = Math.sin(angle);
+        const tip = [cx + ca * len, cy + sa * len];
+        const nx = -sa * wid;
+        const ny = ca * wid;
+        const mx = (cx + tip[0]) / 2;
+        const my = (cy + tip[1]) / 2;
+        return `M${f(cx)} ${f(cy)}Q${f(mx + nx)} ${f(my + ny)} ${f(tip[0])} ${f(tip[1])}Q${f(mx - nx)} ${f(my - ny)} ${f(cx)} ${f(cy)}Z`;
+      };
+      const sprig = (cx: number, cy: number, dx: number, dy: number) => {
+        // Along the edge (dx, dy), alternating leaves angled off it.
+        const along = Math.atan2(dy, dx);
+        for (let k = 0; k < 5; k++) {
+          const px = cx + dx * (8 + k * 15);
+          const py = cy + dy * (8 + k * 15);
+          leaves.push(leaf(px, py, along + (k % 2 ? 0.6 : -0.6)));
+        }
+      };
+      const g = 16;
+      sprig(g, g, 1, 0); sprig(g, g, 0, 1);
+      sprig(width - g, g, -1, 0); sprig(width - g, g, 0, 1);
+      sprig(g, bottom - g, 1, 0); sprig(g, bottom - g, 0, -1);
+      sprig(width - g, bottom - g, -1, 0); sprig(width - g, bottom - g, 0, -1);
+      const reach = 8 + 4 * 15 + 14;
+      const k = 10;
+      return {
+        kind,
+        stroke: 1.25,
+        strokeD: box(g),
+        fillD: leaves.join(""),
+        bounds: [
+          ...sides(g, 1),
+          r(g - k, g - k, g + reach, g + k), r(g - k, g - k, g + k, g + reach),
+          r(width - g - reach, g - k, width - g + k, g + k), r(width - g - k, g - k, width - g + k, g + reach),
+          r(g - k, bottom - g - k, g + reach, bottom - g + k), r(g - k, bottom - g - reach, g + k, bottom - g + k),
+          r(width - g - reach, bottom - g - k, width - g + k, bottom - g + k), r(width - g - k, bottom - g - reach, width - g + k, bottom - g + k),
+        ],
+      };
+    }
+    case "corners": {
+      // Editorial crop corners: an L at each corner, no full border.
+      const c = 14;
+      const len = 54;
+      const parts = [
+        `M${c} ${c + len}V${c}H${c + len}`,
+        `M${width - c - len} ${c}H${width - c}V${c + len}`,
+        `M${c} ${bottom - c - len}V${bottom - c}H${c + len}`,
+        `M${width - c - len} ${bottom - c}H${width - c}V${bottom - c - len}`,
+      ];
+      const p = 2.5;
+      return {
+        kind,
+        stroke: 4,
+        strokeD: parts.join(""),
+        fillD: "",
+        bounds: [
+          r(c - p, c - p, c + len + p, c + p), r(c - p, c - p, c + p, c + len + p),
+          r(width - c - len - p, c - p, width - c + p, c + p), r(width - c - p, c - p, width - c + p, c + len + p),
+          r(c - p, bottom - c - p, c + len + p, bottom - c + p), r(c - p, bottom - c - len - p, c + p, bottom - c + p),
+          r(width - c - len - p, bottom - c - p, width - c + p, bottom - c + p), r(width - c - p, bottom - c - len - p, width - c + p, bottom - c + p),
+        ],
+      };
+    }
     case "perforated": {
       const dots: string[] = [];
       const inset = 18;

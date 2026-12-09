@@ -32,6 +32,7 @@ function baseEvent(overrides: Partial<EventRow> = {}): EventRow {
     join_code: null,
     occasion: "other",
     look: null,
+    sign_design: null,
     activated_at: null,
     activating_payment_id: null,
     capture_opened_at: null,

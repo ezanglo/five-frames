@@ -14,7 +14,9 @@ import {
   createDraftEvent,
   getEventForHost,
   InvalidLookError,
+  InvalidSignDesignError,
   LookNotOnPlanError,
+  SignDesignNotOnPlanError,
   openCapture,
   revokeEventToken,
   revokeGalleryToken,
@@ -47,6 +49,7 @@ import { getRequestBaseUrl } from "@/lib/http/base-url";
 import { isPaidPlanId, isPlanId } from "@/lib/plans/registry";
 import { DEFAULT_OCCASION, isOccasionKey } from "@/lib/looks/occasions";
 import { isLookId } from "@/lib/looks/registry";
+import { isSignDesignKey } from "@/lib/media/signage-occasions";
 
 const REVEAL_MODES: RevealMode[] = ["after_event", "immediate", "custom"];
 const VISIBILITIES: GalleryVisibility[] = ["anyone_with_link", "only_me"];
@@ -128,15 +131,15 @@ function parseTimeSections(
 }
 
 type LookInput = Pick<EventConfigInput, "hostMessage" | "hashtag" | "accentColor" | "sharingEnabled"> &
-  Partial<Pick<EventConfigInput, "occasion" | "look">>;
+  Partial<Pick<EventConfigInput, "occasion" | "look" | "signDesign">>;
 
 /**
  * Occasion and look (D31), when the form carries them: the occasion chips (Create · Details and
  * the top of Look) and the look cards. "" for the look means "follow the occasion". The keys are
  * validated again, and the look gated by plan, in the DAL.
  */
-function parseOccasionAndLook(formData: FormData): { ok: true; input: Partial<Pick<EventConfigInput, "occasion" | "look">> } | { ok: false; error: string } {
-  const input: Partial<Pick<EventConfigInput, "occasion" | "look">> = {};
+function parseOccasionAndLook(formData: FormData): { ok: true; input: Partial<Pick<EventConfigInput, "occasion" | "look" | "signDesign">> } | { ok: false; error: string } {
+  const input: Partial<Pick<EventConfigInput, "occasion" | "look" | "signDesign">> = {};
   if (formData.has("occasion")) {
     const occasion = field(formData, "occasion") ?? DEFAULT_OCCASION;
     if (!isOccasionKey(occasion)) return { ok: false, error: "Choose one of the occasions." };
@@ -147,6 +150,12 @@ function parseOccasionAndLook(formData: FormData): { ok: true; input: Partial<Pi
     if (look !== null && !isLookId(look)) return { ok: false, error: "Choose one of the looks." };
     input.look = look;
   }
+  if (formData.has("signDesign")) {
+    // The Signage tab's design (D34); "" = the occasion's default. Gated by plan in the DAL.
+    const signDesign = field(formData, "signDesign");
+    if (signDesign !== null && !isSignDesignKey(signDesign)) return { ok: false, error: "Choose one of the sign designs." };
+    input.signDesign = signDesign;
+  }
   return { ok: true, input };
 }
 
@@ -155,7 +164,13 @@ async function lookSafe<T>(save: () => Promise<T>): Promise<{ ok: true; value: T
   try {
     return { ok: true, value: await save() };
   } catch (error) {
-    if (error instanceof LookNotOnPlanError || error instanceof InvalidLookError) return { ok: false, error: error.message };
+    if (
+      error instanceof LookNotOnPlanError ||
+      error instanceof InvalidLookError ||
+      error instanceof SignDesignNotOnPlanError ||
+      error instanceof InvalidSignDesignError
+    )
+      return { ok: false, error: error.message };
     throw error;
   }
 }
