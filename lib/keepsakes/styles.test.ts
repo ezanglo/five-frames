@@ -167,4 +167,14 @@ describe("Wedding collections (D34)", () => {
       expect(isStyleAllowed(id as KeepsakeStyleId, paid, "wedding"), id).toBe(false);
     }
   });
+
+  it("refuses the retired D33 Birthday and Corporate ids", () => {
+    const retired = {
+      birthday: ["birthday.instant", "birthday.banner", "birthday.sticker", "birthday.gifttag", "birthday.photostrip", "birthday.stickersheet", "birthday.balloons", "birthday.partyboard"],
+      corporate: ["corporate.badge", "corporate.press", "corporate.slide", "corporate.report", "corporate.teamwall", "corporate.deck", "corporate.agenda", "corporate.reportspread"],
+    } as const;
+    for (const [occasion, ids] of Object.entries(retired) as [keyof typeof retired, readonly string[]][]) {
+      for (const id of ids) expect(isStyleAllowed(id as KeepsakeStyleId, paid, occasion), id).toBe(false);
+    }
+  });
 });
