@@ -109,7 +109,8 @@ describe("catalog", () => {
 
   it("groups Wedding by collection and reads its sign design from the URL (D34)", () => {
     expect(occasionStyleGroups("wedding").map((g) => g.label)).toEqual([null, "Invitation suite", "Romantic botanical", "Wedding editorial"]);
-    expect(occasionStyleGroups("birthday")).toHaveLength(1);
+    expect(occasionStyleGroups("birthday").map((g) => g.label)).toEqual([null, "Pâtisserie", "Foil balloon party", "Milestone editorial"]);
+    expect(occasionStyleGroups("debut")).toHaveLength(1);
     const botanical = readDesignView({ occasion: "wedding", design: "botanical" });
     expect(botanical.signDesign).toBe("botanical");
     expect(viewHref(botanical, {}, "x")).toContain("design=botanical");
@@ -117,6 +118,7 @@ describe("catalog", () => {
     expect(viewHref(botanical, { occasion: "debut" }, "x")).not.toContain("design=");
     expect(readDesignView({ occasion: "wedding", design: "gothic" }).signDesign).toBeNull();
     expect(readDesignView({ occasion: "birthday", design: "botanical" }).signDesign).toBeNull();
+    expect(readDesignView({ occasion: "christmas", design: "parol" }).signDesign).toBe("parol");
   });
 
   it("uses sample assets that exist and match their stated size", async () => {
