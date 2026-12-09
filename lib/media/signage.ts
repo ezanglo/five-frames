@@ -275,7 +275,8 @@ function fieldMarkup(layout: SignageLayout, image: string | null): string {
 function shapedField(layout: SignageLayout, field: string, ornament: string): string[] {
   // Unshaped (Other): the original lines, including the original's empty field line on the QR card.
   if (!layout.shape) return [field, ...(ornament ? [ornament] : [])];
-  const markup = field + ornament;
+  const marks = layout.marks.filter((m) => m.on === "field").map((m) => m.svg).join("");
+  const markup = field + ornament + marks;
   if (!markup) return [];
   return [
     `<defs><clipPath id="ff-shape"><path d="${layout.shape.d}" clip-rule="evenodd"/></clipPath></defs>`,
@@ -318,6 +319,7 @@ function writeSvg(layout: SignageLayout, eventName: string, image: string | null
     rect({ x: 0, y: 0, width, height }, WHITE),
     ...shapedField(layout, fieldMarkup(layout, image), ornament),
     ...frameMarkup(layout),
+    ...layout.marks.filter((m) => m.on === "scan").map((m) => m.svg),
     `<g transform="translate(${n(lockup.x)} ${n(lockup.y)}) scale(${n(scale * 1e6) / 1e6})">${lockupMarkup(tone)}</g>`,
     ...layout.texts
       .filter((t) => t.role !== "previewLabel" && t.role !== "previewNote")

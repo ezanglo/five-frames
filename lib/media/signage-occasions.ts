@@ -1,5 +1,6 @@
 import type { OccasionKey } from "@/lib/looks/occasions";
 import type { Rect } from "./signage-layout";
+import type { SignMarkStyle } from "./signage-marks";
 
 /**
  * Each occasion's sign design (decision D33; design-direction.md → "Occasion keepsakes and
@@ -14,14 +15,25 @@ import type { Rect } from "./signage-layout";
  * both clear of the plate, the brackets and every text.
  */
 
-export type FieldShapeKind = "arch" | "ticket" | "pennant" | "scallop" | "slant" | "inset" | "perforated" | "deckle" | "bevel";
-export type QrFrameKind = "arch" | "ticket" | "bunting" | "scallop" | "slashes" | "rule" | "perforated" | "double" | "garland" | "corners";
+export type FieldShapeKind =
+  | "arch" | "ticket" | "pennant" | "scallop" | "slant" | "inset" | "perforated" | "deckle" | "bevel"
+  | "wave" | "notch" | "rounded" | "fold" | "stepped" | "punched" | "chart";
+export type QrFrameKind =
+  | "arch" | "ticket" | "bunting" | "scallop" | "slashes" | "rule" | "perforated" | "double" | "garland" | "corners"
+  | "pearls" | "lights" | "holly" | "dashes" | "deco" | "ticks" | "axis";
 
 export type OccasionSignDesign = {
   field: FieldShapeKind;
   /** Name, meta and lockup alignment inside the field. */
   align: "start" | "middle";
   qrFrame: QrFrameKind;
+  /**
+   * The design's own field colour (D34), in place of the look's night. Every one keeps white type
+   * and every accent's `onDark` hashtag at WCAG AA (`signage-occasions.test.ts`).
+   */
+  night?: string;
+  /** The design's drawn ornament (`signage-marks.ts`); it replaces the look's edge ornament. */
+  marks?: SignMarkStyle;
 };
 
 /**
@@ -29,7 +41,20 @@ export type OccasionSignDesign = {
  * check constraint lists the same keys). An occasion with more than one design offers the host a
  * choice; the first is its default, and a Free event is always served the default.
  */
-export const SIGN_DESIGN_KEYS = ["invitation", "botanical", "editorial"] as const;
+export const SIGN_DESIGN_KEYS = [
+  "invitation",
+  "botanical",
+  "editorial",
+  "patisserie",
+  "balloon",
+  "milestone",
+  "parol",
+  "evergreen",
+  "nochebuena",
+  "gala",
+  "conference",
+  "report",
+] as const;
 export type SignDesignKey = (typeof SIGN_DESIGN_KEYS)[number];
 
 export function isSignDesignKey(value: unknown): value is SignDesignKey {
@@ -40,9 +65,24 @@ export type SignDesignOption = { key: SignDesignKey; label: string; design: Occa
 
 export const OCCASION_SIGN_OPTIONS: Partial<Record<OccasionKey, readonly SignDesignOption[]>> = {
   wedding: [
-    { key: "invitation", label: "Invitation", design: { field: "deckle", align: "middle", qrFrame: "double" } },
-    { key: "botanical", label: "Botanical", design: { field: "arch", align: "middle", qrFrame: "garland" } },
-    { key: "editorial", label: "Editorial", design: { field: "bevel", align: "start", qrFrame: "corners" } },
+    { key: "invitation", label: "Invitation", design: { field: "deckle", align: "middle", qrFrame: "double", marks: "invitation" } },
+    { key: "botanical", label: "Botanical", design: { field: "arch", align: "middle", qrFrame: "garland", marks: "botanical" } },
+    { key: "editorial", label: "Editorial", design: { field: "bevel", align: "start", qrFrame: "corners", marks: "editorial" } },
+  ],
+  birthday: [
+    { key: "patisserie", label: "Pâtisserie", design: { field: "wave", align: "middle", qrFrame: "pearls", night: "#5E1730", marks: "patisserie" } },
+    { key: "balloon", label: "Balloon", design: { field: "pennant", align: "start", qrFrame: "bunting", night: "#16286B", marks: "balloon" } },
+    { key: "milestone", label: "Milestone", design: { field: "inset", align: "start", qrFrame: "rule", night: "#0E0D0C", marks: "milestone" } },
+  ],
+  christmas: [
+    { key: "parol", label: "Parol", design: { field: "notch", align: "middle", qrFrame: "lights", night: "#121C3A", marks: "parol" } },
+    { key: "evergreen", label: "Evergreen", design: { field: "rounded", align: "middle", qrFrame: "holly", night: "#173A2A", marks: "evergreen" } },
+    { key: "nochebuena", label: "Noche Buena", design: { field: "fold", align: "start", qrFrame: "dashes", night: "#4E1119", marks: "nochebuena" } },
+  ],
+  corporate: [
+    { key: "gala", label: "Gala", design: { field: "stepped", align: "middle", qrFrame: "deco", night: "#0D0D0F", marks: "gala" } },
+    { key: "conference", label: "Conference", design: { field: "punched", align: "start", qrFrame: "ticks", night: "#111111", marks: "conference" } },
+    { key: "report", label: "Annual report", design: { field: "chart", align: "start", qrFrame: "axis", night: "#10282B", marks: "report" } },
   ],
 };
 
@@ -67,11 +107,12 @@ export function resolveSignDesign(
 
 export const OCCASION_SIGN_DESIGNS: Partial<Record<OccasionKey, OccasionSignDesign>> = {
   wedding: OCCASION_SIGN_OPTIONS.wedding![0].design,
+  birthday: OCCASION_SIGN_OPTIONS.birthday![0].design,
+  christmas: OCCASION_SIGN_OPTIONS.christmas![0].design,
+  corporate: OCCASION_SIGN_OPTIONS.corporate![0].design,
   debut: { field: "ticket", align: "middle", qrFrame: "ticket" },
-  birthday: { field: "pennant", align: "start", qrFrame: "bunting" },
   christening: { field: "scallop", align: "middle", qrFrame: "scallop" },
   party: { field: "slant", align: "start", qrFrame: "slashes" },
-  corporate: { field: "inset", align: "start", qrFrame: "rule" },
   reunion: { field: "perforated", align: "start", qrFrame: "perforated" },
 };
 
@@ -134,6 +175,32 @@ function deckleDepth(field: Rect): number {
 function bevelCut(field: Rect): number {
   return Math.min(field.width, field.height) * 0.07;
 }
+
+/** The rounded field's corner radius. */
+function roundRadius(field: Rect): number {
+  return shapeDepth(field) * 2.5;
+}
+
+/** The fold's dog-ear: the two legs of the corner it turns down. */
+function foldCut(field: Rect): number {
+  return shapeDepth(field) * 3;
+}
+
+/** One step of the art-deco stepped corner. */
+function stepSize(field: Rect): number {
+  return shapeDepth(field) * 1.2;
+}
+
+/** The conference badge's lanyard slot, punched near the top's centre. */
+function punchSlot(field: Rect): Rect {
+  const d = shapeDepth(field);
+  const width = Math.min(field.width * 0.14, 90);
+  const height = Math.max(5, d * 0.7);
+  return { x: field.x + (field.width - width) / 2, y: field.y + d * 0.8, width, height };
+}
+
+/** The annual report's bar-chart edge: each bar's depth as a fraction of the shape depth. */
+const CHART_BARS = [0.55, 0.3, 0.8, 0.45, 1, 0.65, 0.35, 0.9, 0.5, 0.75];
 
 function perfRadius(field: Rect): number {
   return Math.max(5, shapeDepth(field) * 0.55);
@@ -241,6 +308,86 @@ export function fieldShape(kind: FieldShapeKind, field: Rect, edge: BoundaryEdge
         d: `M${f(x + c)} ${f(y)}H${f(x + w - c)}L${f(x + w)} ${f(y + c)}V${f(y + h - c)}L${f(x + w - c)} ${f(y + h)}H${f(x + c)}L${f(x)} ${f(y + h - c)}V${f(y + c)}Z`,
       };
     }
+    case "wave": {
+      // Piped icing: a smooth wave along the boundary edge, between `d` deep and the edge.
+      const length = edge === "bottom" ? w : h;
+      const n = Math.max(4, Math.round(length / (d * 3)));
+      const step = length / n;
+      let path: string;
+      if (edge === "bottom") {
+        path = `M${f(x)} ${f(y)}H${f(x + w)}V${f(y + h - d / 2)}`;
+        for (let i = n - 1; i >= 0; i--) path += `Q${f(x + i * step + step / 2)} ${f(y + h - d / 2 + (i % 2 ? -d : d))} ${f(x + i * step)} ${f(y + h - d / 2)}`;
+        path += "Z";
+      } else {
+        path = `M${f(x)} ${f(y)}H${f(x + w - d / 2)}`;
+        for (let i = 0; i < n; i++) path += `Q${f(x + w - d / 2 + (i % 2 ? -d : d))} ${f(y + i * step + step / 2)} ${f(x + w - d / 2)} ${f(y + (i + 1) * step)}`;
+        path += `H${f(x)}Z`;
+      }
+      return { kind, depth: d, d: path };
+    }
+    case "notch": {
+      // A banner's swallowtail: one V cut into the middle of the boundary edge.
+      if (edge === "bottom") {
+        const half = w * 0.12;
+        return { kind, depth: d, d: `M${f(x)} ${f(y)}H${f(x + w)}V${f(y + h)}H${f(x + w / 2 + half)}L${f(x + w / 2)} ${f(y + h - d)}L${f(x + w / 2 - half)} ${f(y + h)}H${f(x)}Z` };
+      }
+      const half = h * 0.12;
+      return { kind, depth: d, d: `M${f(x)} ${f(y)}H${f(x + w)}V${f(y + h / 2 - half)}L${f(x + w - d)} ${f(y + h / 2)}L${f(x + w)} ${f(y + h / 2 + half)}V${f(y + h)}H${f(x)}Z` };
+    }
+    case "rounded": {
+      const r = roundRadius(field);
+      return {
+        kind,
+        depth: r,
+        d: `M${f(x + r)} ${f(y)}H${f(x + w - r)}A${f(r)} ${f(r)} 0 0 1 ${f(x + w)} ${f(y + r)}V${f(y + h - r)}A${f(r)} ${f(r)} 0 0 1 ${f(x + w - r)} ${f(y + h)}H${f(x + r)}A${f(r)} ${f(r)} 0 0 1 ${f(x)} ${f(y + h - r)}V${f(y + r)}A${f(r)} ${f(r)} 0 0 1 ${f(x + r)} ${f(y)}Z`,
+      };
+    }
+    case "fold": {
+      // A folded napkin corner, turned down where the boundary edge meets the field's far side.
+      const c = foldCut(field);
+      return { kind, depth: c, d: `M${f(x)} ${f(y)}H${f(x + w)}V${f(y + h - c)}L${f(x + w - c)} ${f(y + h)}H${f(x)}Z` };
+    }
+    case "stepped": {
+      const k = stepSize(field);
+      return {
+        kind,
+        depth: 2 * k,
+        d:
+          `M${f(x + 2 * k)} ${f(y)}H${f(x + w - 2 * k)}V${f(y + k)}H${f(x + w - k)}V${f(y + 2 * k)}H${f(x + w)}` +
+          `V${f(y + h - 2 * k)}H${f(x + w - k)}V${f(y + h - k)}H${f(x + w - 2 * k)}V${f(y + h)}` +
+          `H${f(x + 2 * k)}V${f(y + h - k)}H${f(x + k)}V${f(y + h - 2 * k)}H${f(x)}` +
+          `V${f(y + 2 * k)}H${f(x + k)}V${f(y + k)}H${f(x + 2 * k)}Z`,
+      };
+    }
+    case "punched": {
+      const slot = punchSlot(field);
+      const sr = slot.height / 2;
+      return {
+        kind,
+        depth: slot.y + slot.height - y,
+        d:
+          `M${f(x)} ${f(y)}H${f(x + w)}V${f(y + h)}H${f(x)}Z` +
+          `M${f(slot.x + sr)} ${f(slot.y)}H${f(slot.x + slot.width - sr)}A${f(sr)} ${f(sr)} 0 0 1 ${f(slot.x + slot.width - sr)} ${f(slot.y + slot.height)}H${f(slot.x + sr)}A${f(sr)} ${f(sr)} 0 0 1 ${f(slot.x + sr)} ${f(slot.y)}Z`,
+      };
+    }
+    case "chart": {
+      // The boundary edge as a bar chart: bars of the fixed heights, `d` at the deepest.
+      const length = edge === "bottom" ? w : h;
+      const n = Math.max(6, Math.round(length / (d * 2.4)));
+      const step = length / n;
+      const depthAt = (i: number) => d * CHART_BARS[i % CHART_BARS.length];
+      let path: string;
+      if (edge === "bottom") {
+        path = `M${f(x)} ${f(y)}H${f(x + w)}`;
+        for (let i = n - 1; i >= 0; i--) path += `V${f(y + h - d + depthAt(i))}H${f(x + i * step)}`;
+        path += "Z";
+      } else {
+        path = `M${f(x)} ${f(y)}`;
+        for (let i = 0; i < n; i++) path += `H${f(x + w - d + depthAt(i))}V${f(y + (i + 1) * step)}`;
+        path += `H${f(x)}Z`;
+      }
+      return { kind, depth: d, d: path };
+    }
     case "perforated": {
       // A stamp: the rectangle, with round bites drawn out of every edge (evenodd holes).
       const r = perfRadius(field);
@@ -307,6 +454,45 @@ export function shapeContains(kind: FieldShapeKind, field: Rect, edge: BoundaryE
           return !(outX && outY) || Math.hypot(px - cx, py - cy) <= r + 1e-6;
         }),
       );
+    }
+    case "wave":
+    case "notch":
+    case "chart":
+      return edge === "bottom" ? inRect(x, y, w, h - d) : inRect(x, y, w - d, h);
+    case "rounded": {
+      if (!inRect(x, y, w, h)) return false;
+      const r = roundRadius(field);
+      const centres: [number, number][] = [[x + r, y + r], [x + w - r, y + r], [x + r, y + h - r], [x + w - r, y + h - r]];
+      return cornerPoints.every(([px, py]) =>
+        centres.every(([cx, cy]) => {
+          const outX = cx < x + w / 2 ? px < cx : px > cx;
+          const outY = cy < y + h / 2 ? py < cy : py > cy;
+          return !(outX && outY) || Math.hypot(px - cx, py - cy) <= r + 1e-6;
+        }),
+      );
+    }
+    case "fold": {
+      if (!inRect(x, y, w, h)) return false;
+      const c = foldCut(field);
+      return cornerPoints.every(([px, py]) => px - (x + w - c) + (py - (y + h - c)) <= c + 1e-6);
+    }
+    case "stepped": {
+      if (!inRect(x, y, w, h)) return false;
+      const k = stepSize(field);
+      // The removed stairs at each corner, as two rectangles attached to it.
+      const cut: Rect[] = [
+        { x, y, width: k, height: 2 * k }, { x: x + k, y, width: k, height: k },
+        { x: x + w - k, y, width: k, height: 2 * k }, { x: x + w - 2 * k, y, width: k, height: k },
+        { x, y: y + h - 2 * k, width: k, height: 2 * k }, { x: x + k, y: y + h - k, width: k, height: k },
+        { x: x + w - k, y: y + h - 2 * k, width: k, height: 2 * k }, { x: x + w - 2 * k, y: y + h - k, width: k, height: k },
+      ];
+      const overlaps = (a: Rect, b: Rect) => a.x < b.x + b.width - 1e-6 && b.x < a.x + a.width - 1e-6 && a.y < b.y + b.height - 1e-6 && b.y < a.y + a.height - 1e-6;
+      return cut.every((c) => !overlaps(c, rect));
+    }
+    case "punched": {
+      if (!inRect(x, y, w, h)) return false;
+      const s = punchSlot(field);
+      return !(rect.x < s.x + s.width && s.x < rect.x + rect.width && rect.y < s.y + s.height && s.y < rect.y + rect.height);
     }
     case "perforated": {
       const r = perfRadius(field);
@@ -501,6 +687,147 @@ export function qrFrame(kind: QrFrameKind, width: number, bottom: number): QrFra
           r(width - c - len - p, bottom - c - p, width - c + p, bottom - c + p), r(width - c - p, bottom - c - len - p, width - c + p, bottom - c + p),
         ],
       };
+    }
+    case "pearls": {
+      // A string of pearls on a fine inner rule.
+      const inset = 16;
+      const pr = 3.2;
+      const step = 11;
+      const dots: string[] = [];
+      const circle = (cx: number, cy: number) => `M${f(cx - pr)} ${f(cy)}a${pr} ${pr} 0 1 0 ${2 * pr} 0a${pr} ${pr} 0 1 0 ${-2 * pr} 0Z`;
+      const nx = Math.round((width - 2 * inset) / step);
+      const ny = Math.round((bottom - 2 * inset) / step);
+      for (let i = 0; i <= nx; i++) {
+        const cx = inset + (i * (width - 2 * inset)) / nx;
+        dots.push(circle(cx, inset), circle(cx, bottom - inset));
+      }
+      for (let i = 1; i < ny; i++) {
+        const cy = inset + (i * (bottom - 2 * inset)) / ny;
+        dots.push(circle(inset, cy), circle(width - inset, cy));
+      }
+      return { kind, stroke: 1, strokeD: box(27), fillD: dots.join(""), bounds: [...sides(inset, pr + 1), ...sides(27, 1)] };
+    }
+    case "lights": {
+      // String lights sagging along the top; a plain rule down the sides and across the foot.
+      const top = 13;
+      const sag = 11;
+      const count = 6;
+      const step = (width - 2 * e) / count;
+      let wire = `M${e} ${top}`;
+      const bulbs: string[] = [];
+      for (let i = 0; i < count; i++) {
+        const a = e + i * step;
+        wire += `Q${f(a + step / 2)} ${top + 2 * sag} ${f(a + step)} ${top}`;
+        for (const t of [0.25, 0.5, 0.75]) {
+          const bx = a + step * t;
+          const by = top + 2 * sag * 2 * t * (1 - t) + 5;
+          bulbs.push(`M${f(bx)} ${f(by - 5)}C${f(bx + 4)} ${f(by - 5)} ${f(bx + 4)} ${f(by + 4)} ${f(bx)} ${f(by + 5)}C${f(bx - 4)} ${f(by + 4)} ${f(bx - 4)} ${f(by - 5)} ${f(bx)} ${f(by - 5)}Z`);
+        }
+      }
+      return {
+        kind,
+        stroke: 1.75,
+        strokeD: `${wire}M${e} ${top}V${bottom - e}H${width - e}V${top}`,
+        fillD: bulbs.join(""),
+        bounds: [r(e - 2, top - 2, width - e + 2, top + sag + 12), ...sides(e, 2).slice(1)],
+      };
+    }
+    case "holly": {
+      // Holly at each corner, on a fine rule.
+      const g = 16;
+      const parts: string[] = [];
+      const hollyLeaf = (cx: number, cy: number, angle: number) => {
+        const len = 22;
+        const ca = Math.cos(angle);
+        const sa = Math.sin(angle);
+        const pts: [number, number][] = [];
+        for (let i = 0; i <= 4; i++) pts.push([(i / 4) * len, -(Math.sin((Math.PI * i) / 4) * 6 + (i % 2 ? 2 : 0))]);
+        for (let i = 4; i >= 0; i--) pts.push([(i / 4) * len, Math.sin((Math.PI * i) / 4) * 6 + (i % 2 ? 2 : 0)]);
+        return `M${pts.map(([u, v]) => `${f(cx + u * ca - v * sa)} ${f(cy + u * sa + v * ca)}`).join("L")}Z`;
+      };
+      const berry = (cx: number, cy: number) => `M${f(cx - 3.5)} ${f(cy)}a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0Z`;
+      const corner = (cx: number, cy: number, dx: number, dy: number) => {
+        parts.push(hollyLeaf(cx, cy, Math.atan2(0, dx)), hollyLeaf(cx, cy, Math.atan2(dy, 0)));
+        parts.push(berry(cx + dx * 2, cy + dy * 2), berry(cx + dx * 8, cy + dy * 3), berry(cx + dx * 3, cy + dy * 8));
+      };
+      corner(g, g, 1, 1);
+      corner(width - g, g, -1, 1);
+      corner(g, bottom - g, 1, -1);
+      corner(width - g, bottom - g, -1, -1);
+      const reach = 24;
+      const k = 9;
+      return {
+        kind,
+        stroke: 1.25,
+        strokeD: box(g),
+        fillD: parts.join(""),
+        bounds: [
+          ...sides(g, 1),
+          r(g - k, g - k, g + reach, g + reach), r(width - g - reach, g - k, width - g + k, g + reach),
+          r(g - k, bottom - g - reach, g + reach, bottom - g + k), r(width - g - reach, bottom - g - reach, width - g + k, bottom - g + k),
+        ],
+      };
+    }
+    case "dashes": {
+      // A menu card's dashed border inside a fine rule.
+      const inset = 16;
+      const t = 2.5;
+      const dash = 10;
+      const gap = 6;
+      const parts: string[] = [];
+      for (let px = inset; px + dash <= width - inset; px += dash + gap) {
+        parts.push(`M${f(px)} ${f(inset - t / 2)}h${dash}v${t}h${-dash}Z`, `M${f(px)} ${f(bottom - inset - t / 2)}h${dash}v${t}h${-dash}Z`);
+      }
+      for (let py = inset + dash + gap; py + dash <= bottom - inset - gap; py += dash + gap) {
+        parts.push(`M${f(inset - t / 2)} ${f(py)}h${t}v${dash}h${-t}Z`, `M${f(width - inset - t / 2)} ${f(py)}h${t}v${dash}h${-t}Z`);
+      }
+      return { kind, stroke: 1, strokeD: box(25), fillD: parts.join(""), bounds: [...sides(inset, t), ...sides(25, 1)] };
+    }
+    case "deco": {
+      // Art-deco double rule with stepped squares in each corner.
+      const s = 5;
+      const sq = (x0: number, y0: number) => `M${f(x0)} ${f(y0)}h${s}v${s}h${-s}Z`;
+      const parts: string[] = [];
+      const corner = (cx: number, cy: number, dx: number, dy: number) => {
+        const at = (ox: number, oy: number) => sq(dx > 0 ? cx + ox : cx - ox - s, dy > 0 ? cy + oy : cy - oy - s);
+        parts.push(at(3, 3), at(3 + s + 2, 3), at(3, 3 + s + 2));
+      };
+      corner(22, 22, 1, 1);
+      corner(width - 22, 22, -1, 1);
+      corner(22, bottom - 22, 1, -1);
+      corner(width - 22, bottom - 22, -1, -1);
+      const k = 3 + 2 * s + 2 + 1;
+      return {
+        kind,
+        stroke: 1.5,
+        strokeD: box(14) + box(22),
+        fillD: parts.join(""),
+        bounds: [
+          ...sides(14, 1), ...sides(22, 1),
+          r(22, 22, 22 + k, 22 + k), r(width - 22 - k, 22, width - 22, 22 + k),
+          r(22, bottom - 22 - k, 22 + k, bottom - 22), r(width - 22 - k, bottom - 22 - k, width - 22, bottom - 22),
+        ],
+      };
+    }
+    case "ticks": {
+      // A ruler's ticks along the top and the foot, hanging from a rule.
+      const y0 = 14;
+      const y1 = bottom - 14;
+      let d = `M${e} ${y0}H${width - e}M${e} ${y1}H${width - e}`;
+      let k = 0;
+      for (let px = e; px <= width - e + 1e-6; px += 12, k++) {
+        const len = k % 5 === 0 ? 12 : 6;
+        d += `M${f(px)} ${y0}v${len}M${f(px)} ${y1}v${-len}`;
+      }
+      return { kind, stroke: 1.5, strokeD: d, fillD: "", bounds: [r(e - 1, y0 - 1, width - e + 1, y0 + 13), r(e - 1, y1 - 13, width - e + 1, y1 + 1)] };
+    }
+    case "axis": {
+      // A chart's axes: up the left side and along the foot, ticked outward.
+      const a = 18;
+      let d = `M${a} ${e}V${bottom - a}H${width - e}`;
+      for (let py = bottom - a; py >= e; py -= 48) d += `M${a} ${f(py)}h-8`;
+      for (let px = a; px <= width - e; px += 48) d += `M${f(px)} ${bottom - a}v8`;
+      return { kind, stroke: 1.5, strokeD: d, fillD: "", bounds: [r(a - 9, e - 1, a + 1, bottom - a + 1), r(a - 1, bottom - a - 1, width - e + 1, bottom - a + 9)] };
     }
     case "perforated": {
       const dots: string[] = [];

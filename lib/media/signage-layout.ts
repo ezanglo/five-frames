@@ -6,6 +6,7 @@ import type { SignageFormat } from "./signage-formats";
 import type { TextMeasurer, TextStyle } from "./signage-fonts";
 import type { OccasionKey } from "@/lib/looks/occasions";
 import { fieldShape, qrFrame, signDesignFor, type BoundaryEdge, type SignDesignKey, type FieldShape, type QrFrame } from "./signage-occasions";
+import { signMarks, type SignMark } from "./signage-marks";
 
 /**
  * Signage geometry (docs/design-direction.md → "Signage"; board section 09). Pure: it turns the
@@ -146,6 +147,12 @@ export type SignageLayout = {
   shape: (FieldShape & { edge: BoundaryEdge }) | null;
   /** The occasion's QR-card border (D33), only in the card's outer margin. */
   frame: (QrFrame & { color: string }) | null;
+  /**
+   * The sign design's drawn ornament (D34, `signage-marks.ts`): `field` marks in the field's band
+   * and a free top corner (clipped by its outline), `scan` marks beside the poster's plate. Each
+   * carries the rectangles its ink covers, held clear of the plate, brackets, lockup and texts.
+   */
+  marks: SignMark[];
 };
 
 export type LayoutTools = { measure: TextMeasurer };
@@ -523,15 +530,22 @@ function washed(scrim: readonly [number, number, number], content: SignageConten
 }
 
 function fieldOrnament(content: SignageContent, box: Rect, band: number): SignageLayout["ornament"] {
+  // A design with its own ornament replaces the look's (D34).
+  if (signDesignFor(content.occasion, content.signDesign)?.marks) return null;
   const id = content.look?.ornaments.signage ?? "none";
   return id === "none" ? null : { id, box, band };
+}
+
+/** The field's colour: the sign design's own night (D34), else the look's, else the original. */
+function fieldNight(content: SignageContent): string {
+  return signDesignFor(content.occasion, content.signDesign)?.night ?? content.look?.palette.night ?? NIGHT;
 }
 
 function field(width: number, height: number, content: SignageContent, scrim: readonly [number, number, number], band: number, edge: BoundaryEdge) {
   const rect = { x: 0, y: 0, width, height };
   return {
     shape: occasionShape(content, rect, edge),
-    field: { ...rect, scrim: washed(scrim, content), night: content.look?.palette.night ?? NIGHT },
+    field: { ...rect, scrim: washed(scrim, content), night: fieldNight(content) },
     image: content.hasImage ? rect : null,
     glow: content.hasImage ? null : { color: content.accent.base },
     ornament: fieldOrnament(content, rect, band),
@@ -631,6 +645,7 @@ function qrFormat(content: SignageContent, tools: LayoutTools): SignageLayout {
       const design = signDesignFor(content.occasion, content.signDesign);
       return design ? { ...qrFrame(design.qrFrame, width, 704), color: content.accent.base } : null;
     })(),
+    marks: [],
   };
 }
 
@@ -681,6 +696,7 @@ function tableCard(content: SignageContent, tools: LayoutTools): SignageLayout {
     height,
     ...field(fieldWidth, height, content, [0.15, 0.45, 0.9], 16, "right"),
     frame: null,
+    marks: [],
     lockup,
     plate,
     code,
@@ -741,6 +757,7 @@ function poster(content: SignageContent, tools: LayoutTools): SignageLayout {
     height,
     ...field(width, fieldHeight, content, [0.25, 0.4, 0.92], 40, "bottom"),
     frame: null,
+    marks: [],
     lockup,
     plate,
     code,
@@ -805,6 +822,7 @@ function digital(content: SignageContent, tools: LayoutTools): SignageLayout {
     height,
     ...field(fieldWidth, height, content, [0.2, 0.4, 0.9], 48, "right"),
     frame: null,
+    marks: [],
     lockup,
     plate,
     code,
@@ -878,12 +896,13 @@ function tableNumberCard(content: SignageContent, tools: LayoutTools): SignageLa
     format: "table-number",
     width,
     height,
-    field: { x: 0, y: 0, width, height: fieldHeight, scrim: [0, 0, 0], night: content.look?.palette.night ?? NIGHT },
+    field: { x: 0, y: 0, width, height: fieldHeight, scrim: [0, 0, 0], night: fieldNight(content) },
     image: null,
     glow: { color: content.accent.base },
     ornament: fieldOrnament(content, { x: 0, y: 0, width, height: fieldHeight }, 18),
     shape: occasionShape(content, { x: 0, y: 0, width, height: fieldHeight }, "bottom"),
     frame: null,
+    marks: [],
     lockup,
     plate,
     code,
@@ -895,6 +914,32 @@ function tableNumberCard(content: SignageContent, tools: LayoutTools): SignageLa
   };
 }
 
+/** The look ornament band per field format; a design's marks keep to the same band. */
+const FIELD_BAND: Record<Exclude<SignageFormat, "qr">, number> = { "table-card": 16, poster: 40, digital: 48, "table-number": 18 };
+
+/** Places the sign design's marks (D34) once everything else on the sign is placed. */
+function withMarks(layout: SignageLayout, content: SignageContent): SignageLayout {
+  const design = signDesignFor(content.occasion, content.signDesign);
+  if (!design?.marks || !layout.field || !layout.shape || layout.format === "qr") return layout;
+  const marks = signMarks(
+    design.marks,
+    {
+      format: layout.format,
+      field: layout.field,
+      edge: layout.shape.edge,
+      band: FIELD_BAND[layout.format],
+      depth: layout.shape.depth,
+      safe: layout.safe,
+      centred: design.align === "middle",
+      obstacles: [layout.lockup, ...layout.texts.map((t) => t.box)],
+      plate: layout.plate,
+      brackets: layout.brackets.segments,
+    },
+    layout.lockup,
+  );
+  return { ...layout, marks };
+}
+
 export function layoutSignage(format: SignageFormat, content: SignageContent, tools: LayoutTools): SignageLayout {
   const name = words(content.name).join(" ") || "Your event";
   const upper = content.look?.typography.case === "upper";
@@ -903,12 +948,12 @@ export function layoutSignage(format: SignageFormat, content: SignageContent, to
     case "qr":
       return qrFormat(clean, tools);
     case "table-card":
-      return tableCard(clean, tools);
+      return withMarks(tableCard(clean, tools), clean);
     case "poster":
-      return poster(clean, tools);
+      return withMarks(poster(clean, tools), clean);
     case "digital":
-      return digital(clean, tools);
+      return withMarks(digital(clean, tools), clean);
     case "table-number":
-      return tableNumberCard(clean, tools);
+      return withMarks(tableNumberCard(clean, tools), clean);
   }
 }

@@ -18,7 +18,8 @@ import {
   signDesignOptions,
   type SignDesignKey,
 } from "@/lib/media/signage-occasions";
-import { deriveAccentRoles } from "@/lib/theme/accents";
+import { ACCENTS, deriveAccentRoles } from "@/lib/theme/accents";
+import { contrastRatio, WCAG_AA_TEXT } from "@/lib/theme/contrast";
 import { decodedDestination, decodeSvgQr } from "@/test/qr-decode";
 
 /**
@@ -37,14 +38,32 @@ const IMAGE = readFileSync(path.resolve(import.meta.dirname, "../../test/fixture
 const NAMES = ["Ana & Marco", "The Reyes–Villanueva Family Homecoming Weekend and Grand Reunion"];
 const SHEET_DIR = process.env.SIGN_SHEET_DIR;
 
-// Christmas has no design of its own yet (D34): its signs are the original ones, like Other's.
-const OCCASIONS = OCCASION_KEYS.filter((o) => o !== "other" && o !== "christmas");
+const OCCASIONS = OCCASION_KEYS.filter((o) => o !== "other");
 
 describe("occasion sign designs", () => {
-  it("every occasion but Other and Christmas has one; they keep the original signs", () => {
+  it("every occasion but Other has one; Other keeps the original signs", () => {
     expect(Object.keys(OCCASION_SIGN_DESIGNS).sort()).toEqual([...OCCASIONS].sort());
     expect(OCCASION_SIGN_DESIGNS.other).toBeUndefined();
-    expect(OCCASION_SIGN_DESIGNS.christmas).toBeUndefined();
+  });
+
+  it("Birthday, Christmas and Corporate offer three designs each, the first their default (D34)", () => {
+    expect(signDesignOptions("birthday").map((o) => o.key)).toEqual(["patisserie", "balloon", "milestone"]);
+    expect(signDesignOptions("christmas").map((o) => o.key)).toEqual(["parol", "evergreen", "nochebuena"]);
+    expect(signDesignOptions("corporate").map((o) => o.key)).toEqual(["gala", "conference", "report"]);
+    for (const occasion of ["birthday", "christmas", "corporate"] as const) {
+      expect(OCCASION_SIGN_DESIGNS[occasion]).toBe(OCCASION_SIGN_OPTIONS[occasion]![0].design);
+    }
+    expect(new Set(SIGN_DESIGN_KEYS).size).toBe(SIGN_DESIGN_KEYS.length);
+  });
+
+  it("a design's own night keeps white type and every accent's hashtag at AA", () => {
+    for (const { design, pick } of allSignDesigns()) {
+      if (!design.night) continue;
+      expect(contrastRatio("#FFFFFF", design.night), `${pick} white`).toBeGreaterThanOrEqual(WCAG_AA_TEXT);
+      for (const a of ACCENTS) {
+        expect(contrastRatio(deriveAccentRoles(a.key).onDark, design.night), `${pick} ${a.key}`).toBeGreaterThanOrEqual(WCAG_AA_TEXT);
+      }
+    }
   });
 
   it("every design's field outline and QR border differ from every other design's", () => {
@@ -60,7 +79,7 @@ describe("occasion sign designs", () => {
       ["editorial", "Editorial"],
     ]);
     expect(OCCASION_SIGN_DESIGNS.wedding).toBe(OCCASION_SIGN_OPTIONS.wedding![0].design);
-    expect(signDesignOptions("birthday")).toEqual([]);
+    expect(signDesignOptions("debut")).toEqual([]);
     expect(signDesignOptions("other")).toEqual([]);
     // Every offered key is one the column accepts.
     for (const o of Object.values(OCCASION_SIGN_OPTIONS).flat()) expect(SIGN_DESIGN_KEYS).toContain(o.key);
@@ -124,6 +143,22 @@ describe("every occasion × look × signage format", () => {
         }
         expect(intersects(layout.field, layout.plate)).toBe(false);
         expect(layout.frame).toBeNull();
+
+        // The design's ornament (D34): field marks inside the field, scan marks in the safe area,
+        // and none of them ever meets the plate, a bracket, the lockup or a text.
+        const design = signDesignFor(occasion, pick);
+        if (design?.marks && i === 0) expect(layout.marks.length, `${what} draws no ornament`).toBeGreaterThan(0);
+        if (design?.marks) expect(layout.ornament, `${what} keeps the look ornament`).toBeNull();
+        for (const mark of layout.marks) {
+          expect(mark.svg).not.toContain("<text");
+          for (const b of mark.bounds) {
+            if (mark.on === "field") expect(contains(layout.field, b), `${what} field mark leaves the field`).toBe(true);
+            else expect(contains(layout.safe, b), `${what} scan mark leaves the safe area`).toBe(true);
+            expect(intersects(b, layout.plate), `${what} mark touches the plate`).toBe(false);
+            for (const s of layout.brackets.segments) expect(intersects(b, s), `${what} mark touches a bracket`).toBe(false);
+            for (const m of marks) expect(intersects(b, m.rect), `${what} mark touches ${m.what}`).toBe(false);
+          }
+        }
       } else {
         // The QR card: its border runs in the outer margin, clear of every mark and the plate.
         expect(layout.frame, what).not.toBeNull();

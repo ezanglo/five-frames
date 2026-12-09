@@ -12,6 +12,7 @@ import { getSignageDownload, getSignagePreview } from "@/lib/dal/signage";
 import { grantOperator } from "@/lib/dal/operators";
 import { generateLinkToken } from "@/lib/auth/link-tokens";
 import type { EventRow } from "@/lib/db/types";
+import { SIGN_DESIGN_KEYS } from "@/lib/media/signage-occasions";
 
 /**
  * The host-picked sign design (D34) against the local Postgres (architecture §11): the column and
@@ -72,6 +73,14 @@ describe("sign_design column", () => {
     expect(event.sign_design).toBeNull();
     const bad = await supabase.from("events").update({ sign_design: "gothic" }).eq("id", event.id);
     expect(bad.error?.code).toBe("23514");
+  });
+
+  it("accepts every key the app offers (the constraint and SIGN_DESIGN_KEYS agree)", async () => {
+    const event = await createDraftEvent(hostId, "Every key");
+    for (const key of SIGN_DESIGN_KEYS) {
+      const { error } = await supabase.from("events").update({ sign_design: key }).eq("id", event.id);
+      expect(error, key).toBeNull();
+    }
   });
 });
 
