@@ -118,24 +118,27 @@ describe("saving occasion and look", () => {
   });
 });
 
+// Christening: its sign design has no drawn ornament of its own, so the look's edge ornament is
+// the visible marker of the look. (Wedding's, Birthday's, Christmas's and Corporate's designs
+// replace the look's ornament with their own, D34.)
 describe("signage is drawn in the event's look, gated where it is made", () => {
   it("a paid event's signage uses its look; a look-less event draws no ornament", async () => {
-    const paid = await activated({ plan: "intimate", occasion: "wedding", look: null });
-    const classic = await getSignageDownload(hostId, paid.id, "poster", ORIGIN);
-    expect(classic!.svg).toContain("ff-orn-double-rule");
+    const paid = await activated({ plan: "intimate", occasion: "christening", look: null });
+    const soft = await getSignageDownload(hostId, paid.id, "poster", ORIGIN);
+    expect(soft!.svg).toContain("ff-orn-scallop-border");
     const plain = await activated({ plan: "intimate" });
     expect((await getSignageDownload(hostId, plain.id, "poster", ORIGIN))!.svg).not.toContain("ff-orn-");
   });
 
   it("a Free event never gets bytes in a non-default look, stored or previewed (criterion 104)", async () => {
     // A look stored before Free was chosen (or written around the DAL).
-    const free = await activated({ plan: "free", occasion: "wedding", look: "romance" });
+    const free = await activated({ plan: "free", occasion: "christening", look: "romance" });
     const download = await getSignageDownload(hostId, free.id, "digital", ORIGIN);
-    expect(download!.svg).toContain("ff-orn-double-rule"); // Wedding's default, Classic
+    expect(download!.svg).toContain("ff-orn-scallop-border"); // Christening's default, Soft
     expect(download!.svg).not.toContain("ff-orn-keyline"); // never Romance
-    const draft = await patch((await createDraftEvent(hostId, "Free preview")).id, { plan: "free", occasion: "wedding" });
+    const draft = await patch((await createDraftEvent(hostId, "Free preview")).id, { plan: "free", occasion: "christening" });
     const preview = await getSignagePreview(hostId, draft.id, "digital", ORIGIN, { look: "romance" });
-    expect(preview).toContain("ff-orn-double-rule");
+    expect(preview).toContain("ff-orn-scallop-border");
     expect(preview).not.toContain("ff-orn-keyline");
   });
 });
