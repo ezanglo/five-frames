@@ -376,6 +376,12 @@ approval** (design-direction.md → "Launch looks: design pass"). Existing event
 before (golden-hash test), so pilot events need no recheck. Keepsake (GAL-*) and signage (HOST-12)
 cases rerun once in one non-Original look.
 
+### Branded auth emails (D36, 2026-12-10) — HOST-01, HOST-02 amended; VIS-06 new
+
+Emails now go through Resend SMTP with FiveFrames templates, and their links verify a token hash
+at `/auth/confirm`. Verified locally (progress.md). HOST-01 and HOST-02 check the new sender,
+subject and link; VIS-06 is the real-inbox look.
+
 ### Local e2e on `feat/pilot-feedback` (2026-12-09) — application-level only
 
 `/e2e-validate` ran against a local dev server on local Supabase (Chromium; WebKit for `/join`
@@ -639,7 +645,11 @@ Run on a desktop browser unless stated. Host A, event E1.
   - after sign-up the app says to confirm your email, and does not drop you into a dashboard
     without a session;
   - the link lands on the validation origin (via `/auth/confirm`) signed in;
-  - sign-in works afterwards.
+  - sign-in works afterwards;
+  - (D36) the email is from FiveFrames at `fiveframes.app` with the subject "Confirm your
+    FiveFrames account", and the link shows `fiveframes.app`. Opened on a phone (a different
+    browser from the sign-up), the link signs the phone in. Links always use the production
+    Site URL, so on a preview deployment they land on production, not the validation origin.
 - **Result:** NOT RUN
 - **Evidence / notes:** Needs a controlled inbox. Not submitted from automation (would send a real confirmation email).
 
@@ -650,8 +660,9 @@ Run on a desktop browser unless stated. Host A, event E1.
   1. Sign out, then use "Forgot password".
   2. Open the reset email and set a new password.
   3. Sign in with it.
-- **PASS when:** the email arrives; its link opens the reset page on the validation origin; the
-  new password works and the old one doesn't.
+- **PASS when:** the email arrives from FiveFrames with the subject "Reset your FiveFrames
+  password"; its link opens the reset page (on the Site URL, D36); the new password works and the
+  old one doesn't. If the Password changed notification is on, that email arrives too.
 - **Result:** NOT RUN
 - **Evidence / notes:** Needs a controlled inbox.
 
@@ -1842,6 +1853,19 @@ the pass and record them here. A taste rejection is a FAIL with notes, handled a
 ### K. Final smoke pass
 
 Not a second matrix. It only proves the final environment still joins up after everything above.
+
+#### VIS-06 · Auth emails in real inboxes (D36)
+- **Where:** Gmail (web and phone app), Apple Mail on iPhone, and Outlook if available
+- **Needs:** D36 templates pasted into production (runbooks/auth-emails.md)
+- **Steps:**
+  1. Trigger the sign-up confirmation and a password reset (and the password-changed email, if
+     turned on) to an inbox in each app.
+  2. Check each with images on and off, and in the phone's dark mode.
+- **PASS when:** the user approves how they look: logo, heading, button and text are readable
+  and on-brand, the alt text "FiveFrames" shows when images are off, and nothing is clipped or
+  lands in spam.
+- **Result:** NOT RUN
+- **Evidence / notes:** Human-only: email clients render differently from any preview.
 
 #### SMOKE-01 · Host → Guest → Gallery → Operator
 - **Where:** desktop (host A, operator O) + a phone in a fresh private tab

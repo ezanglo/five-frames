@@ -17,6 +17,12 @@ function isValidNext(next: FormDataEntryValue | null): next is string {
 
 const MIN_PASSWORD_LENGTH = 8;
 
+/**
+ * Supabase's email limit is per hour for the whole project (and per address for repeats), so
+ * "wait a minute" can be untrue. Shown for a 429 from any call that sends an auth email.
+ */
+const EMAIL_RATE_LIMITED = "We can’t send another email right now. Try again in a little while.";
+
 export async function signUp(
   _prevState: AuthActionState,
   formData: FormData,
@@ -45,6 +51,9 @@ export async function signUp(
   });
 
   if (error) {
+    // Sign-up has a per-IP attempt limit too; only the email limit gets the email wording.
+    if (error.code === "over_email_send_rate_limit") return { error: EMAIL_RATE_LIMITED };
+    if (error.status === 429) return { error: "Too many attempts. Try again in a little while." };
     return { error: error.message };
   }
 
@@ -72,7 +81,7 @@ export async function resendSignupConfirmation(
     options: { emailRedirectTo: `${baseUrl}/auth/confirm?next=/dashboard&flow=signup` },
   });
   if (error && error.status === 429) {
-    return { error: "Too many requests — wait a minute, then try again.", sentTo: email };
+    return { error: EMAIL_RATE_LIMITED, sentTo: email };
   }
   return { error: null, sentTo: email, message: "Sent again." };
 }
@@ -118,7 +127,7 @@ export async function requestPasswordReset(
   });
 
   if (error && error.status === 429) {
-    return { error: "Too many requests — wait a minute, then try again.", sentTo: email };
+    return { error: EMAIL_RATE_LIMITED, sentTo: email };
   }
 
   return { error: null, sentTo: email };

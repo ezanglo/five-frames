@@ -80,6 +80,7 @@ solving any requirement in the spec.
 | Hosting | Vercel | Spec preference; Cron and webhook endpoints included |
 | Database | Supabase Postgres, region `ap-southeast-1` | Provisioned (Slice 1): `five-frames-dev` |
 | Host auth | Supabase Auth (email + password, magic link) | Email + password live (Slice 1); magic link not yet wired up |
+| Auth emails | Supabase Auth through Resend SMTP; React Email templates in `emails/` (D36) | Confirmation, reset and password-changed templates in the repo, pasted into the dashboard ([runbook](runbooks/auth-emails.md)) |
 | Guest identity | Own signed httpOnly cookie + `guest_sessions` row | Built — Slice 2 |
 | Photo storage | Cloudflare R2, one private bucket per environment (`captures/`, `theme/` prefixes) | Built — Slice 25 (D26, §7h). Replaced Supabase Storage (Slice 2) |
 | Payment | PayMongo Checkout Sessions + signed webhooks | Built — Slice 8 (provider path only; manual is Slice 9) |

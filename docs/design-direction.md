@@ -1244,8 +1244,11 @@ one:
   Keepsakes"), and Print takes its role as the calm default.
 - The landing page (`app/page.tsx`) uses the tokens and fonts. (Signage now follows the themed
   signage design above.)
-- **Not in the repo:** Supabase Auth email templates (confirmation, password reset) are set in the
-  Supabase dashboard and still use Supabase's defaults.
+- **Auth emails** (`emails/`, D36): React Email on a light grey page with a white card: the
+  lockup (a 2× PNG, `public/email/`), a Georgia heading (email-safe stand-in for Fraunces), the
+  system sans for body text, one violet pill button, the link as text, a quiet note and footer.
+  Palette values are written out because email clients ignore CSS variables. Calm and factual,
+  like the auth screens. Exported HTML is pasted into Supabase (runbooks/auth-emails.md).
 
 ## Avoid
 

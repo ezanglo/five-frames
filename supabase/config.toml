@@ -249,16 +249,23 @@ otp_expiry = 3600
 # admin_email = "admin@email.com"
 # sender_name = "Admin"
 
-# Uncomment to customize email template
-# [auth.email.template.invite]
-# subject = "You have been invited"
-# content_path = "./supabase/templates/invite.html"
+# FiveFrames auth emails. The HTML is generated from the React Email templates in emails/ by
+# `pnpm email:export`; never edit it by hand. Subjects must match the templates' `subject`
+# exports (emails/_shared/emails.test.tsx checks both). Production uses the same files, pasted into the
+# dashboard (docs/runbooks/auth-emails.md).
+[auth.email.template.confirmation]
+subject = "Confirm your FiveFrames account"
+content_path = "./supabase/templates/confirmation.html"
 
-# Uncomment to customize notification email template
-# [auth.email.notification.password_changed]
-# enabled = true
-# subject = "Your password has been changed"
-# content_path = "./templates/password_changed_notification.html"
+[auth.email.template.recovery]
+subject = "Reset your FiveFrames password"
+content_path = "./supabase/templates/recovery.html"
+
+# The CLI resolves a notification's content_path from supabase/, unlike a template's.
+[auth.email.notification.password_changed]
+enabled = true
+subject = "Your FiveFrames password was changed"
+content_path = "./templates/password-changed.html"
 
 [auth.sms]
 # Allow/disallow new user signups via SMS to your project.

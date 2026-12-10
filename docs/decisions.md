@@ -1694,3 +1694,47 @@ they feel"), asked for the same treatment for the other occasions, and agreed th
   so they don't make distinct keepsakes.
 - **Drop the `events.look` column now:** destroys data and needs a production migration for no
   user-visible benefit.
+
+## D36 — Auth emails: Supabase sends through Resend SMTP; templates are React Email in the repo
+
+**Status:** Accepted 2026-12-10 (user: "lets write the react email templates"). Built.
+Operating steps: [runbooks/auth-emails.md](./runbooks/auth-emails.md).
+
+**Context.** Auth emails (sign-up confirmation, password reset) came from Supabase's built-in
+sender with its default template. That service sends only to the project's team members, at 2
+emails an hour, and Supabase says it "is not meant for production use"
+([auth-smtp](https://supabase.com/docs/guides/auth/auth-smtp)). A real host could not confirm an
+account. The user wanted FiveFrames branding, `fiveframes.app` as the sender, templates kept in
+the repo, and React Email.
+
+**Decision:**
+- **Supabase Auth keeps sending.** Resend is its custom SMTP server, set in the dashboard, with a
+  sending-only API key for `fiveframes.app`. Email rate limit 100 an hour (a cap on abuse; only
+  hosts receive auth emails).
+- **Templates are React Email components in `emails/`**, exported by `pnpm email:export` to
+  `supabase/templates/` (used by local Supabase through `config.toml`) and pasted into the
+  production dashboard by the user when they change. `emails/_shared/emails.test.tsx` keeps the export,
+  the config subjects and the links in step.
+- **Links go to our `/auth/confirm` with `{{ .TokenHash }}`**, built from `{{ .SiteURL }}`, not
+  Supabase's `{{ .ConfirmationURL }}`. The link shows `fiveframes.app`, and `verifyOtp` works in
+  any browser, where a PKCE `code` only works in the browser that started the flow.
+- Covered: Confirm sign up, Reset password, and the optional Password changed notification. The
+  app triggers no other auth email.
+
+**Reasoning:** sending stays independent of our deployment. A Send Email hook would put our app
+on the sign-up path (Supabase allows it 5 seconds) for templates that change a few times a year.
+The one manual step, pasting changed HTML into the dashboard, is rare.
+
+**Alternatives rejected:**
+- **Supabase Send Email hook → our route → Resend API:** no pasting, but every sign-up and reset
+  then depends on our deployment and a 5-second limit. It also means verifying webhook
+  signatures and building every link type ourselves. Revisit if auth emails ever need per-host
+  data.
+- **Sending auth emails ourselves with admin-generated links:** reimplements Supabase's token
+  flow for no gain.
+- **Pushing templates through the Management API from a script:** it changes production
+  configuration, so it would be the user's to run anyway, and saves little over pasting.
+
+**Consequences:** the hosted-access expiry warning (D18) still has no email channel. When it is
+built, it is our own email: it would send through Resend's API from the app and reuse
+`emails/`, which is not part of this decision.
